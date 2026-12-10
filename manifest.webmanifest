@@ -1,0 +1,32 @@
+{
+  "name": "PienoVero HUD v2 — Duster Eco-G 120",
+  "short_name": "PienoVero HUD",
+  "description": "Telemetria Bi-Fuel GPL/Benzina e HUD di guida per Dacia Duster Expression MY26 Eco-G 120",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080C12",
+  "theme_color": "#080C12",
+  "categories": ["auto", "navigation", "utilities"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
