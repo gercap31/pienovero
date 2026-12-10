@@ -448,6 +448,9 @@
       background: rgba(14, 165, 233, 0.12);
       cursor: grabbing;
     }
+    /* Aspetto bloccato: video e logo salvati, niente comandi di inserimento sull'HUD */
+    .media-locked #hudVideoPill { display: none !important; }
+    .media-locked #hudHorizontalLogoSlot:not(.editing-slot) { pointer-events: none; cursor: default; }
     #hudHorizontalLogoImg {
       width: 100%;
       height: 100%;
@@ -1134,7 +1137,7 @@
     <!-- INTERRUTTORE VIDEO SFONDO + PULSANTI RAPIDI SOPRA LA DOCK -->
     <div class="hud-quick-controls">
       <!-- Interruttore Pillola Video Sfondo ben visibile sull'HUD -->
-      <div class="flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-full bg-slate-900/95 border border-cyan-400/35 shadow-lg">
+      <div id="hudVideoPill" class="flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-full bg-slate-900/95 border border-cyan-400/35 shadow-lg">
         <button type="button" onclick="openHudMediaAndBackupSheet()" class="flex items-center gap-1.5 text-[10px] font-bold text-slate-200 tracking-wide">
           <svg class="w-3.5 h-3.5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -1173,7 +1176,7 @@
         <button type="button" id="btnHudVideoCam" onclick="openHudMediaAndBackupSheet()" title="Video sfondo, Logo, PWA e Backup JSON"
                 class="w-9 h-9 rounded-full bg-slate-900/95 border border-slate-600/70 text-slate-200 flex items-center justify-center shadow-lg active:scale-90 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            <path id="btnHudVideoCamIcon" stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
         </button>
         <button type="button" id="btnSimPause" onclick="toggleHudSimulation()" title="Attiva / Disattiva modalità DEMO"
@@ -1359,6 +1362,7 @@
           hubIdx: hudHubIdx,
           horizontalLogoLayout,
           videoLayerEnabled: hudVideoLayerEnabled,
+          mediaUnlocked: hudMediaUnlocked,
           updatedAt: Date.now()
         };
         localStorage.setItem(STORAGE_KEY_HUD, JSON.stringify(payload));
@@ -1388,6 +1392,7 @@
         }
         if (typeof data.hubIdx === 'number') hudHubIdx = data.hubIdx;
         if (typeof data.videoLayerEnabled === 'boolean') hudVideoLayerEnabled = data.videoLayerEnabled;
+        if (typeof data.mediaUnlocked === 'boolean') hudMediaUnlocked = data.mediaUnlocked;
         if (data.horizontalLogoLayout) {
           horizontalLogoLayout = normalizeHorizontalLogoLayout(data.horizontalLogoLayout);
         }
@@ -1487,6 +1492,7 @@
     }
 
     function renderHorizontalLogoImageSrc(srcUrl) {
+      setTimeout(() => { if (typeof applyHudMediaLock === 'function') applyHudMediaLock(); }, 0);
       const slot = document.getElementById('hudHorizontalLogoSlot');
       const img = document.getElementById('hudHorizontalLogoImg');
       const ph = document.getElementById('hudHorizontalLogoPlaceholder');
@@ -2925,7 +2931,40 @@
       }
     }
 
+    /* --- Aspetto bloccato: con video e logo salvati spariscono i comandi di inserimento --- */
+    let hudMediaUnlocked = false; // true solo se Geri sblocca a mano per modificare
+    const CAM_ICON_D = 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z';
+    const GEAR_ICON_D = 'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z';
+
+    function isHudMediaLocked() {
+      return hasCustomBgVideo && hasHorizontalLogoImage && !hudMediaUnlocked;
+    }
+
+    function applyHudMediaLock() {
+      const shell = document.getElementById('hudAppShell');
+      const locked = isHudMediaLocked();
+      if (shell) shell.classList.toggle('media-locked', locked);
+      const icon = document.getElementById('btnHudVideoCamIcon');
+      if (icon) icon.setAttribute('d', locked ? GEAR_ICON_D : CAM_ICON_D);
+      const btn = document.getElementById('btnHudVideoCam');
+      if (btn) btn.title = locked ? 'Impostazioni, PWA e Backup JSON' : 'Video sfondo, Logo, PWA e Backup JSON';
+    }
+
+    function setHudMediaUnlocked(unlocked) {
+      hudMediaUnlocked = Boolean(unlocked);
+      if (!hudMediaUnlocked && hasCustomBgVideo) {
+        hudVideoLayerEnabled = true; // bloccando, il video resta acceso
+        const vid = document.getElementById('hudBgVideoEl');
+        if (vid && !document.hidden) vid.play().catch(() => {});
+      }
+      saveHudPersistentState();
+      syncVideoCamButtonIndicator();
+      openHudMediaAndBackupSheet();
+      showHudToast(hudMediaUnlocked ? 'Modifica di video e logo sbloccata' : 'Aspetto bloccato ✓');
+    }
+
     function syncVideoCamButtonIndicator() {
+      applyHudMediaLock();
       const isActive = hasCustomBgVideo && hudVideoLayerEnabled;
       const camBtn = document.getElementById('btnHudVideoCam');
       if (camBtn) {
@@ -3211,8 +3250,22 @@
         ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(activeRoute.to)}&travelmode=driving`
         : 'https://www.google.com/maps';
       const persistLabel = storagePersistedGranted === true ? 'Memoria Protetta ✓' : 'Memoria Standard';
+      const mediaLocked = isHudMediaLocked();
+      const canLock = hasCustomBgVideo && hasHorizontalLogoImage;
+      const lockCard = canLock ? `
+          <div class="p-3 rounded-2xl bg-slate-900 border ${mediaLocked ? 'border-emerald-400/40' : 'border-amber-400/40'} flex items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-white">${mediaLocked ? 'Aspetto bloccato ✓' : 'Modifica di video e logo aperta'}</div>
+              <div class="text-[10px] text-slate-400">${mediaLocked ? 'Video e logo salvati: comandi di inserimento nascosti' : 'Quando hai finito, blocca per nascondere i comandi'}</div>
+            </div>
+            <button type="button" onclick="setHudMediaUnlocked(${mediaLocked ? 'true' : 'false'})"
+                    class="px-3 py-2 rounded-xl ${mediaLocked ? 'bg-slate-800 border border-slate-600 text-slate-200' : 'bg-emerald-700 border border-emerald-300/40 text-white'} font-bold text-[11px] active:scale-95 transition whitespace-nowrap">
+              ${mediaLocked ? 'Sblocca' : 'Blocca'}
+            </button>
+          </div>` : '';
       const html = `
         <div class="space-y-3 text-xs">
+          ${lockCard}
           <div class="p-3 rounded-2xl bg-slate-900 border border-teal-500/35 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div>
@@ -3234,10 +3287,10 @@
               </a>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="openHorizontalLogoEditor()"
+              ${mediaLocked ? '' : `<button type="button" onclick="openHorizontalLogoEditor()"
                       class="py-2 rounded-xl bg-slate-950 border border-cyan-400/40 text-cyan-200 font-bold text-[11px] active:scale-95 transition">
                 Logo Dacia HUD
-              </button>
+              </button>`}
               <button type="button" onclick="searchAllObdBleDevices()"
                       class="py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-300 font-bold text-[11px] active:scale-95 transition">
                 OBD: Cerca tutti
@@ -3249,7 +3302,7 @@
             </button>
           </div>
 
-          <div class="p-3 rounded-2xl bg-slate-900 border border-slate-700 space-y-2.5">
+          ${mediaLocked ? '' : `<div class="p-3 rounded-2xl bg-slate-900 border border-slate-700 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <div class="font-bold text-white">Interruttore Video Sfondo</div>
@@ -3270,7 +3323,8 @@
                 </button>
               ` : ''}
             </div>
-          </div>
+          </div>`}
+
           <div class="p-3 rounded-2xl bg-slate-900 border border-slate-700 space-y-2">
             <div class="font-bold text-white">Backup & Portabilità Dati (JSON)</div>
             <div class="grid grid-cols-2 gap-2">
