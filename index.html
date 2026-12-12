@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -87,7 +86,7 @@
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 65% 32%, rgba(0, 180, 180, 0.06) 0%, rgba(7, 11, 17, 0.72) 72%),
+        radial-gradient(circle at 65% 32%, rgba(0, 180, 180, 0.06) 0%, rgba(7, 11, 17, 0.45) 72%),
         linear-gradient(180deg, rgba(6, 10, 16, 0.78) 0%, rgba(6, 10, 16, 0.15) 34%, rgba(6, 10, 16, 0.25) 75%, rgba(5, 8, 13, 0.92) 100%);
     }
 
@@ -4132,6 +4131,61 @@
        ============================================================================ */
     const canvas = document.getElementById('hudBgCanvas');
     const ctx = canvas ? canvas.getContext('2d') : null;
+    /* --- Tilt-shift della mappa: un livello sfocato a mezza risoluzione e uno nitido con bordi sfumati --- */
+    const mapBlurCanvas = document.createElement('canvas');
+    const mapBlurCtx = mapBlurCanvas.getContext('2d');
+    const mapBlurSrcCanvas = document.createElement('canvas');
+    const mapBlurSrcCtx = mapBlurSrcCanvas.getContext('2d');
+    let mapBlurFrame = 0;
+    const canvasFilterSupported = typeof mapBlurCtx.filter === 'string';
+    const TILT_FOCUS_TOP = 0.55, TILT_FOCUS_BOTTOM = 0.85, TILT_FADE = 0.06;
+
+    function drawTiltShiftMap(w, h, horizonY, zoneW) {
+      // Livello sfocato: mezza risoluzione (1/4 dei pixel), sfocatura 2,5 px ≈ 5 px a schermo
+      const bw = Math.max(1, Math.ceil(zoneW / 2));
+      const bh = Math.max(1, Math.ceil(h / 2));
+      if (mapBlurCanvas.width !== bw || mapBlurCanvas.height !== bh) {
+        mapBlurCanvas.width = bw; mapBlurCanvas.height = bh;
+      }
+      // Una sola passata di sfocatura sull'intera immagine (non una per linea), rifatta a fotogrammi alterni
+      mapBlurFrame = (mapBlurFrame + 1) % 2;
+      if (mapBlurFrame === 0 || mapBlurSrcCanvas.width !== bw || mapBlurSrcCanvas.height !== bh) {
+        if (mapBlurSrcCanvas.width !== bw || mapBlurSrcCanvas.height !== bh) {
+          mapBlurSrcCanvas.width = bw; mapBlurSrcCanvas.height = bh;
+        }
+        mapBlurSrcCtx.setTransform(1, 0, 0, 1, 0, 0);
+        mapBlurSrcCtx.clearRect(0, 0, bw, bh);
+        mapBlurSrcCtx.setTransform(0.5, 0, 0, 0.5, 0, 0);
+        drawMapGridAndBeams(mapBlurSrcCtx, w, h, horizonY, !canvasFilterSupported);
+        mapBlurCtx.setTransform(1, 0, 0, 1, 0, 0);
+        mapBlurCtx.clearRect(0, 0, bw, bh);
+        if (canvasFilterSupported) mapBlurCtx.filter = 'blur(2.5px)';
+        mapBlurCtx.drawImage(mapBlurSrcCanvas, 0, 0);
+        if (canvasFilterSupported) mapBlurCtx.filter = 'none';
+      }
+
+      // Composizione: prima lo sfocato (attenuato), poi il nitido disegnato direttamente nella fascia centrale.
+      // Le due fasce di passaggio ricevono il nitido a metà intensità: niente stacchi netti, nessun canvas in più.
+      ctx.save();
+      ctx.globalAlpha = 0.85;
+      ctx.drawImage(mapBlurCanvas, 0, 0, zoneW, h);
+      const bands = [
+        [TILT_FOCUS_TOP - TILT_FADE, TILT_FOCUS_TOP, 0.5],
+        [TILT_FOCUS_TOP, TILT_FOCUS_BOTTOM, 1],
+        [TILT_FOCUS_BOTTOM, TILT_FOCUS_BOTTOM + TILT_FADE, 0.5]
+      ];
+      for (const [y0, y1, alpha] of bands) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, h * y0, zoneW, h * (y1 - y0));
+        ctx.clip();
+        ctx.globalAlpha = alpha;
+        drawMapGridAndBeams(ctx, w, h, horizonY, false);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
     const videoBufferCanvas = document.createElement('canvas');
     const videoBufferCtx = videoBufferCanvas.getContext('2d');
     let roadOffset = 0;
@@ -4240,41 +4294,9 @@
         roadOffset = (roadOffset + (effectiveSpeed * 0.065)) % 36;
       }
 
-      // 1. ZONA SINISTRA: Mappa Scenografica Tilt-Shift (Miniature Faking a basso carico GPU)
+      // 1. ZONA SINISTRA: Mappa Scenografica Tilt-Shift vera (sfocatura sopra e sotto, centro nitido)
       const splitX = w * 0.48;
-      const focusTop = h * 0.56;
-      const focusBottom = h * 0.84;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, 0, splitX + 24, h);
-      ctx.clip();
-
-      // Fascia superiore morbida fuori fuoco
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, 0, splitX + 24, focusTop);
-      ctx.clip();
-      drawMapGridAndBeams(ctx, w, h, horizonY, true);
-      ctx.restore();
-
-      // Fascia centrale nitida (miniature faking attorno al pin magenta)
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, focusTop, splitX + 24, focusBottom - focusTop);
-      ctx.clip();
-      drawMapGridAndBeams(ctx, w, h, horizonY, false);
-      ctx.restore();
-
-      // Fascia inferiore morbida fuori fuoco
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, focusBottom, splitX + 24, h - focusBottom);
-      ctx.clip();
-      drawMapGridAndBeams(ctx, w, h, horizonY, true);
-      ctx.restore();
-
-      ctx.restore();
+      drawTiltShiftMap(w, h, horizonY, splitX + 24);
 
       // 2. ZONA DESTRA: Video Duster Proporzionato (inquadrato nella fascia centro-inferiore destra)
       const vid = document.getElementById('hudBgVideoEl');
@@ -4322,7 +4344,7 @@
         videoBufferCtx.globalCompositeOperation = 'source-over';
 
         ctx.save();
-        ctx.globalAlpha = 0.88;
+        ctx.globalAlpha = 0.98;
         ctx.drawImage(videoBufferCanvas, paneX, 0, paneW, paneH);
         ctx.restore();
       } else {
@@ -4790,4 +4812,3 @@
   </script>
 </body>
 </html>
-```

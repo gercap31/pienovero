@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pienovero-hud-v2.2.2';
+const CACHE_NAME = 'pienovero-hud-v2.2.3';
 // Indispensabili: se uno manca, l'installazione fallisce e resta attiva la versione precedente
 const CORE_REQUIRED = ['./', './index.html', './manifest.webmanifest'];
 // Facoltativi: se mancano, l'app funziona lo stesso
@@ -37,6 +37,9 @@ self.addEventListener('fetch', (event) => {
 
   // Pagina: prima la cache, così l'app si apre anche senza rete (galleria, modalità aereo)
   if (req.mode === 'navigate') {
+    // Solo la pagina dell'app passa dalla memoria offline; altre pagine (es. anteprima-mappa.html) vanno in rete
+    const isAppPage = url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+    if (!isAppPage) return;
     event.respondWith(
       caches.match('./index.html').then((cachedPage) => {
         if (cachedPage) return cachedPage;
