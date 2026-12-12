@@ -262,14 +262,94 @@
       background: transparent;
     }
 
+
+    /* ===== Sottomenu: sfondo lucido a gradiente, etichette a "pin GPS" ===== */
+    .hud-sheet-panel {
+      --sa: #0f766e; --sb: #0c3a52;
+      position: relative;
+      background:
+        radial-gradient(130% 70% at 8% -6%, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0) 52%),
+        radial-gradient(90% 60% at 100% 108%, var(--sa) 0%, rgba(0, 0, 0, 0) 62%),
+        linear-gradient(158deg, #123a55 0%, var(--sb) 46%, #0a1626 100%);
+      border: 1px solid rgba(125, 211, 252, 0.38);
+      box-shadow: 0 -6px 38px rgba(34, 211, 238, 0.20), 0 18px 46px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+    .hud-sheet-panel[data-tema="rifornimento"] { --sa: #0f9d8e; --sb: #0b3d4d; }
+    .hud-sheet-panel[data-tema="itinerario"]   { --sa: #2563eb; --sb: #0e2b5c; }
+    .hud-sheet-panel[data-tema="contratti"]    { --sa: #e11d48; --sb: #3d1030; }
+    .hud-sheet-panel[data-tema="parcheggio"]   { --sa: #6366f1; --sb: #1c2250; }
+    .hud-sheet-panel[data-tema="tagliandi"]    { --sa: #64748b; --sb: #1d2c44; }
+    .hud-sheet-panel[data-tema="storico"]      { --sa: #d97706; --sb: #43270c; }
+    .hud-sheet-panel[data-tema="impostazioni"] { --sa: #059669; --sb: #0c3a3d; }
+    .hud-sheet-head { border-bottom: 1px solid rgba(186, 230, 253, 0.20); }
+    .hud-pin-badge {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; color: #fff;
+      background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.55) 0%, var(--sa) 46%, var(--sb) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 16px var(--sa), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    .hud-sheet-close { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.32); }
+    /* riquadri e campi: vetro scuro traslucido sopra il gradiente */
+    #hudModalBody [class*="bg-slate-9"], #hudModalBody [class*="bg-slate-8"] {
+      background: rgba(5, 14, 28, 0.52) !important;
+      border-color: rgba(147, 197, 253, 0.28) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    #hudModalBody input, #hudModalBody select, #hudModalBody textarea {
+      background: rgba(4, 12, 24, 0.62) !important;
+      border-color: rgba(147, 197, 253, 0.34) !important;
+    }
+    #hudModalBody input:focus, #hudModalBody select:focus, #hudModalBody textarea:focus {
+      outline: none; border-color: rgba(103, 232, 249, 0.9) !important; box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.25);
+    }
+    /* etichette: pastiglia con segnaposto GPS */
+    #hudModalBody label {
+      display: inline-flex !important; align-items: center; gap: 6px;
+      padding: 2px 9px 2px 6px; margin-bottom: 5px !important;
+      border-radius: 999px; color: #e0f2fe !important; letter-spacing: 0.06em;
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.24), rgba(255, 255, 255, 0.05));
+      border: 1px solid rgba(125, 211, 252, 0.34);
+    }
+    #hudModalBody label::before {
+      content: ''; width: 8px; height: 8px; flex-shrink: 0;
+      border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+      background: radial-gradient(circle at 60% 40%, #fff 0 22%, var(--sa) 24% 100%);
+      box-shadow: 0 0 6px var(--sa);
+    }
+    #hudModalBody .text-slate-400, #hudModalBody .text-slate-500 { color: rgba(226, 238, 252, 0.72) !important; }
+
+    .sticky { position: sticky; } .top-0 { top: 0; } .z-20 { z-index: 20; }
+    .pv-btn-verde  { background: linear-gradient(135deg, #10b981, #047857); border: 1px solid rgba(167, 243, 208, 0.65); color: #fff; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35); }
+    .pv-btn-vetro  { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.40); color: #fff; }
+    .pv-btn-ciano  { background: linear-gradient(135deg, #06b6d4, #0f766e); border: 1px solid rgba(165, 243, 252, 0.6); color: #fff; box-shadow: 0 4px 16px rgba(6, 182, 212, 0.35); }
+    .pv-btn-rosso  { background: linear-gradient(135deg, #e11d48, #b91c1c); border: 1px solid rgba(254, 205, 211, 0.7); color: #fff; box-shadow: 0 4px 16px rgba(225, 29, 72, 0.5); }
+    .pv-btn-chiaro { background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.55); color: #fff; }
+
+    /* ===== Allarme km inferiori ===== */
+    .rf-allarme-box {
+      background: linear-gradient(100deg, #be123c, #dc2626 55%, #f97316);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.35), 0 8px 24px rgba(220, 38, 38, 0.55);
+    }
+    .rf-allarme-box.rf-allarme { animation: rfScossa 0.5s ease-in-out 1, rfBagliore 1.1s ease-in-out 5; }
+    .rf-allarme-icona {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #fff; color: #be123c; font-weight: 900; font-size: 15px;
+    }
+    .rf-odo-errore { border-color: #f43f5e !important; color: #fecdd3 !important; background: rgba(127, 29, 29, 0.55) !important; box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.45); }
+    @keyframes rfScossa { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(4px); } }
+    @keyframes rfBagliore { 0%, 100% { box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.35), 0 8px 24px rgba(220, 38, 38, 0.55); } 50% { box-shadow: 0 0 0 5px rgba(251, 113, 133, 0.55), 0 8px 34px rgba(248, 113, 113, 0.95); } }
+
     /* Zona Arco Radiale + Hub Centrale (Scalabile su schermi stretti) */
     .hud-arc-zone {
       position: relative;
       z-index: 15;
       width: 100%;
-      max-width: 390px;
-      height: 350px;
-      margin: 4px auto 0;
+      max-width: 424px;
+      height: 366px;
+      margin: 8px auto 0;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -1037,49 +1117,49 @@
           </defs>
 
           <g filter="url(#arc3dDropShadow)">
-            <circle cx="266" cy="175" r="82" fill="none" stroke="rgba(4, 9, 17, 0.82)" stroke-width="6.5" />
-            <circle cx="266" cy="175" r="82" fill="none" stroke="rgba(56, 189, 248, 0.22)" stroke-width="3" />
+            <circle cx="266" cy="175" r="82" fill="none" stroke="rgba(4, 9, 17, 0.82)" stroke-width="10.4" />
+            <circle cx="266" cy="175" r="82" fill="none" stroke="rgba(56, 189, 248, 0.22)" stroke-width="4.8" />
 
-            <path d="M 266 93 A 82 82 0 0 0 234.6 99.2" fill="none" stroke="url(#arcSegRuby)" stroke-width="4.5" stroke-linecap="round" />
-            <path d="M 234.6 99.2 A 82 82 0 0 0 199.7 126.8" fill="none" stroke="url(#arcSegRubySlate)" stroke-width="4.5" stroke-linecap="round" />
-            <path d="M 199.7 126.8 A 82 82 0 0 0 184.0 175.0" fill="none" stroke="url(#arcSegSlateCyan)" stroke-width="4.5" stroke-linecap="round" />
-            <path d="M 184.0 175.0 A 82 82 0 0 0 199.7 223.2" fill="none" stroke="url(#arcSegCyanSteel)" stroke-width="4.5" stroke-linecap="round" />
-            <path d="M 199.7 223.2 A 82 82 0 0 0 234.6 250.8" fill="none" stroke="url(#arcSegSteelAmber)" stroke-width="4.5" stroke-linecap="round" />
-            <path d="M 234.6 250.8 A 82 82 0 0 0 266 257" fill="none" stroke="url(#arcSegAmberTail)" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M 266 93 A 82 82 0 0 0 234.6 99.2" fill="none" stroke="url(#arcSegRuby)" stroke-width="7.2" stroke-linecap="round" />
+            <path d="M 234.6 99.2 A 82 82 0 0 0 199.7 126.8" fill="none" stroke="url(#arcSegRubySlate)" stroke-width="7.2" stroke-linecap="round" />
+            <path d="M 199.7 126.8 A 82 82 0 0 0 184.0 175.0" fill="none" stroke="url(#arcSegSlateCyan)" stroke-width="7.2" stroke-linecap="round" />
+            <path d="M 184.0 175.0 A 82 82 0 0 0 199.7 223.2" fill="none" stroke="url(#arcSegCyanSteel)" stroke-width="7.2" stroke-linecap="round" />
+            <path d="M 199.7 223.2 A 82 82 0 0 0 234.6 250.8" fill="none" stroke="url(#arcSegSteelAmber)" stroke-width="7.2" stroke-linecap="round" />
+            <path d="M 234.6 250.8 A 82 82 0 0 0 266 257" fill="none" stroke="url(#arcSegAmberTail)" stroke-width="7.2" stroke-linecap="round" />
 
-            <path d="M 266 93 A 82 82 0 0 0 266 257" fill="none" stroke="rgba(255, 255, 255, 0.34)" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M 266 93 A 82 82 0 0 0 266 257" fill="none" stroke="rgba(255, 255, 255, 0.34)" stroke-width="1.92" stroke-linecap="round" />
 
             <!-- Raggio 1: Contratti (Rubino) -->
-            <line x1="234.6" y1="99.2" x2="216" y2="52" stroke="rgba(4, 9, 17, 0.85)" stroke-width="5.2" stroke-linecap="round" />
-            <line x1="234.6" y1="99.2" x2="216" y2="52" stroke="url(#rayGradRuby)" stroke-width="3.2" stroke-linecap="round" />
-            <line x1="234.2" y1="98.6" x2="215.6" y2="51.4" stroke="rgba(255, 255, 255, 0.38)" stroke-width="0.9" stroke-linecap="round" />
+            <line x1="234.6" y1="99.2" x2="216" y2="52" stroke="rgba(4, 9, 17, 0.85)" stroke-width="8.32" stroke-linecap="round" />
+            <line x1="234.6" y1="99.2" x2="216" y2="52" stroke="url(#rayGradRuby)" stroke-width="5.12" stroke-linecap="round" />
+            <line x1="234.2" y1="98.6" x2="215.6" y2="51.4" stroke="rgba(255, 255, 255, 0.38)" stroke-width="1.44" stroke-linecap="round" />
 
             <!-- Raggio 2: Parcheggio (Ardesia) -->
-            <line x1="199.7" y1="126.8" x2="156" y2="102" stroke="rgba(4, 9, 17, 0.85)" stroke-width="5" stroke-linecap="round" />
-            <line x1="199.7" y1="126.8" x2="156" y2="102" stroke="url(#rayGradSlate)" stroke-width="3" stroke-linecap="round" />
-            <line x1="199.4" y1="126.1" x2="155.7" y2="101.3" stroke="rgba(255, 255, 255, 0.32)" stroke-width="0.9" stroke-linecap="round" />
+            <line x1="199.7" y1="126.8" x2="156" y2="102" stroke="rgba(4, 9, 17, 0.85)" stroke-width="8" stroke-linecap="round" />
+            <line x1="199.7" y1="126.8" x2="156" y2="102" stroke="url(#rayGradSlate)" stroke-width="4.8" stroke-linecap="round" />
+            <line x1="199.4" y1="126.1" x2="155.7" y2="101.3" stroke="rgba(255, 255, 255, 0.32)" stroke-width="1.44" stroke-linecap="round" />
 
             <!-- Raggio 3: Modo Eco (Ciano) -->
-            <line x1="184.0" y1="175.0" x2="134" y2="175" stroke="rgba(4, 9, 17, 0.85)" stroke-width="5.4" stroke-linecap="round" />
-            <line x1="184.0" y1="175.0" x2="134" y2="175" stroke="url(#rayGradCyan)" stroke-width="3.4" stroke-linecap="round" />
-            <line x1="184.0" y1="174.2" x2="134" y2="174.2" stroke="rgba(255, 255, 255, 0.42)" stroke-width="0.9" stroke-linecap="round" />
+            <line x1="184.0" y1="175.0" x2="134" y2="175" stroke="rgba(4, 9, 17, 0.85)" stroke-width="8.64" stroke-linecap="round" />
+            <line x1="184.0" y1="175.0" x2="134" y2="175" stroke="url(#rayGradCyan)" stroke-width="5.44" stroke-linecap="round" />
+            <line x1="184.0" y1="174.2" x2="134" y2="174.2" stroke="rgba(255, 255, 255, 0.42)" stroke-width="1.44" stroke-linecap="round" />
 
             <!-- Raggio 4: Tagliandi (Acciaio) -->
-            <line x1="199.7" y1="223.2" x2="156" y2="248" stroke="rgba(4, 9, 17, 0.85)" stroke-width="5" stroke-linecap="round" />
-            <line x1="199.7" y1="223.2" x2="156" y2="248" stroke="url(#rayGradSteel)" stroke-width="3" stroke-linecap="round" />
-            <line x1="199.4" y1="222.5" x2="155.7" y2="247.3" stroke="rgba(255, 255, 255, 0.34)" stroke-width="0.9" stroke-linecap="round" />
+            <line x1="199.7" y1="223.2" x2="156" y2="248" stroke="rgba(4, 9, 17, 0.85)" stroke-width="8" stroke-linecap="round" />
+            <line x1="199.7" y1="223.2" x2="156" y2="248" stroke="url(#rayGradSteel)" stroke-width="4.8" stroke-linecap="round" />
+            <line x1="199.4" y1="222.5" x2="155.7" y2="247.3" stroke="rgba(255, 255, 255, 0.34)" stroke-width="1.44" stroke-linecap="round" />
 
             <!-- Raggio 5: Storico (Ocra Dorato) -->
-            <line x1="234.6" y1="250.8" x2="216" y2="298" stroke="rgba(4, 9, 17, 0.85)" stroke-width="5.2" stroke-linecap="round" />
-            <line x1="234.6" y1="250.8" x2="216" y2="298" stroke="url(#rayGradAmber)" stroke-width="3.2" stroke-linecap="round" />
-            <line x1="234.2" y1="250.1" x2="215.6" y2="297.3" stroke="rgba(255, 255, 255, 0.38)" stroke-width="0.9" stroke-linecap="round" />
+            <line x1="234.6" y1="250.8" x2="216" y2="298" stroke="rgba(4, 9, 17, 0.85)" stroke-width="8.32" stroke-linecap="round" />
+            <line x1="234.6" y1="250.8" x2="216" y2="298" stroke="url(#rayGradAmber)" stroke-width="5.12" stroke-linecap="round" />
+            <line x1="234.2" y1="250.1" x2="215.6" y2="297.3" stroke="rgba(255, 255, 255, 0.38)" stroke-width="1.44" stroke-linecap="round" />
 
             <!-- 5 Nodi Sferici 3D sull'Arco -->
-            <circle cx="234.6" cy="99.2" r="5.4" fill="url(#node3dRuby)" stroke="rgba(255, 228, 230, 0.75)" stroke-width="1" />
-            <circle cx="199.7" cy="126.8" r="5.0" fill="url(#node3dSlate)" stroke="rgba(226, 232, 240, 0.65)" stroke-width="1" />
-            <circle cx="184.0" cy="175.0" r="5.6" fill="url(#node3dCyan)" stroke="rgba(204, 251, 241, 0.8)" stroke-width="1" />
-            <circle cx="199.7" cy="223.2" r="5.0" fill="url(#node3dSteel)" stroke="rgba(241, 245, 249, 0.7)" stroke-width="1" />
-            <circle cx="234.6" cy="250.8" r="5.4" fill="url(#node3dAmber)" stroke="rgba(254, 243, 199, 0.75)" stroke-width="1" />
+            <circle cx="234.6" cy="99.2" r="7.8" fill="url(#node3dRuby)" stroke="rgba(255, 228, 230, 0.75)" stroke-width="1.6" />
+            <circle cx="199.7" cy="126.8" r="7.2" fill="url(#node3dSlate)" stroke="rgba(226, 232, 240, 0.65)" stroke-width="1.6" />
+            <circle cx="184.0" cy="175.0" r="8.1" fill="url(#node3dCyan)" stroke="rgba(204, 251, 241, 0.8)" stroke-width="1.6" />
+            <circle cx="199.7" cy="223.2" r="7.2" fill="url(#node3dSteel)" stroke="rgba(241, 245, 249, 0.7)" stroke-width="1.6" />
+            <circle cx="234.6" cy="250.8" r="7.8" fill="url(#node3dAmber)" stroke="rgba(254, 243, 199, 0.75)" stroke-width="1.6" />
           </g>
         </svg>
 
@@ -1273,14 +1353,19 @@
     </footer>
 
     <!-- MODALE DINAMICA SCHEDE HUD -->
-    <div id="hudModalBackdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end justify-center p-3" onclick="if(event.target===this) closeHudSheet()">
-      <div class="w-full max-w-[406px] rounded-3xl bg-[#0D131C] border border-slate-700/80 p-4 shadow-2xl max-h-[84dvh] overflow-y-auto">
-        <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-800">
-          <div>
-            <h2 id="hudModalTitle" class="font-hud font-extrabold text-base text-white tracking-wide uppercase">TITOLO</h2>
-            <p id="hudModalSubtitle" class="text-[11px] text-slate-400 mt-0.5">Sottotitolo</p>
+    <div id="hudModalBackdrop" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end justify-center p-3" onclick="if(event.target===this) closeHudSheet()">
+      <div id="hudModalPanel" class="hud-sheet-panel w-full max-w-[406px] rounded-3xl p-4 max-h-[84dvh] overflow-y-auto">
+        <div class="flex items-start justify-between gap-2.5 pb-2.5 hud-sheet-head">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="hud-pin-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 2.2c-3.9 0-7 3-7 6.9 0 5.2 7 12.7 7 12.7s7-7.5 7-12.7c0-3.9-3.1-6.9-7-6.9z" fill="currentColor" opacity=".95"/><circle cx="12" cy="9.2" r="2.7" fill="rgba(8,18,30,.85)"/></svg>
+            </span>
+            <div class="min-w-0">
+              <h2 id="hudModalTitle" class="font-hud font-extrabold text-base text-white tracking-wide uppercase">TITOLO</h2>
+              <p id="hudModalSubtitle" class="text-[11px] text-slate-200/75 mt-0.5">Sottotitolo</p>
+            </div>
           </div>
-          <button type="button" onclick="closeHudSheet()" class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 text-slate-300 flex items-center justify-center active:scale-90 transition">
+          <button type="button" onclick="closeHudSheet()" class="hud-sheet-close w-8 h-8 rounded-full text-slate-100 flex items-center justify-center active:scale-90 transition shrink-0">
             ✕
           </button>
         </div>
@@ -1503,6 +1588,8 @@
     if (!map) return;
     marker.setLngLat(ultima);
     const opt = { center: ultima, duration: 900, essential: true };
+    // più veloce vai, più la mappa si allarga
+    opt.zoom = kmh > 90 ? 14.5 : kmh > 50 ? 14.9 : 15.4;
     if (typeof heading === 'number' && !Number.isNaN(heading) && kmh > 5) opt.bearing = heading;
     map.easeTo(opt);
   };
@@ -1515,7 +1602,7 @@
       }
       const pos = ultima || FALLBACK;
       map = new maplibregl.Map({
-        container: 'hudMap', style: creaStile(), center: pos, zoom: 16.6, pitch: 58, bearing: 0,
+        container: 'hudMap', style: creaStile(), center: pos, zoom: 15.4, pitch: 52, bearing: 0,
         interactive: false, attributionControl: { compact: true }, fadeDuration: 0,
         pixelRatio: Math.min(2, window.devicePixelRatio || 1), maxPitch: 75
       });
@@ -1585,6 +1672,7 @@
     let hudContracts = [];
 
     let activeRoute = { from: '', to: '', distKm: null, isAirLine: false };
+    let hudHome = { address: '', lat: null, lon: null };   // indirizzo di casa: resta salvato come preferito
     let hudHubIdx = 0;
     let hudHubSlides = [];
     let hudRefuelSelectedType = 'GPL';
@@ -1665,6 +1753,7 @@
           services: hudServices,
           contracts: hudContracts,
           route: activeRoute,
+          home: hudHome,
           hubIdx: hudHubIdx,
           horizontalLogoLayout,
           videoLayerEnabled: hudVideoLayerEnabled,
@@ -1696,6 +1785,7 @@
         if (data.route && typeof data.route === 'object') {
           activeRoute = Object.assign({ from: '', to: '', distKm: null, isAirLine: false }, data.route);
         }
+        if (data.home && typeof data.home === 'object') hudHome = Object.assign({ address: '', lat: null, lon: null }, data.home);
         if (typeof data.hubIdx === 'number') hudHubIdx = data.hubIdx;
         if (typeof data.videoLayerEnabled === 'boolean') hudVideoLayerEnabled = data.videoLayerEnabled;
         if (typeof data.mediaUnlocked === 'boolean') hudMediaUnlocked = data.mediaUnlocked;
@@ -1782,6 +1872,7 @@
       slot.style.transform = `translate(-50%, -50%) rotate(${horizontalLogoLayout.rotate}deg)`;
       slot.style.opacity = `${horizontalLogoLayout.opacity / 100}`;
       slot.style.cursor = horizontalLogoLayout.locked ? 'pointer' : 'grab';
+      try { if (hudMediaFromRepo) hudPosizionaLogoDefinitivo(); } catch (e) {}
 
       if (img) {
         const f = Number(horizontalLogoLayout.feather) || 0;
@@ -2339,7 +2430,7 @@
 
       if (rTitle) {
         if (activeRoute.from || activeRoute.to) {
-          const labelBase = `${activeRoute.from || 'Partenza'} → ${activeRoute.to || 'Destinazione'}`;
+          const labelBase = `${activeRoute.from || 'Partenza'} → ${activeRoute.toLabel || activeRoute.to || 'Destinazione'}`;
           if (activeRoute.distKm != null && Number(activeRoute.distKm) > 0) {
             const dFormatted = Number(activeRoute.distKm).toFixed(1).replace('.', ',');
             rTitle.textContent = activeRoute.isAirLine
@@ -2386,6 +2477,7 @@
         const latest = getLatestFuelPrice(type);
         pplInp.value = latest != null ? latest.toFixed(3) : '';
         pplInp.placeholder = type === 'GPL' ? '0,719' : '1,769';
+        rfOrdine = rfOrdine.filter(c => c !== 'ppl');
       }
       updateHudRefuelLitersPreview();
     }
@@ -2404,40 +2496,76 @@
       }
     }
 
-    function validateHudRefuelOdo(announceVoice = false) {
+    // Campi toccati da te o dalla voce, in ordine: l'ultimo tocco vince, il terzo valore si calcola
+    let rfOrdine = [];
+    let rfOdoAvvisoVisto = '';
+
+    function rfNum(id) {
+      const v = parseFloat(String(document.getElementById(id)?.value || '').replace(',', '.'));
+      return Number.isFinite(v) && v > 0 ? v : null;
+    }
+    function rfScrivi(id, v, dec) {
+      const el = document.getElementById(id);
+      if (el) el.value = (v === null || v === undefined || !Number.isFinite(v)) ? '' : v.toFixed(dec);
+    }
+    function rfTocca(campo) {
+      rfOrdine = rfOrdine.filter(c => c !== campo);
+      rfOrdine.push(campo);
+    }
+
+    function validateHudRefuelOdo(announceVoice = false, forza = false) {
       const odoInp = document.getElementById('rfInOdo');
       const warnBox = document.getElementById('rfOdoWarning');
       const warnText = document.getElementById('rfOdoWarningText');
       if (!odoInp || !warnBox || !warnText) return true;
 
-      const enteredOdo = parseInt(String(odoInp.value || ''), 10);
+      const testo = String(odoInp.value || '');
+      const enteredOdo = parseInt(testo, 10);
       const lastOdo = getLatestOdometerKm();
+      // mentre scrivi a mano aspetto tutte le cifre; dalla voce, dal campo lasciato o dal salvataggio l'allarme è immediato
+      const cifreComplete = testo.length >= String(lastOdo).length;
 
-      if (lastOdo > 0 && Number.isFinite(enteredOdo) && enteredOdo > 0 && enteredOdo < lastOdo) {
+      if (lastOdo > 0 && Number.isFinite(enteredOdo) && enteredOdo > 0 && enteredOdo < lastOdo && (forza || announceVoice || cifreComplete)) {
         const diff = lastOdo - enteredOdo;
         odoInp.classList.remove('border-slate-700', 'text-white');
-        odoInp.classList.add('border-amber-400', 'text-amber-300');
-        warnText.innerHTML = `Chilometraggio inferiore all'ultimo salvato (<b>${enteredOdo.toLocaleString('it-IT')} km</b> &lt; <b>${lastOdo.toLocaleString('it-IT')} km</b>, −${diff.toLocaleString('it-IT')} km)`;
+        odoInp.classList.add('rf-odo-errore');
+        warnText.innerHTML = `<b>KM INFERIORI</b> all'ultimo rifornimento: <b>${enteredOdo.toLocaleString('it-IT')} km</b> invece di almeno <b>${lastOdo.toLocaleString('it-IT')} km</b> (−${diff.toLocaleString('it-IT')}). Controlla il contachilometri.`;
+        const nuovo = warnBox.classList.contains('hidden') || rfOdoAvvisoVisto !== String(enteredOdo);
         warnBox.classList.remove('hidden');
+        if (nuovo) {
+          rfOdoAvvisoVisto = String(enteredOdo);
+          warnBox.classList.remove('rf-allarme');
+          void warnBox.offsetWidth;
+          warnBox.classList.add('rf-allarme');
+          try { if (navigator.vibrate) navigator.vibrate([160, 70, 160]); } catch (e) {}
+          showHudToast(`⚠ ${enteredOdo.toLocaleString('it-IT')} km: meno dell'ultimo (${lastOdo.toLocaleString('it-IT')} km)`);
+        }
 
-        if (announceVoice) {
-          showHudToast(`Attenzione: ${enteredOdo.toLocaleString('it-IT')} km è inferiore a ${lastOdo.toLocaleString('it-IT')} km`);
-          if ('speechSynthesis' in window) {
-            try {
-              window.speechSynthesis.cancel();
-              const utter = new SpeechSynthesisUtterance(`Attenzione, chilometraggio ${enteredOdo} inferiore all'ultimo registrato di ${lastOdo} chilometri`);
-              utter.lang = 'it-IT';
-              utter.rate = 1.05;
-              window.speechSynthesis.speak(utter);
-            } catch (e) {}
-          }
+        if (announceVoice && 'speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(`Attenzione, chilometraggio ${enteredOdo} inferiore all'ultimo registrato di ${lastOdo} chilometri`);
+            utter.lang = 'it-IT';
+            utter.rate = 1.05;
+            window.speechSynthesis.speak(utter);
+          } catch (e) {}
         }
         return false;
       }
 
-      odoInp.classList.remove('border-amber-400', 'text-amber-300');
-      odoInp.classList.add('border-slate-700', 'text-white');
+      odoInp.classList.remove('rf-odo-errore');
+      if (!odoInp.classList.contains('text-white')) odoInp.classList.add('text-white');
+      odoInp.classList.add('border-slate-700');
       warnBox.classList.add('hidden');
+      rfOdoAvvisoVisto = '';
+      // se prima era comparso «Conferma comunque», il pulsante torna normale
+      const saveBtn = document.getElementById('rfSaveBtn');
+      if (saveBtn && saveBtn.dataset.forza === '1') {
+        saveBtn.dataset.forza = '';
+        saveBtn.textContent = 'Registra Rifornimento';
+        saveBtn.className = 'w-full py-3 rounded-2xl bg-gradient-to-r from-[#00A8A8] to-[#25606E] text-white font-bold text-sm shadow-lg active:scale-95 transition';
+        saveBtn.onclick = () => saveHudRefuelEntry(false);
+      }
       return true;
     }
 
@@ -2445,33 +2573,52 @@
       const odoInp = document.getElementById('rfInOdo');
       if (!odoInp) return;
       odoInp.value = String(getLatestOdometerKm());
-      validateHudRefuelOdo(false);
+      validateHudRefuelOdo(false, true);
       showHudToast('Odometro riallineato all’ultimo valore ✓');
     }
 
-    function updateHudRefuelLitersPreview() {
-      const eur = parseFloat(String(document.getElementById('rfInEur')?.value || '').replace(',', '.'));
-      const ppl = parseFloat(String(document.getElementById('rfInPpl')?.value || '').replace(',', '.'));
+    // Importo, litri e prezzo/L: ne bastano due, il terzo si calcola. `src` = campo appena modificato.
+    function updateHudRefuelLitersPreview(src, soloVista) {
+      if (src) rfTocca(src);
       const outEl = document.getElementById('rfCalcLiters');
+      const noteEl = document.getElementById('rfCalcNote');
       if (!outEl) return;
-      if (Number.isFinite(eur) && eur > 0 && Number.isFinite(ppl) && ppl > 0) {
-        const liters = eur / ppl;
-        outEl.textContent = `${liters.toFixed(2).replace('.', ',')} L`;
-      } else {
-        outEl.textContent = '0,00 L';
+      const v = { eur: rfNum('rfInEur'), lit: rfNum('rfInLit'), ppl: rfNum('rfInPpl') };
+      let nota = 'Detta o scrivi due valori su tre: calcolo il terzo';
+
+      if (!soloVista) {
+        let noti;
+        if (rfOrdine.length >= 2) noti = rfOrdine.slice(-2);
+        else if (rfOrdine.length === 1) noti = rfOrdine[0] === 'ppl' ? ['ppl'] : [rfOrdine[0], 'ppl'];   // il prezzo è quello dell'ultimo pieno
+        else noti = ['ppl'];
+        if (noti.length === 2) {
+          const d = ['eur', 'lit', 'ppl'].find(c => !noti.includes(c));
+          if (d === 'lit' && v.eur && v.ppl) { v.lit = v.eur / v.ppl; rfScrivi('rfInLit', v.lit, 2); nota = 'Litri calcolati da importo e prezzo/L'; }
+          else if (d === 'eur' && v.lit && v.ppl) { v.eur = v.lit * v.ppl; rfScrivi('rfInEur', v.eur, 2); nota = 'Importo calcolato da litri e prezzo/L'; }
+          else if (d === 'ppl' && v.eur && v.lit) { v.ppl = v.eur / v.lit; rfScrivi('rfInPpl', v.ppl, 3); nota = 'Prezzo/L calcolato da importo e litri'; }
+        }
+      } else if (v.eur && v.lit && v.ppl) {
+        nota = 'Tre valori inseriti';
       }
+
+      outEl.textContent = (v.lit ? v.lit.toFixed(2).replace('.', ',') : '0,00') + ' L';
+      if (noteEl) noteEl.textContent = nota;
       validateHudRefuelOdo(false);
     }
 
     function saveHudRefuelEntry(forceLowerOdo = false) {
-      const eur = parseFloat(String(document.getElementById('rfInEur')?.value || '').replace(',', '.'));
-      const ppl = parseFloat(String(document.getElementById('rfInPpl')?.value || '').replace(',', '.'));
+      let eur = rfNum('rfInEur');
+      let lit = rfNum('rfInLit');
+      let ppl = rfNum('rfInPpl');
       const odo = parseInt(String(document.getElementById('rfInOdo')?.value || ''), 10);
 
-      if (!Number.isFinite(eur) || eur <= 0 || !Number.isFinite(ppl) || ppl <= 0) {
-        showHudToast('Inserisci importo (€) e prezzo/L validi');
+      if ([eur, lit, ppl].filter(Boolean).length < 2) {
+        showHudToast('Inserisci almeno due tra importo (€), litri e prezzo/L');
         return;
       }
+      if (!eur) eur = lit * ppl;
+      if (!lit) lit = eur / ppl;
+      if (!ppl) ppl = eur / lit;
 
       if (!Number.isFinite(odo) || odo <= 0) {
         showHudToast('Inserisci i km totali del contachilometri');
@@ -2480,24 +2627,26 @@
 
       const lastOdo = getLatestOdometerKm();
       if (!forceLowerOdo && lastOdo > 0 && odo < lastOdo) {
-        validateHudRefuelOdo(true);
+        validateHudRefuelOdo(true, true);
+        const warnBox = document.getElementById('rfOdoWarning');
+        if (warnBox) { warnBox.classList.remove('rf-allarme'); void warnBox.offsetWidth; warnBox.classList.add('rf-allarme'); }
         const saveBtn = document.getElementById('rfSaveBtn');
         if (saveBtn) {
-          saveBtn.textContent = `Conferma comunque (${odo.toLocaleString('it-IT')} km)`;
-          saveBtn.className = 'w-full py-3 rounded-2xl bg-gradient-to-r from-amber-600 to-rose-600 text-white font-bold text-sm shadow-lg active:scale-95 transition';
+          saveBtn.dataset.forza = '1';
+          saveBtn.textContent = `Km inferiori: conferma comunque (${odo.toLocaleString('it-IT')} km)`;
+          saveBtn.className = 'w-full py-3 rounded-2xl pv-btn-rosso text-white font-bold text-sm shadow-lg active:scale-95 transition';
           saveBtn.onclick = () => saveHudRefuelEntry(true);
         }
         return;
       }
 
-      const liters = +(eur / ppl).toFixed(2);
       HUD_REFUELS.unshift({
         id: Date.now(),
         type: hudRefuelSelectedType,
         date: getLocalDateIso(),
         eur: +eur.toFixed(2),
         ppl: +ppl.toFixed(3),
-        liters,
+        liters: +lit.toFixed(2),
         odo,
         fullTank: hudRefuelFullTank,
         ecoMode: hudEcoMode
@@ -2506,7 +2655,7 @@
       syncAllHudBadgesFromState();
       saveHudPersistentState();
       closeHudSheet();
-      showHudToast(`Salvato ${hudRefuelSelectedType} (${hudRefuelFullTank ? 'Pieno' : 'Rabbocco'}): ${eur.toFixed(2)} € ✓`);
+      showHudToast(`Salvato ${hudRefuelSelectedType} (${hudRefuelFullTank ? 'Pieno' : 'Rabbocco'}): ${eur.toFixed(2)} € · ${lit.toFixed(2)} L ✓`);
     }
 
     function openHudRefuelSheet(initialType = 'GPL', autoVoice = false) {
@@ -2515,8 +2664,20 @@
       const latestPpl = getLatestFuelPrice(initialType);
       const defaultPpl = latestPpl != null ? latestPpl.toFixed(3) : '';
       const defaultOdo = getLatestOdometerKm() || '';
+      rfOrdine = [];
+      rfOdoAvvisoVisto = '';
       const html = `
         <div class="space-y-3">
+          <div id="rfOdoWarning" class="hidden sticky top-0 z-20 px-3 py-2.5 rounded-xl rf-allarme-box flex items-center justify-between gap-2 tnum">
+            <div class="flex items-start gap-2">
+              <span class="rf-allarme-icona" aria-hidden="true">!</span>
+              <div id="rfOdoWarningText" class="text-[12px] text-white leading-snug"></div>
+            </div>
+            <button type="button" onclick="fixHudRefuelOdoToLatest()"
+                    class="px-2.5 py-1.5 rounded-lg pv-btn-chiaro font-bold text-[10px] shrink-0 active:scale-95 transition">
+              Usa ${Number(defaultOdo || 0).toLocaleString('it-IT')}
+            </button>
+          </div>
           <div class="grid grid-cols-2 gap-2">
             <button id="rfBtnGpl" type="button" onclick="setHudRefuelType('GPL')"
                     class="py-2 rounded-xl ${initialType === 'GPL' ? 'bg-teal-700/80 border border-teal-300/60 text-white' : 'bg-slate-900 border border-slate-700 text-slate-400'} font-bold text-xs transition">
@@ -2530,7 +2691,7 @@
 
           <div class="p-2.5 rounded-2xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-between gap-2">
             <div id="rfVoiceTranscript" class="text-[11px] text-slate-300 leading-snug flex-1">
-              Es: <span class="text-teal-300 font-semibold">"GPL pieno 25 euro prezzo 0719 a 11950 km"</span>
+              Es: <span class="text-teal-300 font-semibold">"GPL pieno 18 litri 25 euro a 11950 chilometri"</span>
             </div>
             <button type="button" id="rfMicInsideBtn" onclick="toggleHudSpeechRecognition('refuel')"
                     class="w-9 h-9 rounded-full bg-teal-900/70 border border-teal-400/50 text-teal-300 flex items-center justify-center shrink-0 active:scale-90 transition">
@@ -2547,20 +2708,25 @@
 
           <div class="grid grid-cols-3 gap-2 tnum">
             <div>
-              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Importo (€)</label>
-              <input id="rfInEur" type="number" step="0.01" placeholder="20,00" oninput="updateHudRefuelLitersPreview()"
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Importo €</label>
+              <input id="rfInEur" type="number" step="0.01" inputmode="decimal" placeholder="25,00" oninput="updateHudRefuelLitersPreview('eur')"
                      class="w-full px-2.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white font-hud font-bold text-sm" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Litri</label>
+              <input id="rfInLit" type="number" step="0.01" inputmode="decimal" placeholder="34,77" oninput="updateHudRefuelLitersPreview('lit')"
+                     class="w-full px-2.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-emerald-300 font-hud font-bold text-sm" />
             </div>
             <div>
               <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Prezzo €/L</label>
-              <input id="rfInPpl" type="number" step="0.001" value="${defaultPpl}" placeholder="${initialType === 'GPL' ? '0,719' : '1,769'}" oninput="updateHudRefuelLitersPreview()"
+              <input id="rfInPpl" type="number" step="0.001" inputmode="decimal" value="${defaultPpl}" placeholder="${initialType === 'GPL' ? '0,719' : '1,769'}" oninput="updateHudRefuelLitersPreview('ppl')"
                      class="w-full px-2.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 font-hud font-bold text-sm" />
             </div>
-            <div>
-              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Km Totali</label>
-              <input id="rfInOdo" type="number" step="1" value="${defaultOdo}" placeholder="11950" oninput="validateHudRefuelOdo(false)" onchange="validateHudRefuelOdo(true)"
-                     class="w-full px-2.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white font-hud font-bold text-sm" />
-            </div>
+          </div>
+          <div class="tnum">
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Km totali del contachilometri</label>
+            <input id="rfInOdo" type="number" step="1" inputmode="numeric" value="${defaultOdo}" placeholder="11950" oninput="validateHudRefuelOdo(false)" onchange="validateHudRefuelOdo(true, true)"
+                   class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-hud font-bold text-base" />
           </div>
 
           <div class="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between text-xs">
@@ -2577,17 +2743,12 @@
             </div>
           </div>
 
-          <div id="rfOdoWarning" class="hidden px-3 py-2 rounded-xl bg-amber-950/75 border border-amber-400/55 flex items-center justify-between gap-2 tnum">
-            <div id="rfOdoWarningText" class="text-[11px] text-amber-200 leading-snug"></div>
-            <button type="button" onclick="fixHudRefuelOdoToLatest()"
-                    class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/40 text-amber-100 font-bold text-[10px] shrink-0 active:scale-95 transition">
-              Usa ${Number(defaultOdo || 0).toLocaleString('it-IT')}
-            </button>
-          </div>
-
-          <div class="px-3 py-2 rounded-xl bg-slate-900/95 border border-cyan-400/25 flex items-center justify-between tnum">
-            <span class="text-[11px] font-semibold text-slate-300">Litri calcolati automaticamente</span>
-            <span id="rfCalcLiters" class="font-hud font-bold text-base text-cyan-300">0,00 L</span>
+          <div class="px-3 py-2 rounded-xl bg-slate-900/95 border border-cyan-400/25 tnum">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-slate-300">Litri</span>
+              <span id="rfCalcLiters" class="font-hud font-bold text-base text-cyan-300">0,00 L</span>
+            </div>
+            <div id="rfCalcNote" class="text-[10px] text-slate-400 mt-0.5">Detta o scrivi due valori su tre: calcolo il terzo</div>
           </div>
 
           <button id="rfSaveBtn" type="button" onclick="saveHudRefuelEntry(false)"
@@ -2600,65 +2761,166 @@
       if (autoVoice) setTimeout(() => startHudSpeechRecognition('refuel'), 180);
     }
 
+    /* ---- Parser vocale rifornimento v2: numeri a parole, litri, km, prezzo ---- */
+    const NUM_UNITA = { zero: 0, uno: 1, una: 1, un: 1, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9,
+      dieci: 10, undici: 11, dodici: 12, tredici: 13, quattordici: 14, quindici: 15, sedici: 16, diciassette: 17, diciotto: 18, diciannove: 19 };
+    const NUM_DECINE = [['venti', 'vent', 20], ['trenta', 'trent', 30], ['quaranta', 'quarant', 40], ['cinquanta', 'cinquant', 50],
+      ['sessanta', 'sessant', 60], ['settanta', 'settant', 70], ['ottanta', 'ottant', 80], ['novanta', 'novant', 90]];
+
+    function numSotto100(s) {
+      if (s === '') return 0;
+      if (Object.prototype.hasOwnProperty.call(NUM_UNITA, s)) return NUM_UNITA[s];
+      for (const [pieno, elisa, val] of NUM_DECINE) {
+        let resto = null;
+        if (s.startsWith(pieno)) resto = s.slice(pieno.length);
+        else if (s.startsWith(elisa)) resto = s.slice(elisa.length);
+        if (resto === null) continue;
+        if (resto === '') return val;
+        if (Object.prototype.hasOwnProperty.call(NUM_UNITA, resto) && NUM_UNITA[resto] >= 1 && NUM_UNITA[resto] <= 9) return val + NUM_UNITA[resto];
+      }
+      return null;
+    }
+
+    function numSotto1000(s) {
+      if (s === '') return 0;
+      const m = s.match(/^(due|tre|quattro|cinque|sei|sette|otto|nove)?cento(.*)$/);
+      if (m) {
+        const r = numSotto100(m[2]);
+        return r === null ? null : (m[1] ? NUM_UNITA[m[1]] : 1) * 100 + r;
+      }
+      return numSotto100(s);
+    }
+
+    // "undicimilanovecentocinquanta" → 11950; ritorna null se non è un numero in lettere
+    function numeroInLettere(parola) {
+      const s = String(parola || '').replace(/[éè]/g, 'e');
+      if (!s) return null;
+      if (s.includes('mila') || s.startsWith('mille')) {
+        let sx, dx;
+        if (s.startsWith('mille')) { sx = 1; dx = s.slice(5); }
+        else {
+          const i = s.indexOf('mila');
+          const parteSx = s.slice(0, i);
+          sx = numSotto1000(parteSx);
+          dx = s.slice(i + 4);
+        }
+        const r = numSotto1000(dx);
+        return (sx === null || sx === 0 || r === null) ? null : sx * 1000 + r;
+      }
+      return numSotto1000(s);
+    }
+
+    // Sostituisce nel testo i numeri detti a parole con le cifre
+    function paroleInCifre(testo) {
+      const tok = testo.split(/\s+/).filter(Boolean);
+      const out = [];
+      let i = 0;
+      const eNumerico = (t) => t === 'mila' || t === 'mille' || t === 'cento' || numeroInLettere(t) !== null;
+      while (i < tok.length) {
+        if (!eNumerico(tok[i])) { out.push(tok[i]); i++; continue; }
+        // costruisco il blocco numerico contiguo (la 'e' lega solo dopo centinaia/migliaia)
+        const blocco = [];
+        let j = i;
+        while (j < tok.length) {
+          if (eNumerico(tok[j])) { blocco.push(tok[j]); j++; continue; }
+          if (tok[j] === 'e' && j + 1 < tok.length && eNumerico(tok[j + 1])) {
+            const finora = numeroInLettere(blocco.join('').replace(/[éè]/g, 'e'));
+            if (finora !== null && finora >= 100) { blocco.push('e'); j++; continue; }
+          }
+          break;
+        }
+        // prendo il prefisso piu' lungo che sia un numero valido
+        let preso = 0, valore = null;
+        for (let k = blocco.length; k >= 1; k--) {
+          const v = numeroInLettere(blocco.slice(0, k).filter(x => x !== 'e').join('').replace(/[éè]/g, 'e'));
+          if (v !== null && blocco[k - 1] !== 'e') { preso = k; valore = v; break; }
+        }
+        if (valore === null) { out.push(tok[i]); i++; continue; }
+        const unico = blocco.slice(0, preso).join('');
+        const prec = out.length ? out[out.length - 1] : '';
+        const dopoCifra = /^\d+$/.test(prec) || prec === 'virgola' || prec === 'punto';
+        const seguito = tok[i + preso];
+        // "uno/un/una" da soli sono articoli ("un pieno"): li lascio, salvo dopo una cifra o davanti a "virgola"
+        if (preso === 1 && /^(un|una|uno)$/.test(unico) && !dopoCifra && seguito !== 'virgola') { out.push(tok[i]); i++; continue; }
+        out.push(String(valore));
+        i += preso;
+      }
+      return out.join(' ');
+    }
+
     function parseHudRefuelVoice(rawText) {
-      let text = String(rawText || '').toLowerCase();
+      let text = ' ' + String(rawText || '').toLowerCase().replace(/[éè]/g, 'e').replace(/€/g, ' euro ').replace(/\s+/g, ' ') + ' ';
       let type = null;
-      if (/\bgpl\b|\bgas\b/.test(text)) type = 'GPL';
+      if (/\bgpl\b|\bgas\b|\bgi pi elle\b/.test(text)) type = 'GPL';
       else if (/\bbenzina\b|\bverde\b/.test(text)) type = 'Benzina';
 
       let fullTank = null;
-      if (/\brabbocco\b|\bparziale\b|\bnon pieno\b/.test(text)) fullTank = false;
+      if (/\brabbocco\b|\bparziale\b|\bnon pieno\b|\bmezzo\b/.test(text)) fullTank = false;
       else if (/\bpieno\b/.test(text)) fullTank = true;
 
-      text = text.replace(/(\d{1,2})\.(\d{3})\b/g, '$1$2');
-      text = text.replace(/\bzero\s+(\d)\s+(\d)\s+(\d)\b/g, '0.$1$2$3');
-      text = text.replace(/\bzero\s+(\d)\s+(\d)\b/g, '0.$1$2');
-      text = text.replace(/\bzero\s+(\d{2,3})\b/g, '0.$1');
-      text = text.replace(/\b([012])\s*(?:e|virgola|punto)\s*(\d{2,3})\b/g, '$1.$2');
+      text = paroleInCifre(text.trim());
+      text = ' ' + text + ' ';
+      // decimali detti a voce: "0 virgola 7 1 9", "18 virgola 5", "0 719"
+      text = text.replace(/\b(\d+)\s*(?:virgola|punto)\s*(\d)\s+(\d)\s+(\d)\b/g, '$1.$2$3$4');
+      text = text.replace(/\b(\d+)\s*(?:virgola|punto)\s*(\d)\s+(\d)\b/g, '$1.$2$3');
+      text = text.replace(/\b(\d+)\s*(?:virgola|punto)\s*(\d+)\b/g, '$1.$2');
+      text = text.replace(/\b0\s+(\d)\s+(\d)\s+(\d)\b/g, '0.$1$2$3');
+      text = text.replace(/\b0\s+(\d{2,3})\b/g, '0.$1');
+      text = text.replace(/,(\d)/g, '.$1');
+      text = text.replace(/(?<![\d.])0(\d{3})(?![\d.])/g, '0.$1');   // "0719" = 0,719
+      // separatore delle migliaia: "11.950", "11 950"
+      text = text.replace(/\b(\d{2,3})\.(\d{3})\b(?!\.\d)/g, '$1$2');
+      const KMPAR = '(?:km|kilometri|chilometri|chilometro|chilometraggio|contachilometri|contakm|odometro)';
+      text = text.replace(new RegExp('\\b([1-9])\\.(\\d{3})\\b(?=\\s*' + KMPAR + '\\b)(?!\\s*' + KMPAR + '\\s*\\d)', 'g'), '$1$2');
+      text = text.replace(new RegExp('(?<![\\d.])([1-9]\\d{1,2})\\s(\\d{3})\\b(?=\\s*' + KMPAR + ')', 'g'), '$1$2');
+      text = text.replace(new RegExp('(\\b' + KMPAR + '\\s*)([1-9]\\d{1,2})\\s(\\d{3})\\b', 'g'), '$1$2$3');
 
-      let odo = null;
-      const odoCtx = text.match(/(?:a\s*)?€?\s*(\d{3,6})\s*(?:km|chilometri)\b/) || text.match(/\b(?:km|chilometri|odometro)\s*€?\s*(\d{3,6})\b/);
-      if (odoCtx) {
-        odo = parseInt(odoCtx[1], 10);
+      let odo = null, ppl = null, eur = null, lit = null;
+      const consuma = (re) => {
+        const m = text.match(re);
+        if (!m) return null;
+        text = text.replace(m[0], ' ');
+        return m;
+      };
+
+      // prezzo al litro con etichetta ("prezzo 0.719", "prezzo 719")
+      let m = consuma(/\b(?:prezzo|colonnina|al litro|costo)\s*(?:di\s*)?([012]\.\d{2,3}|0?\d{3})(?![\d.])/);
+      if (m) ppl = m[1].includes('.') ? parseFloat(m[1]) : parseFloat('0.' + m[1].replace(/^0/, ''));
+
+      // km
+      m = consuma(/(?<![\d.])(\d{3,6})\s*(?:km|kilometri|chilometri|chilometro)\b/);
+      if (!m) m = consuma(/\b(?:km|kilometri|chilometri|chilometraggio|contachilometri|contakm|odometro|totali|percorsi)\D{0,14}?(?<![\d.])(\d{3,6})\b(?![.,]\d)/);
+      if (m) odo = parseInt(m[1], 10);
+
+      // litri
+      m = consuma(/(?<![\d.])(\d{1,3}(?:\.\d{1,3})?)\s*(?:litri|litro|lt|l)\b(?!\s*\/)/);
+      if (!m) m = consuma(/\b(?:litri|litro|lt)\s*(\d{1,3}(?:\.\d{1,3})?)\b/);
+      if (m) lit = parseFloat(m[1]);
+
+      // euro (anche "25 euro e 50")
+      m = consuma(/(?<![\d.])(\d{1,3}(?:\.\d{1,2})?)\s*euro(?:\s*e\s*(\d{1,2})\b)?/);
+      if (!m) m = consuma(/\b(?:euro|importo|totale|spesa|pagato|pagati)\s*(\d{1,3}(?:\.\d{1,2})?)\b/);
+      if (m) {
+        eur = parseFloat(m[1]);
+        if (m[2]) eur += parseInt(m[2], 10) / (m[2].length === 1 ? 10 : 100);
       }
 
-      let ppl = null;
-      const zeroAttached = text.match(/\b0(\d{2,3})\b/);
-      if (zeroAttached) {
-        ppl = parseFloat(`0.${zeroAttached[1]}`);
-      }
+      // prezzo senza etichetta ("0.719", "1.769")
       if (ppl === null) {
-        const pplMatch = text.match(/(?:prezzo|colonnina|litro)\D{0,15}(\d[.,]\d{2,3})\b/) || text.match(/\b([012][.,]\d{2,3})\b/);
-        if (pplMatch) {
-          ppl = parseFloat(pplMatch[1].replace(',', '.'));
-        }
-      }
-      if (ppl === null) {
-        const fourDigitPrice = text.match(/(?:prezzo|colonnina)\D{0,12}\b([12])(\d{3})\b/);
-        if (fourDigitPrice) {
-          ppl = parseFloat(`${fourDigitPrice[1]}.${fourDigitPrice[2]}`);
-        }
+        m = consuma(/(?<![\d.])([012]\.\d{2,3})\b/);
+        if (m) ppl = parseFloat(m[1]);
       }
 
-      let eur = null;
-      const eurMatch = text.match(/(?:totale|importo|di)\s*€?\s*(\d{1,3}(?:[.,]\d{1,2})?)\b/) || text.match(/€\s*(\d{1,3}(?:[.,]\d{1,2})?)\b/) || text.match(/\b(\d{1,3}(?:[.,]\d{1,2})?)\s*euro\b/);
-      if (eurMatch) {
-        const cand = parseFloat(eurMatch[1].replace(',', '.'));
-        if (cand !== odo && cand > 2.5 && cand <= 250) eur = cand;
+      // numeri rimasti senza etichetta: li assegno per grandezza
+      const resto = (text.match(/\d+(?:\.\d+)?/g) || []).map(Number);
+      for (const n of resto) {
+        if (odo === null && Number.isInteger(n) && n >= 260) odo = n;
+        else if (ppl === null && !Number.isInteger(n) && n > 0.45 && n < 2.6) ppl = n;
+        else if (eur === null && n >= 3 && n <= 250) eur = n;
+        else if (lit === null && n >= 2 && n <= 90) lit = n;
       }
 
-      const nums = (text.match(/\d+(?:[.,]\d+)?/g) || []).map(n => parseFloat(n.replace(',', '.')));
-      for (const n of nums) {
-        if (odo === null && Number.isInteger(n) && n >= 260) {
-          odo = n;
-        } else if (ppl === null && n > 0.45 && n < 2.6) {
-          ppl = n;
-        } else if (eur === null && n >= 3 && n <= 250 && n !== odo) {
-          eur = n;
-        }
-      }
-
-      return { type, fullTank, eur, ppl, odo };
+      return { type, fullTank, eur, lit, ppl, odo };
     }
 
     /* ============================================================================
@@ -2670,6 +2932,25 @@
       const dLon = (lon2 - lon1) * Math.PI / 180;
       const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function eCasa(testo) {
+      return /^(?:a |per |verso |in )?casa(?: mia| nostra)?$/.test(String(testo || '').trim().toLowerCase());
+    }
+    // Destinazione "Casa": l'indirizzo salvato (o, in mancanza, la posizione GPS salvata come casa)
+    function destinazioneCasa() {
+      if (hudHome.address) return { name: hudHome.address, query: hudHome.address, lat: hudHome.lat, lon: hudHome.lon };
+      if (hudHome.lat != null && hudHome.lon != null) return { name: 'Casa', query: `${hudHome.lat},${hudHome.lon}`, lat: hudHome.lat, lon: hudHome.lon };
+      return null;
+    }
+    function risolviLuogo(chiave) {
+      const k = String(chiave || '').trim();
+      if (eCasa(k)) {
+        const c = destinazioneCasa();
+        return c ? { name: c.name, lat: c.lat, lon: c.lon, query: c.query, casa: true }
+                 : { name: 'Casa', lat: null, lon: null, query: '', casa: true, mancante: true };
+      }
+      return CITY_COORDS[k] || { name: k.replace(/\b\w/g, l => l.toUpperCase()), lat: null, lon: null };
     }
 
     function parseHudRouteVoice(rawText) {
@@ -2690,11 +2971,11 @@
       if (daAMatch) {
         const fKey = daAMatch[1].trim();
         const tKey = daAMatch[2].trim();
-        if (!fromCity) fromCity = CITY_COORDS[fKey] || { name: fKey.replace(/\b\w/g, l => l.toUpperCase()), lat: null, lon: null };
-        toCity = CITY_COORDS[tKey] || { name: tKey.replace(/\b\w/g, l => l.toUpperCase()), lat: null, lon: null };
+        if (!fromCity) fromCity = risolviLuogo(fKey);
+        toCity = risolviLuogo(tKey);
       } else {
         const destStr = clean.replace(/^da\s+posizione attuale\s*(?:a|verso|per)?\s*/i, '').trim();
-        toCity = CITY_COORDS[destStr] || { name: destStr.replace(/\b\w/g, l => l.toUpperCase()), lat: null, lon: null };
+        toCity = risolviLuogo(destStr);
         if (!fromCity) {
           const prevKey = (activeRoute.from || '').toLowerCase();
           fromCity = CITY_COORDS[prevKey] || { name: activeRoute.from || 'Partenza', lat: null, lon: null };
@@ -2707,7 +2988,7 @@
         distKm = +(haversineKm(fromCity.lat, fromCity.lon, toCity.lat, toCity.lon)).toFixed(1);
         isAirLine = true;
       }
-      return { from: fromCity.name, to: toCity.name, distKm, isAirLine };
+      return { from: fromCity.name, to: toCity.name, toQuery: toCity.query || '', toCasa: Boolean(toCity.casa), casaMancante: Boolean(toCity.mancante), distKm, isAirLine };
     }
 
     function openHudRouteModal(autoVoice = false) {
@@ -2739,10 +3020,31 @@
               <input id="rtInTo" type="text" value="${escapeHtmlAttr(activeRoute.to)}" placeholder="Es. Roma EUR" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white font-semibold" />
             </div>
           </div>
+          <div class="p-2.5 rounded-2xl bg-slate-900 border border-slate-700 space-y-2">
+            <label class="block text-[10px] font-bold text-slate-400 uppercase">Indirizzo di casa (preferito)</label>
+            <div class="flex items-center gap-2">
+              <input id="rtInHome" type="text" value="${escapeHtmlAttr(hudHome.address)}" placeholder="Es. Via Roma 1, Torvaianica" autocomplete="off"
+                     class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white font-semibold" />
+              <button type="button" id="rtHomeMicBtn" onclick="toggleHudSpeechRecognition('home')"
+                      class="w-9 h-9 rounded-full bg-teal-900/70 border border-teal-400/50 text-teal-300 flex items-center justify-center shrink-0 active:scale-90 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" />
+                </svg>
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="salvaCasaDaCampo()" class="py-2 rounded-xl pv-btn-verde font-bold text-[11px] active:scale-95 transition">Salva come Casa</button>
+              <button type="button" onclick="salvaCasaDaGps()" class="py-2 rounded-xl pv-btn-vetro font-bold text-[11px] active:scale-95 transition">Qui è casa (GPS)</button>
+            </div>
+            <button type="button" onclick="vaiACasa()" class="w-full py-2 rounded-xl pv-btn-ciano font-bold text-xs active:scale-95 transition">🏠 Vai a Casa</button>
+            <div class="text-[10px] text-slate-400">Dici «Casa» come destinazione: uso questo indirizzo. Lo imposti una volta sola e resta salvato.</div>
+          </div>
           <div>
             <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Distanza Itinerario (km · manuale o linea d'aria)</label>
             <input id="rtInDist" type="number" step="0.1" value="${activeRoute.distKm ?? ''}" oninput="document.getElementById('rtInAirLineFlag').value='0'" placeholder="Inserisci a mano o detta località note" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 font-hud font-bold" />
             <input id="rtInAirLineFlag" type="hidden" value="${activeRoute.isAirLine ? '1' : '0'}" />
+            <input id="rtInToQuery" type="hidden" value="${escapeHtmlAttr(activeRoute.toQuery || '')}" />
           </div>
           <button type="button" onclick="applyHudCustomRoute()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-teal-600 to-cyan-700 text-white font-bold text-sm">
             Imposta Itinerario HUD
@@ -2753,14 +3055,66 @@
       if (autoVoice) setTimeout(() => startHudSpeechRecognition('route'), 180);
     }
 
+    function salvaCasaDaCampo() {
+      const v = (document.getElementById('rtInHome')?.value || '').trim();
+      if (!v) { showHudToast('Scrivi o detta prima l’indirizzo di casa'); return false; }
+      hudHome.address = v;
+      saveHudPersistentState();
+      showHudToast('Casa salvata ✓ Ora basta dire «Casa»');
+      return true;
+    }
+    function salvaCasaDaGps() {
+      if (!lastValidGpsCoords) { showHudToast('Nessuna posizione GPS ancora: riprova fra qualche secondo'); return; }
+      hudHome.lat = +lastValidGpsCoords.lat.toFixed(6);
+      hudHome.lon = +lastValidGpsCoords.lon.toFixed(6);
+      const campo = (document.getElementById('rtInHome')?.value || '').trim();
+      if (campo) hudHome.address = campo;
+      saveHudPersistentState();
+      showHudToast('Posizione attuale salvata come Casa ✓');
+    }
+    function vaiACasa() {
+      const campo = (document.getElementById('rtInHome')?.value || '').trim();
+      if (campo && !hudHome.address) salvaCasaDaCampo();
+      const c = destinazioneCasa();
+      if (!c) { showHudToast('Prima scrivi o detta l’indirizzo di casa: lo ricordo per sempre'); document.getElementById('rtInHome')?.focus(); return; }
+      const tInp = document.getElementById('rtInTo');
+      const qInp = document.getElementById('rtInToQuery');
+      if (tInp) tInp.value = 'Casa';
+      if (qInp) qInp.value = c.query;
+      const fInp = document.getElementById('rtInFrom');
+      const dInp = document.getElementById('rtInDist');
+      const airInp = document.getElementById('rtInAirLineFlag');
+      if (c.lat != null && lastValidGpsCoords) {
+        if (fInp && !(fInp.value || '').trim()) fInp.value = 'Posizione Attuale (GPS)';
+        if (dInp) dInp.value = String(+haversineKm(lastValidGpsCoords.lat, lastValidGpsCoords.lon, c.lat, c.lon).toFixed(1));
+        if (airInp) airInp.value = '1';
+      }
+      showHudToast('Destinazione: Casa ✓ Tocca «Imposta Itinerario HUD»');
+    }
+
     function applyHudCustomRoute() {
       const from = (document.getElementById('rtInFrom')?.value || '').trim();
-      const to = (document.getElementById('rtInTo')?.value || '').trim();
+      let to = (document.getElementById('rtInTo')?.value || '').trim();
+      let toQuery = (document.getElementById('rtInToQuery')?.value || '').trim();
+      let toLabel = '';
+      if (eCasa(to)) {
+        const campo = (document.getElementById('rtInHome')?.value || '').trim();
+        if (campo && !hudHome.address) { hudHome.address = campo; saveHudPersistentState(); }
+        const c = destinazioneCasa();
+        if (!c) { showHudToast('Prima scrivi o detta l’indirizzo di casa: lo ricordo per sempre'); document.getElementById('rtInHome')?.focus(); return; }
+        to = c.name; toQuery = c.query; toLabel = 'Casa';
+      } else if (toQuery && destinazioneCasa() && toQuery === destinazioneCasa().query) {
+        toLabel = 'Casa';
+      } else {
+        toQuery = '';
+      }
       const distRaw = parseFloat(String(document.getElementById('rtInDist')?.value || '').replace(',', '.'));
       const isAirLine = document.getElementById('rtInAirLineFlag')?.value === '1';
       activeRoute = {
         from,
         to,
+        toQuery,
+        toLabel,
         distKm: Number.isFinite(distRaw) && distRaw > 0 ? distRaw : null,
         isAirLine: Number.isFinite(distRaw) && distRaw > 0 ? isAirLine : false
       };
@@ -2784,7 +3138,7 @@
         try { activeSpeechRec.stop(); } catch (e) {}
         activeSpeechRec = null;
       }
-      const btn = document.getElementById('rfMicInsideBtn') || document.getElementById('rtMicInsideBtn');
+      const btn = document.getElementById('rfMicInsideBtn') || document.getElementById('rtMicInsideBtn') || document.getElementById('rtHomeMicBtn');
       if (btn) {
         btn.classList.remove('mic-pulse-ring', 'bg-rose-600', 'text-white');
         btn.classList.add('bg-teal-900/70', 'text-teal-300');
@@ -2830,7 +3184,7 @@
     }
 
     function avviaDettaturaTastiera(targetMode) {
-      const inp = document.getElementById(targetMode === 'route' ? 'rtDettaInput' : 'rfDettaInput');
+      const inp = document.getElementById(targetMode === 'home' ? 'rtInHome' : targetMode === 'route' ? 'rtDettaInput' : 'rfDettaInput');
       if (!inp) return;
       inp.classList.remove('hidden');
       inp.value = '';
@@ -2848,16 +3202,28 @@
         const parsed = parseHudRefuelVoice(combined);
         if (parsed.type) setHudRefuelType(parsed.type);
         if (parsed.fullTank !== null) setHudRefuelFullTank(parsed.fullTank);
-        const eurInp = document.getElementById('rfInEur');
-        const pplInp = document.getElementById('rfInPpl');
         const odoInp = document.getElementById('rfInOdo');
-        if (eurInp && parsed.eur !== null) eurInp.value = parsed.eur.toFixed(2);
-        if (pplInp && parsed.ppl !== null) pplInp.value = parsed.ppl.toFixed(3);
+        // importo, litri e prezzo: ne bastano due; con tutti e tre coerenti li lascio come detti
+        const presenti = ['ppl', 'eur', 'lit'].filter(c => parsed[c] !== null);
+        if (presenti.length) {
+          if (parsed.eur !== null) rfScrivi('rfInEur', parsed.eur, 2);
+          if (parsed.lit !== null) rfScrivi('rfInLit', parsed.lit, 2);
+          if (parsed.ppl !== null) rfScrivi('rfInPpl', parsed.ppl, 3);
+          rfOrdine = presenti.slice();
+          let soloVista = false;
+          if (presenti.length === 3) {
+            const coerente = Math.abs(parsed.eur - parsed.lit * parsed.ppl) <= 0.03 * parsed.eur + 0.05;
+            if (coerente) soloVista = true; else rfOrdine = ['ppl', 'eur', 'lit'];   // non tornano: tengo importo e litri, ricalcolo il prezzo
+          }
+          updateHudRefuelLitersPreview(null, soloVista);
+        }
         if (odoInp && parsed.odo !== null) {
           odoInp.value = String(parsed.odo);
-          validateHudRefuelOdo(false);
+          validateHudRefuelOdo(false, true);   // allarme visivo immediato
         }
-        updateHudRefuelLitersPreview();
+      } else if (targetMode === 'home') {
+        const campoCasa = document.getElementById('rtInHome');
+        if (campoCasa) campoCasa.value = combined.replace(/\b\w/g, l => l.toUpperCase());
       } else if (targetMode === 'route') {
         const box = document.getElementById('routeVoiceTranscript');
         if (box) box.innerHTML = `«<span class="text-white font-semibold">${escapeHtmlAttr(combined)}</span>»`;
@@ -2870,6 +3236,12 @@
         if (tInp) tInp.value = parsedRoute.to;
         if (dInp) dInp.value = parsedRoute.distKm !== null ? String(parsedRoute.distKm) : '';
         if (airInp) airInp.value = parsedRoute.isAirLine ? '1' : '0';
+        const qInp = document.getElementById('rtInToQuery');
+        if (qInp) qInp.value = parsedRoute.toQuery || '';
+        if (parsedRoute.casaMancante) {
+          showHudToast('Non ho ancora il tuo indirizzo: scrivilo o dettalo qui sotto, poi «Salva come Casa»');
+          document.getElementById('rtInHome')?.focus();
+        }
       }
     }
 
@@ -2893,7 +3265,7 @@
       let chiuso = false;
 
       const setMicListeningUi = (active) => {
-        const micBtn = document.getElementById(targetMode === 'route' ? 'rtMicInsideBtn' : 'rfMicInsideBtn');
+        const micBtn = document.getElementById(targetMode === 'home' ? 'rtHomeMicBtn' : targetMode === 'route' ? 'rtMicInsideBtn' : 'rfMicInsideBtn');
         if (!micBtn) return;
         if (active) {
           micBtn.classList.add('mic-pulse-ring', 'bg-rose-600', 'text-white');
@@ -2914,10 +3286,10 @@
         if (activeSpeechRec === rec) activeSpeechRec = null;
         setMicListeningUi(false);
         const finale = testoCompleto();
-        const schedaAperta = document.getElementById(targetMode === 'route' ? 'rtInFrom' : 'rfInEur');
+        const schedaAperta = document.getElementById(targetMode === 'home' ? 'rtInHome' : targetMode === 'route' ? 'rtInFrom' : 'rfInEur');
         if (finale && schedaAperta) {
           applicaTestoVoce(targetMode, finale);
-          showHudToast('Ascolto completato ✓');
+          showHudToast(targetMode === 'home' ? 'Controlla l’indirizzo e tocca «Salva come Casa»' : 'Ascolto completato ✓');
           // a microfono chiuso, l'avviso dei km si può dire ad alta voce senza che venga riascoltato
           if (targetMode === 'refuel') setTimeout(() => validateHudRefuelOdo(true), 250);
         }
@@ -2952,7 +3324,7 @@
       rec.onend = () => {
         if (chiuso) return;
         // fine sessione: se stai ancora dettando, riparto subito tenendo quanto già detto
-        testoConfermato = `${testoConfermato} ${sessioneFinale}`;
+        testoConfermato = `${testoConfermato} ${sessioneFinale} ${sessioneProvvisoria}`;
         sessioneFinale = '';
         sessioneProvvisoria = '';
         if (keepVoiceListening && (Date.now() - inizio) < MAX_MS) {
@@ -3660,6 +4032,7 @@
           services: hudServices,
           contracts: hudContracts,
           route: activeRoute,
+          home: hudHome,
           hubIdx: hudHubIdx,
           horizontalLogoLayout: normalizeHorizontalLogoLayout(horizontalLogoLayout),
           horizontalLogoDataUrl: logoData,
@@ -3699,6 +4072,7 @@
           if (Array.isArray(data.services)) hudServices = data.services;
           if (Array.isArray(data.contracts)) hudContracts = data.contracts;
           if (data.route) activeRoute = Object.assign({ from: '', to: '', distKm: null, isAirLine: false }, data.route);
+          if (data.home && typeof data.home === 'object') hudHome = Object.assign({ address: '', lat: null, lon: null }, data.home);
           if (typeof data.hubIdx === 'number') hudHubIdx = data.hubIdx;
           if (typeof data.videoLayerEnabled === 'boolean') hudVideoLayerEnabled = data.videoLayerEnabled;
           if (data.horizontalLogoLayout) {
@@ -3728,7 +4102,7 @@
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       const hasDest = Boolean((activeRoute.to || '').trim());
       const mapsDestUrl = hasDest
-        ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(activeRoute.to)}&travelmode=driving`
+        ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(activeRoute.toQuery || activeRoute.to)}&travelmode=driving`
         : 'https://www.google.com/maps';
       const persistLabel = storagePersistedGranted === true ? 'Memoria Protetta ✓' : 'Memoria Standard';
       const mediaLocked = isHudMediaLocked();
@@ -4724,8 +5098,42 @@
       const scaler = document.getElementById('hudArcScaler');
       if (!zone || !scaler) return;
       const availW = zone.clientWidth || window.innerWidth;
-      const scale = Math.max(0.72, Math.min(1.0, availW / 390));
+      const scale = Math.max(0.74, Math.min(1.09, availW / 390));
       scaler.style.transform = `scale(${scale.toFixed(4)})`;
+    }
+
+    // Banda del video, in basso a destra: l'auto resta intera. Il logo Dacia si posiziona rispetto a questa banda.
+    function hudVideoRect(w, h, aspect) {
+      let bw = w * 0.58;
+      let bh = bw / aspect;
+      if (bh > h * 0.40) { bh = h * 0.40; bw = bh * aspect; }
+      return { x: w - bw, y: h * 0.86 - bh, w: bw, h: bh };
+    }
+
+    let hudLogoAspettoVideo = 0;
+    function hudPosizionaLogoDefinitivo() {
+      try {
+        if (!hudMediaFromRepo) return;
+        const slot = document.getElementById('hudHorizontalLogoSlot');
+        const shell = document.getElementById('hudAppShell');
+        if (!slot || !shell) return;
+        const w = shell.clientWidth, h = shell.clientHeight;
+        if (!w || !h) return;
+        const vid = document.getElementById('hudBgVideoEl');
+        const asp = (vid && vid.videoWidth > 0 && vid.videoHeight > 0) ? vid.videoWidth / vid.videoHeight : 700 / 868;
+        hudLogoAspettoVideo = asp;
+        const R = hudVideoRect(w, h, asp);
+        const img = document.getElementById('hudHorizontalLogoImg');
+        const ar = (img && img.naturalWidth > 0 && img.naturalHeight > 0) ? img.naturalWidth / img.naturalHeight : 1600 / 244;
+        const lw = Math.min(R.w * 0.80, 200);
+        const lh = lw / ar;
+        slot.style.width = lw.toFixed(1) + 'px';
+        slot.style.height = lh.toFixed(1) + 'px';
+        slot.style.left = (R.x + R.w * 0.54).toFixed(1) + 'px';              // al centro dell'auto
+        slot.style.top = (R.y + R.h * 0.80 + lh / 2).toFixed(1) + 'px';      // appena sotto le ruote (a circa il 74% dell'altezza)
+        slot.style.transform = 'translate(-50%, -50%)';
+        slot.style.opacity = '1';
+      } catch (e) {}
     }
 
     function resizeHudCanvas() {
@@ -4736,6 +5144,7 @@
       canvas.height = shell.clientHeight * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       updateHudArcScale();
+      hudPosizionaLogoDefinitivo();
     }
 
     function drawMapGridAndBeams(targetCtx, w, h, horizonY, isOutOfFocusBand = false) {
@@ -4844,46 +5253,44 @@
           vid.play().catch(() => {});
         }
 
-        const paneX = window.hudMapActive ? w * 0.58 : w * 0.44;
-        const paneW = w - paneX;
-        const paneH = h;
-
-        if (videoBufferCanvas.width !== Math.ceil(paneW) || videoBufferCanvas.height !== Math.ceil(paneH)) {
-          videoBufferCanvas.width = Math.max(1, Math.ceil(paneW));
-          videoBufferCanvas.height = Math.max(1, Math.ceil(paneH));
-        }
-
         const vw = vid.videoWidth;
         const vh = vid.videoHeight;
-        const videoAspect = vw / vh;
-        const targetAspect = paneW / paneH;
+        const R = hudVideoRect(w, h, vw / vh);
+        const bw = Math.max(1, Math.ceil(R.w));
+        const bh = Math.max(1, Math.ceil(R.h));
+        if (Math.abs(vw / vh - hudLogoAspettoVideo) > 0.001) hudPosizionaLogoDefinitivo();
 
-        let sx = 0, sy = 0, sw = vw, sh = vh;
-        if (videoAspect > targetAspect) {
-          sw = vh * targetAspect;
-          sx = (vw - sw) * 0.54;
-        } else {
-          sh = vw / targetAspect;
-          sy = (vh - sh) * 0.38;
+        if (videoBufferCanvas.width !== bw || videoBufferCanvas.height !== bh) {
+          videoBufferCanvas.width = bw;
+          videoBufferCanvas.height = bh;
         }
 
-        videoBufferCtx.clearRect(0, 0, paneW, paneH);
+        videoBufferCtx.globalCompositeOperation = 'source-over';
+        videoBufferCtx.clearRect(0, 0, bw, bh);
         if (canvasFilterSupported) videoBufferCtx.filter = 'brightness(1.45) contrast(1.08) saturate(1.15)';
-        videoBufferCtx.drawImage(vid, sx, sy, sw, sh, 0, 0, paneW, paneH);
+        videoBufferCtx.drawImage(vid, 0, 0, vw, vh, 0, 0, bw, bh);
         if (canvasFilterSupported) videoBufferCtx.filter = 'none';
 
+        // bordi sfumati: a sinistra verso la mappa, in alto sul cielo, in basso sulla strada
         videoBufferCtx.globalCompositeOperation = 'destination-in';
-        const fadeMask = videoBufferCtx.createLinearGradient(0, 0, paneW, 0);
-        fadeMask.addColorStop(0.0, 'rgba(0, 0, 0, 0)');
-        fadeMask.addColorStop(0.22, 'rgba(0, 0, 0, 0.95)');
-        fadeMask.addColorStop(1.0, 'rgba(0, 0, 0, 1)');
-        videoBufferCtx.fillStyle = fadeMask;
-        videoBufferCtx.fillRect(0, 0, paneW, paneH);
+        const fadeX = videoBufferCtx.createLinearGradient(0, 0, bw, 0);
+        fadeX.addColorStop(0.0, 'rgba(0, 0, 0, 0)');
+        fadeX.addColorStop(0.10, 'rgba(0, 0, 0, 1)');
+        fadeX.addColorStop(1.0, 'rgba(0, 0, 0, 1)');
+        videoBufferCtx.fillStyle = fadeX;
+        videoBufferCtx.fillRect(0, 0, bw, bh);
+        const fadeY = videoBufferCtx.createLinearGradient(0, 0, 0, bh);
+        fadeY.addColorStop(0.0, 'rgba(0, 0, 0, 0)');
+        fadeY.addColorStop(0.30, 'rgba(0, 0, 0, 1)');
+        fadeY.addColorStop(0.86, 'rgba(0, 0, 0, 1)');
+        fadeY.addColorStop(1.0, 'rgba(0, 0, 0, 0.15)');
+        videoBufferCtx.fillStyle = fadeY;
+        videoBufferCtx.fillRect(0, 0, bw, bh);
         videoBufferCtx.globalCompositeOperation = 'source-over';
 
         ctx.save();
         ctx.globalAlpha = 1;
-        ctx.drawImage(videoBufferCanvas, paneX, 0, paneW, paneH);
+        ctx.drawImage(videoBufferCanvas, R.x, R.y, R.w, R.h);
         ctx.restore();
       } else {
         // Fallback vettoriale Duster stilizzata nella fascia centro-inferiore destra
@@ -5243,6 +5650,15 @@
       const backEl = document.getElementById('hudModalBackdrop');
       if (tEl) tEl.textContent = title;
       if (sEl) sEl.textContent = subtitle;
+      const pannello = document.getElementById('hudModalPanel');
+      if (pannello) {
+        const t = String(title || '').toLowerCase();
+        const tema = /rifornim/.test(t) ? 'rifornimento' : /itinerar/.test(t) ? 'itinerario' : /contratt|scadenz/.test(t) ? 'contratti'
+          : /parcheggi/.test(t) ? 'parcheggio' : /tagliand/.test(t) ? 'tagliandi' : /storic/.test(t) ? 'storico'
+          : /impostaz|backup|pwa|mappa|logo/.test(t) ? 'impostazioni' : 'rifornimento';
+        pannello.setAttribute('data-tema', tema);
+        pannello.scrollTop = 0;
+      }
       if (bEl) bEl.innerHTML = bodyHtml;
       if (backEl) backEl.classList.remove('hidden');
     }
