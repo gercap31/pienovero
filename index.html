@@ -2430,7 +2430,7 @@
 
       if (rTitle) {
         if (activeRoute.from || activeRoute.to) {
-          const labelBase = `${activeRoute.from || 'Partenza'} → ${activeRoute.toLabel || activeRoute.to || 'Destinazione'}`;
+          const labelBase = `${(activeRoute.from || 'Partenza').replace(/^Posizione Attuale.*$/i, 'Qui')} → ${activeRoute.toLabel || activeRoute.to || 'Destinazione'}`;
           if (activeRoute.distKm != null && Number(activeRoute.distKm) > 0) {
             const dFormatted = Number(activeRoute.distKm).toFixed(1).replace('.', ',');
             rTitle.textContent = activeRoute.isAirLine
@@ -3038,7 +3038,7 @@
               <button type="button" onclick="salvaCasaDaGps()" class="py-2 rounded-xl pv-btn-vetro font-bold text-[11px] active:scale-95 transition">Qui è casa (GPS)</button>
             </div>
             <button type="button" onclick="vaiACasa()" class="w-full py-2 rounded-xl pv-btn-ciano font-bold text-xs active:scale-95 transition">🏠 Vai a Casa</button>
-            <div class="text-[10px] text-slate-400">Dici «Casa» come destinazione: uso questo indirizzo. Lo imposti una volta sola e resta salvato.</div>
+            <div class="text-[10px] text-slate-400">Tocca il microfono e detta l’indirizzo: lo salvo come Casa e torno alla mappa. Poi basta dire «Casa».</div>
           </div>
           <div>
             <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Distanza Itinerario (km · manuale o linea d'aria)</label>
@@ -3072,6 +3072,22 @@
       saveHudPersistentState();
       showHudToast('Posizione attuale salvata come Casa ✓');
     }
+    // Dopo la dettatura dell'indirizzo: lo salvo come Casa, lo imposto come destinazione e torno alla mappa
+    function confermaCasaEVaiAllaMappa() {
+      const v = (document.getElementById('rtInHome')?.value || '').trim();
+      if (!v) { showHudToast('Non ho capito l’indirizzo: riprova col microfono'); return; }
+      hudHome.address = v;
+      saveHudPersistentState();
+      const tInp = document.getElementById('rtInTo');
+      const qInp = document.getElementById('rtInToQuery');
+      const fInp = document.getElementById('rtInFrom');
+      if (tInp) tInp.value = 'Casa';
+      if (qInp) qInp.value = v;
+      if (fInp && !(fInp.value || '').trim() && lastValidGpsCoords) fInp.value = 'Posizione Attuale (GPS)';
+      applyHudCustomRoute();   // salva l'itinerario e chiude la scheda
+      showHudToast(`Casa salvata ✓ ${v}`);
+    }
+
     function vaiACasa() {
       const campo = (document.getElementById('rtInHome')?.value || '').trim();
       if (campo && !hudHome.address) salvaCasaDaCampo();
@@ -3089,7 +3105,8 @@
         if (dInp) dInp.value = String(+haversineKm(lastValidGpsCoords.lat, lastValidGpsCoords.lon, c.lat, c.lon).toFixed(1));
         if (airInp) airInp.value = '1';
       }
-      showHudToast('Destinazione: Casa ✓ Tocca «Imposta Itinerario HUD»');
+      applyHudCustomRoute();
+      showHudToast('Destinazione: Casa ✓');
     }
 
     function applyHudCustomRoute() {
@@ -3223,7 +3240,10 @@
         }
       } else if (targetMode === 'home') {
         const campoCasa = document.getElementById('rtInHome');
-        if (campoCasa) campoCasa.value = combined.replace(/\b\w/g, l => l.toUpperCase());
+        const pulito = combined
+          .replace(/^(?:il mio |l')?(?:indirizzo(?: di casa)?|casa(?: mia)?|abito|io abito|vivo)\s*(?:è|e|in|a|al|alla|:)?\s+/i, '')
+          .replace(/[.。]+$/, '').trim();
+        if (campoCasa) campoCasa.value = pulito.replace(/(^|\s)(\S)/g, (m, sp, l) => sp + l.toUpperCase());
       } else if (targetMode === 'route') {
         const box = document.getElementById('routeVoiceTranscript');
         if (box) box.innerHTML = `«<span class="text-white font-semibold">${escapeHtmlAttr(combined)}</span>»`;
@@ -3289,7 +3309,16 @@
         const schedaAperta = document.getElementById(targetMode === 'home' ? 'rtInHome' : targetMode === 'route' ? 'rtInFrom' : 'rfInEur');
         if (finale && schedaAperta) {
           applicaTestoVoce(targetMode, finale);
-          showHudToast(targetMode === 'home' ? 'Controlla l’indirizzo e tocca «Salva come Casa»' : 'Ascolto completato ✓');
+          if (targetMode === 'home') { confermaCasaEVaiAllaMappa(); return; }
+          if (targetMode === 'route') {
+            const c = destinazioneCasa();
+            const q = document.getElementById('rtInToQuery')?.value || '';
+            if (c && q && q === c.query) {
+              const fI = document.getElementById('rtInFrom');
+              if (fI && (!fI.value.trim() || fI.value.trim() === 'Partenza') && lastValidGpsCoords) fI.value = 'Posizione Attuale (GPS)';
+              applyHudCustomRoute(); showHudToast('Destinazione: Casa ✓'); return; }
+          }
+          showHudToast('Ascolto completato ✓');
           // a microfono chiuso, l'avviso dei km si può dire ad alta voce senza che venga riascoltato
           if (targetMode === 'refuel') setTimeout(() => validateHudRefuelOdo(true), 250);
         }
