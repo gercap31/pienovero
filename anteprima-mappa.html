@@ -32,6 +32,13 @@
                box-shadow: 0 0 0 3px rgba(210,180,255,0.55); }
   .pin .base { position: absolute; left: 14px; bottom: 0; width: 36px; height: 12px; border-radius: 50%;
                background: radial-gradient(ellipse, #ffd23f 0%, #f5a700 60%, rgba(245,167,0,0) 100%); }
+  .pin .halo { position: absolute; left: 50%; bottom: -14px; width: 120px; height: 40px; margin-left: -60px; border-radius: 50%;
+               border: 3px solid rgba(255,255,255,0.95); box-shadow: 0 0 22px rgba(255,255,255,0.85), inset 0 0 12px rgba(255,255,255,0.5);
+               animation: halo 2.4s ease-out infinite; }
+  @keyframes halo { 0% { transform: scale(0.35); opacity: 0.95; } 100% { transform: scale(1.35); opacity: 0; } }
+  .luce { position: absolute; inset: 0; pointer-events: none; z-index: 3; mix-blend-mode: screen;
+          background: radial-gradient(ellipse 55% 30% at 50% 58%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 45%, transparent 75%); }
+  #particelle { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
   .hud { position: absolute; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 10;
          display: flex; justify-content: space-between; gap: 8px; color: #e7f6ff; font-size: 12px; }
   .chip { background: rgba(8,14,20,0.82); border: 1px solid rgba(45,212,191,0.35); border-radius: 999px; padding: 8px 12px; }
@@ -41,6 +48,8 @@
 <body>
 <div id="map"></div>
 <div class="glow"></div>
+<div class="luce"></div>
+<canvas id="particelle"></canvas>
 <div class="tilt top"></div>
 <div class="tilt bottom"></div>
 <div class="hud">
@@ -116,7 +125,7 @@ return maplibregl$1;
 
   const C = {
     sfondo: '#0b0f14', isolato: '#14181d', strada: '#f5c518', stradaBagliore: '#ffb300',
-    minore: '#2b3138', acqua: '#17d6c4', verde: '#57d93a', edificio: '#1b1f25', edificioTop: '#2a2f36'
+    minore: '#3a424c', acqua: '#17d6c4', verde: '#57d93a', edificio: '#1c2127', edificioTop: '#353d47'
   };
 
   function sorgenti() {
@@ -127,51 +136,126 @@ return maplibregl$1;
     return DEMO ? { source: layer } : { source: 'omt', 'source-layer': layer };
   }
 
-  const stradeMaggiori = ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary', 'tertiary']]];
-  const stradeMinori = ['in', ['get', 'class'], ['literal', ['minor', 'service', 'residential', 'street']]];
+  // Gerarchia delle strade (schema OpenMapTiles)
+  const cls = (list) => ['in', ['get', 'class'], ['literal', list]];
+  const autostrade = cls(['motorway', 'trunk']);
+  const principali = cls(['primary', 'secondary']);
+  const terziarie = cls(['tertiary']);
+  const stradeMaggiori = cls(['motorway', 'trunk', 'primary', 'secondary', 'tertiary']);
+  const stradeMinori = cls(['minor', 'residential', 'street']);
+  const servizio = cls(['service', 'track']);
+  const sentieri = cls(['path', 'footway', 'cycleway', 'pedestrian', 'steps']);
+  const ferrovie = cls(['rail', 'transit']);
+  const W = (a, b) => ['interpolate', ['exponential', 1.6], ['zoom'], 13, a, 18, b];
+  // Larghezza per gerarchia: [autostrade, principali, altre] a zoom 13 e a zoom 18
+  const WC = (a, b) => ['interpolate', ['exponential', 1.6], ['zoom'], 13, ['case', autostrade, a[0], principali, a[1], a[2]], 18, ['case', autostrade, b[0], principali, b[1], b[2]]];
+  const LINEA = { 'line-cap': 'round', 'line-join': 'round' };
+  const L = (o, layer) => Object.assign(o, src(layer));
 
   const style = {
     version: 8,
     sources: sorgenti(),
+    ...(DEMO ? {} : { glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf' }),
     sky: {
       'sky-color': '#0e1a24', 'horizon-color': '#ffbe5c', 'fog-color': '#3b3020',
       'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.35
     },
+    light: { anchor: 'viewport', color: '#ffffff', intensity: 0.32, position: [1.3, 210, 35] },
     layers: [
       { id: 'sfondo', type: 'background', paint: { 'background-color': C.sfondo } },
-      Object.assign({ id: 'verde', type: 'fill', filter: ['in', ['get', 'class'], ['literal', ['park', 'grass', 'wood', 'forest', 'garden', 'recreation_ground']]],
-        paint: { 'fill-color': C.verde, 'fill-opacity': 0.55 } }, src(DEMO ? 'park' : 'landcover')),
-      ...(DEMO ? [] : [Object.assign({ id: 'parchi', type: 'fill', paint: { 'fill-color': C.verde, 'fill-opacity': 0.5 } }, src('park'))]),
-      Object.assign({ id: 'acqua', type: 'fill', paint: { 'fill-color': C.acqua, 'fill-opacity': 0.85 } }, src('water')),
-      Object.assign({ id: 'fiumi', type: 'line', paint: { 'line-color': C.acqua, 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 2, 18, 14], 'line-opacity': 0.85 } }, src('waterway')),
-      Object.assign({ id: 'minori', type: 'line', filter: stradeMinori, layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': C.minore, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 1, 18, 14] } }, src('transportation')),
-      Object.assign({ id: 'maggiori-bagliore', type: 'line', filter: stradeMaggiori, layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': C.stradaBagliore, 'line-blur': 8, 'line-opacity': 0.55, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 6, 18, 46] } }, src('transportation')),
-      Object.assign({ id: 'maggiori', type: 'line', filter: stradeMaggiori, layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': C.strada, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 2.5, 18, 26] } }, src('transportation')),
-      Object.assign({ id: 'chiome', type: 'fill-extrusion', filter: ['in', ['get', 'class'], ['literal', ['park', 'wood', 'forest', 'garden']]],
-        paint: { 'fill-extrusion-color': '#6be03f', 'fill-extrusion-height': 4, 'fill-extrusion-opacity': 0.75 } }, src(DEMO ? 'park' : 'landcover')),
-      Object.assign({ id: 'edifici', type: 'fill-extrusion', minzoom: 14,
+      // Zone d'uso del suolo: leggere differenze di tono danno trama ai quartieri
+      ...(DEMO ? [] : [
+        L({ id: 'zone', type: 'fill', paint: { 'fill-color': ['match', ['get', 'class'],
+            'residential', '#0f141a', 'industrial', '#141519', 'commercial', '#15131a', 'retail', '#15131a',
+            'school', '#111722', 'hospital', '#1a1218', 'cemetery', '#10170f', '#0d1116'], 'fill-opacity': 0.9 } }, 'landuse'),
+        L({ id: 'parcheggi-sport', type: 'fill', filter: cls(['pitch', 'stadium', 'playground', 'sports_centre']),
+            paint: { 'fill-color': '#2f9e44', 'fill-opacity': 0.45, 'fill-outline-color': '#9ef01a' } }, 'landuse')
+      ]),
+      L({ id: 'verde', type: 'fill', filter: cls(['park', 'grass', 'wood', 'forest', 'garden', 'recreation_ground', 'scrub', 'meadow']),
+        paint: { 'fill-color': C.verde, 'fill-opacity': 0.5 } }, DEMO ? 'park' : 'landcover'),
+      ...(DEMO ? [] : [L({ id: 'parchi', type: 'fill', paint: { 'fill-color': C.verde, 'fill-opacity': 0.45 } }, 'park')]),
+      L({ id: 'acqua', type: 'fill', paint: { 'fill-color': C.acqua, 'fill-opacity': 0.85 } }, 'water'),
+      L({ id: 'acqua-bordo', type: 'line', paint: { 'line-color': '#b8fff6', 'line-width': 1, 'line-opacity': 0.5 } }, 'water'),
+      L({ id: 'fiumi', type: 'line', paint: { 'line-color': C.acqua, 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 2, 18, 14], 'line-opacity': 0.85 } }, 'waterway'),
+
+      // Sentieri e ciclabili: puntinati chiari
+      L({ id: 'sentieri', type: 'line', filter: sentieri, minzoom: 15, layout: LINEA,
+        paint: { 'line-color': '#9aa6b5', 'line-opacity': 0.6, 'line-width': ['interpolate', ['linear'], ['zoom'], 15, 0.8, 18, 2], 'line-dasharray': [1, 1.5] } }, 'transportation'),
+      // Ferrovie: binario grigio con traversine bianche
+      L({ id: 'ferrovia', type: 'line', filter: ferrovie, layout: LINEA,
+        paint: { 'line-color': '#59626e', 'line-width': W(1, 4) } }, 'transportation'),
+      L({ id: 'ferrovia-traversine', type: 'line', filter: ferrovie, minzoom: 14,
+        paint: { 'line-color': '#e6edf5', 'line-opacity': 0.6, 'line-width': W(2, 8), 'line-dasharray': [0.15, 2.5] } }, 'transportation'),
+
+      // Strade di servizio e minori: bordo scuro + corpo grigio + lampioni
+      L({ id: 'servizio', type: 'line', filter: servizio, minzoom: 14, layout: LINEA,
+        paint: { 'line-color': '#2b323a', 'line-width': W(0.5, 7) } }, 'transportation'),
+      L({ id: 'minori-bordo', type: 'line', filter: stradeMinori, layout: LINEA,
+        paint: { 'line-color': '#05070a', 'line-width': W(2, 20) } }, 'transportation'),
+      L({ id: 'minori', type: 'line', filter: stradeMinori, layout: LINEA,
+        paint: { 'line-color': C.minore, 'line-width': W(1, 15) } }, 'transportation'),
+      L({ id: 'minori-mezzeria', type: 'line', filter: stradeMinori, minzoom: 16.5, layout: LINEA,
+        paint: { 'line-color': '#8c96a3', 'line-opacity': 0.55, 'line-width': 0.8, 'line-dasharray': [3, 4] } }, 'transportation'),
+      L({ id: 'lampioni', type: 'line', filter: stradeMinori, minzoom: 15, layout: LINEA,
+        paint: { 'line-color': '#ffffff', 'line-opacity': 0.75, 'line-blur': 1,
+                 'line-width': ['interpolate', ['linear'], ['zoom'], 15, 1.6, 18, 4], 'line-offset': W(0.8, 8),
+                 'line-dasharray': [0.05, 4] } }, 'transportation'),
+
+      // Strade maggiori: bagliore + bordo + corpo giallo (più chiaro per le terziarie) + anima bianca + mezzeria tratteggiata
+      L({ id: 'maggiori-bagliore', type: 'line', filter: stradeMaggiori, layout: LINEA,
+        paint: { 'line-color': C.stradaBagliore, 'line-blur': 8, 'line-opacity': 0.5, 'line-width': W(6, 46) } }, 'transportation'),
+      L({ id: 'maggiori-bordo', type: 'line', filter: stradeMaggiori, layout: LINEA,
+        paint: { 'line-color': '#4a3500', 'line-width': WC([4.5, 3.6, 3], [36, 30, 24]) } }, 'transportation'),
+      L({ id: 'maggiori', type: 'line', filter: stradeMaggiori, layout: LINEA,
+        paint: { 'line-color': ['case', terziarie, '#e8c55a', C.strada],
+                 'line-width': WC([3.2, 2.5, 2], [32, 26, 20]) } }, 'transportation'),
+      L({ id: 'maggiori-anima', type: 'line', filter: stradeMaggiori, layout: LINEA,
+        paint: { 'line-color': '#fffbe8', 'line-opacity': 0.85, 'line-blur': 0.6, 'line-width': W(0.6, 5) } }, 'transportation'),
+      L({ id: 'maggiori-corsie', type: 'line', filter: cls(['motorway', 'trunk', 'primary']), minzoom: 16,
+        paint: { 'line-color': '#5b4300', 'line-opacity': 0.8, 'line-width': 1, 'line-offset': W(0.8, 7), 'line-dasharray': [4, 4] } }, 'transportation'),
+      L({ id: 'maggiori-corsie-2', type: 'line', filter: cls(['motorway', 'trunk', 'primary']), minzoom: 16,
+        paint: { 'line-color': '#5b4300', 'line-opacity': 0.8, 'line-width': 1, 'line-offset': W(-0.8, -7), 'line-dasharray': [4, 4] } }, 'transportation'),
+
+      // Edifici: colore per altezza, contorno chiaro a terra, cornice luminosa sul tetto
+      L({ id: 'edifici-contorno', type: 'line', minzoom: 15,
+        paint: { 'line-color': '#7e8a99', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 15, 0.15, 17.5, 0.55], 'line-width': 0.7 } }, 'building'),
+      L({ id: 'chiome', type: 'fill-extrusion', filter: cls(['park', 'wood', 'forest', 'garden']),
+        paint: { 'fill-extrusion-color': '#6be03f', 'fill-extrusion-height': 4, 'fill-extrusion-opacity': 0.75 } }, DEMO ? 'park' : 'landcover'),
+      L({ id: 'edifici', type: 'fill-extrusion', minzoom: 14,
         paint: {
-          'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 8], 0, C.edificio, 40, C.edificioTop],
+          'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 8],
+            0, '#1a1f26', 12, '#262d36', 25, '#323a45', 45, '#3f4a57', 90, '#566373'],
           'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 8],
           'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
           'fill-extrusion-opacity': 0.95,
           'fill-extrusion-vertical-gradient': true
-        } }, src('building'))
+        } }, 'building'),
+      L({ id: 'tetti-luce', type: 'fill-extrusion', minzoom: 15,
+        paint: {
+          'fill-extrusion-color': '#e8f1ff',
+          'fill-extrusion-base': ['coalesce', ['get', 'render_height'], 8],
+          'fill-extrusion-height': ['+', ['coalesce', ['get', 'render_height'], 8], 0.4],
+          'fill-extrusion-opacity': 0.22
+        } }, 'building'),
+
+      // Nomi delle strade, piccoli e discreti, solo da vicino
+      ...(DEMO ? [] : [L({ id: 'nomi-strade', type: 'symbol', minzoom: 15.5,
+        layout: { 'symbol-placement': 'line', 'text-field': ['coalesce', ['get', 'name:it'], ['get', 'name']],
+                  'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 15.5, 10, 18, 13],
+                  'text-letter-spacing': 0.04, 'text-max-angle': 30 },
+        paint: { 'text-color': '#dfe7f1', 'text-halo-color': '#05070a', 'text-halo-width': 1.4, 'text-opacity': 0.85 } }, 'transportation_name')])
     ]
   };
 
   const map = new maplibregl.Map({
-    container: 'map', style, center: FALLBACK, zoom: 16.6, pitch: 58, bearing: -20,
+    container: 'map', style, center: FALLBACK, zoom: 16.9, pitch: 58, bearing: -20,
     maxPitch: 75, attributionControl: { compact: true }, antialias: true
   });
   map.setPadding({ top: 170, bottom: 0, left: 0, right: 0 }); // auto e segnaposto più in basso, più strada davanti
 
   const el = document.createElement('div');
   el.className = 'pin';
-  el.innerHTML = '<div class="head"></div><div class="hole"></div><div class="base"></div>';
+  el.innerHTML = '<div class="halo"></div><div class="head"></div><div class="hole"></div><div class="base"></div>';
   const marker = new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat(FALLBACK).addTo(map);
   window.__map = map;
 
@@ -198,6 +282,29 @@ return maplibregl$1;
       stato.textContent = 'GPS non disponibile: mostro Roma';
     }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 15000 });
   });
+  // Particelle di luce bianca che salgono piano (decorative, circa 30 fotogrammi al secondo)
+  (function particelle() {
+    const cv = document.getElementById('particelle'); const cx = cv.getContext('2d');
+    let W = 0, H = 0, last = 0; const dpr = Math.min(2, window.devicePixelRatio || 1);
+    function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener('resize', size);
+    const P = Array.from({ length: 28 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 3.5,
+      v: 0.00025 + Math.random() * 0.0006, a: 0.15 + Math.random() * 0.45, f: Math.random() * 6.28 }));
+    function frame(t) {
+      requestAnimationFrame(frame);
+      if (document.hidden || t - last < 33) return; last = t;
+      cx.clearRect(0, 0, W, H);
+      for (const p of P) {
+        p.y -= p.v; if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
+        const tw = 0.6 + 0.4 * Math.sin(t / 700 + p.f);
+        const g = cx.createRadialGradient(p.x * W, p.y * H, 0, p.x * W, p.y * H, p.r * 4);
+        g.addColorStop(0, `rgba(255,255,255,${p.a * tw})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+        cx.fillStyle = g; cx.beginPath(); cx.arc(p.x * W, p.y * H, p.r * 4, 0, 6.283); cx.fill();
+      }
+    }
+    requestAnimationFrame(frame);
+  })();
+
   map.on('error', (e) => { stato.textContent = 'Errore mappa: ' + ((e && e.error && e.error.message) || 'sconosciuto'); });
 })();
 </script>
