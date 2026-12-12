@@ -2542,7 +2542,7 @@
           </div>
           <input type="text" id="rfDettaInput" autocomplete="off" enterkeyhint="done"
                  placeholder="Tocca qui, poi il microfono della tastiera, e parla"
-                 oninput="applicaTestoVoce('refuel', this.value)"
+                 oninput="applicaTestoVoce('refuel', this.value)" onchange="validateHudRefuelOdo(true)"
                  class="hidden w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-teal-400/50 text-white text-xs" />
 
           <div class="grid grid-cols-3 gap-2 tnum">
@@ -2558,7 +2558,7 @@
             </div>
             <div>
               <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Km Totali</label>
-              <input id="rfInOdo" type="number" step="1" value="${defaultOdo}" placeholder="11950" oninput="validateHudRefuelOdo(false)"
+              <input id="rfInOdo" type="number" step="1" value="${defaultOdo}" placeholder="11950" oninput="validateHudRefuelOdo(false)" onchange="validateHudRefuelOdo(true)"
                      class="w-full px-2.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white font-hud font-bold text-sm" />
             </div>
           </div>
@@ -2794,7 +2794,6 @@
     function toggleHudSpeechRecognition(targetMode = 'refuel') {
       if (keepVoiceListening) {
         stopHudSpeechRecognition();
-        showHudToast('Ascolto completato ✓');
       } else {
         startHudSpeechRecognition(targetMode);
       }
@@ -2882,7 +2881,16 @@
       const rec = new SpeechRec();
 
       keepVoiceListening = true;
-      let lastAnnouncedBadOdo = null;
+      // Ascolto continuo: resta aperto finché parli; si chiude dopo una pausa o quando tocchi di nuovo il microfono
+      const MAX_MS = 45000;               // tetto massimo di un ascolto
+      const SILENZIO_DOPO_PAROLE = 4000;  // pausa che chiude l'ascolto dopo che hai parlato
+      const SILENZIO_INIZIALE = 10000;    // attesa se non hai ancora detto nulla
+      const inizio = Date.now();
+      let testoConfermato = '';   // frasi chiuse nelle sessioni precedenti (Android riavvia l'ascolto a ogni pausa)
+      let sessioneFinale = '';
+      let sessioneProvvisoria = '';
+      let haParlato = false;
+      let chiuso = false;
 
       const setMicListeningUi = (active) => {
         const micBtn = document.getElementById(targetMode === 'route' ? 'rtMicInsideBtn' : 'rfMicInsideBtn');
@@ -2895,50 +2903,81 @@
           micBtn.classList.add('bg-teal-900/70', 'text-teal-300');
         }
       };
+      const testoCompleto = () => `${testoConfermato} ${sessioneFinale} ${sessioneProvvisoria}`.replace(/\s+/g, ' ').trim();
+
+      const termina = () => {
+        if (chiuso) return;
+        chiuso = true;
+        keepVoiceListening = false;
+        clearTimeout(voiceSilenceTimer);
+        try { rec.stop(); } catch (e) {}
+        if (activeSpeechRec === rec) activeSpeechRec = null;
+        setMicListeningUi(false);
+        const finale = testoCompleto();
+        const schedaAperta = document.getElementById(targetMode === 'route' ? 'rtInFrom' : 'rfInEur');
+        if (finale && schedaAperta) {
+          applicaTestoVoce(targetMode, finale);
+          showHudToast('Ascolto completato ✓');
+          // a microfono chiuso, l'avviso dei km si può dire ad alta voce senza che venga riascoltato
+          if (targetMode === 'refuel') setTimeout(() => validateHudRefuelOdo(true), 250);
+        }
+      };
+      const armaSilenzio = () => {
+        clearTimeout(voiceSilenceTimer);
+        const restante = MAX_MS - (Date.now() - inizio);
+        voiceSilenceTimer = setTimeout(termina, Math.max(500, Math.min(restante, haParlato ? SILENZIO_DOPO_PAROLE : SILENZIO_INIZIALE)));
+      };
 
       activeSpeechRec = rec;
       rec.lang = 'it-IT';
-      rec.continuous = false;
+      rec.continuous = true;
       rec.interimResults = true;
       if (modo === 'locale') {
         try { rec.processLocally = true; } catch (e) { avviaDettaturaTastiera(targetMode); return; }
       }
 
-      voiceSilenceTimer = setTimeout(() => {
-        stopHudSpeechRecognition();
-      }, 14000);
-
       rec.onresult = (event) => {
-        let combined = '';
+        let fin = '', prov = '';
         for (let i = 0; i < event.results.length; i++) {
-          combined += event.results[i][0].transcript + ' ';
+          const t = event.results[i][0].transcript;
+          if (event.results[i].isFinal) fin += t + ' '; else prov += t + ' ';
         }
-        applicaTestoVoce(targetMode, combined);
+        sessioneFinale = fin;
+        sessioneProvvisoria = prov;
+        haParlato = true;
+        armaSilenzio();
+        applicaTestoVoce(targetMode, testoCompleto());   // i campi si riempiono mentre parli
       };
 
       rec.onend = () => {
-        keepVoiceListening = false;
-        clearTimeout(voiceSilenceTimer);
-        setMicListeningUi(false);
+        if (chiuso) return;
+        // fine sessione: se stai ancora dettando, riparto subito tenendo quanto già detto
+        testoConfermato = `${testoConfermato} ${sessioneFinale}`;
+        sessioneFinale = '';
+        sessioneProvvisoria = '';
+        if (keepVoiceListening && (Date.now() - inizio) < MAX_MS) {
+          try { rec.start(); return; } catch (e) {}
+        }
+        termina();
       };
 
       rec.onerror = (ev) => {
+        if (ev.error === 'no-speech' || ev.error === 'aborted') return;   // ci pensa onend
         keepVoiceListening = false;
-        clearTimeout(voiceSilenceTimer);
-        setMicListeningUi(false);
         if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
           showHudToast('Permesso microfono negato dal browser');
-        } else if (ev.error === 'no-speech') {
-          showHudToast('Non ho sentito nulla: riprova');
-        } else if (ev.error !== 'aborted') {
-          avviaDettaturaTastiera(targetMode);
+          termina();
+        } else {
+          termina();
+          if (!testoCompleto()) avviaDettaturaTastiera(targetMode);
         }
       };
 
       try {
         rec.start();
         setMicListeningUi(true);
-        showHudToast(modo === 'locale' ? 'Ti ascolto (sul telefono)' : 'Ti ascolto (servizio Google)');
+        armaSilenzio();
+        showHudToast('Ti ascolto: detta tutto con calma, tocca il microfono per finire');
       } catch (e) {
         stopHudSpeechRecognition();
         avviaDettaturaTastiera(targetMode);
