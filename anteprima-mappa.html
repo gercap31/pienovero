@@ -38,7 +38,19 @@
   @keyframes halo { 0% { transform: scale(0.35); opacity: 0.95; } 100% { transform: scale(1.35); opacity: 0; } }
   .luce { position: absolute; inset: 0; pointer-events: none; z-index: 3; mix-blend-mode: screen;
           background: radial-gradient(ellipse 55% 30% at 50% 58%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 45%, transparent 75%); }
-  #particelle { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+  /* Icona personale caricata dal telefono: ombra a terra, ombra portata e riflesso sul bordo */
+  .icona { position: relative; width: 84px; height: 112px; }
+  .icona img { position: absolute; left: 0; top: 0; width: 84px; height: auto; z-index: 2;
+               image-rendering: auto;
+               filter: drop-shadow(0 1px 0 rgba(255,255,255,0.35))
+                       drop-shadow(0 6px 4px rgba(0,0,0,0.55))
+                       drop-shadow(0 18px 14px rgba(0,0,0,0.45))
+                       contrast(1.06) saturate(1.05); }
+  .icona .ombra-terra { position: absolute; left: 50%; bottom: -6px; width: 46px; height: 14px; margin-left: -23px; z-index: 1;
+               border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.35) 45%, transparent 75%);
+               filter: blur(2px); }
+  .icona .halo { z-index: 0; }
+  #fileIcona { display: none; }
   .hud { position: absolute; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 10;
          display: flex; justify-content: space-between; gap: 8px; color: #e7f6ff; font-size: 12px; }
   .chip { background: rgba(8,14,20,0.82); border: 1px solid rgba(45,212,191,0.35); border-radius: 999px; padding: 8px 12px; }
@@ -49,12 +61,15 @@
 <div id="map"></div>
 <div class="glow"></div>
 <div class="luce"></div>
-<canvas id="particelle"></canvas>
 <div class="tilt top"></div>
 <div class="tilt bottom"></div>
 <div class="hud">
   <span class="chip" id="stato">Avvio…</span>
-  <button class="chip" id="btnSegui" type="button">Segui GPS</button>
+  <span style="display:flex; gap:8px;">
+    <button class="chip" id="btnIcona" type="button">Icona</button>
+    <button class="chip" id="btnSegui" type="button">Segui GPS</button>
+  </span>
+  <input type="file" id="fileIcona" accept="image/png,image/webp">
 </div>
 <script>/**
  * MapLibre GL JS
@@ -254,8 +269,53 @@ return maplibregl$1;
   map.setPadding({ top: 170, bottom: 0, left: 0, right: 0 }); // auto e segnaposto più in basso, più strada davanti
 
   const el = document.createElement('div');
-  el.className = 'pin';
-  el.innerHTML = '<div class="halo"></div><div class="head"></div><div class="hole"></div><div class="base"></div>';
+  const CHIAVE_ICONA = 'pv_icona_navigazione';
+  function mostraIcona(dataUrl) {
+    if (dataUrl) {
+      el.className = 'icona';
+      el.innerHTML = '<div class="halo"></div><div class="ombra-terra"></div><img alt="">';
+      el.querySelector('img').src = dataUrl;
+    } else {
+      el.className = 'pin';
+      el.innerHTML = '<div class="halo"></div><div class="head"></div><div class="hole"></div><div class="base"></div>';
+    }
+  }
+  let iconaSalvata = null;
+  try { iconaSalvata = localStorage.getItem(CHIAVE_ICONA); } catch (e) {}
+  mostraIcona(iconaSalvata);
+
+  // Carica un PNG trasparente dal telefono: resta solo in questo browser, non va su GitHub
+  const fileIcona = document.getElementById('fileIcona');
+  let appenaAzzerata = false;
+  document.getElementById('btnIcona').onclick = () => { if (appenaAzzerata) { appenaAzzerata = false; return; } fileIcona.click(); };
+  fileIcona.onchange = () => {
+    const f = fileIcona.files && fileIcona.files[0];
+    fileIcona.value = '';
+    if (!f) return;
+    const img = new Image();
+    img.onload = () => {
+      // ridotta a 600 px di altezza: nitida anche su schermo ad alta densità, leggera da salvare
+      const k = Math.min(1, 600 / img.naturalHeight);
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+      g.drawImage(img, 0, 0, c.width, c.height);
+      const url = c.toDataURL('image/png');
+      try { localStorage.setItem(CHIAVE_ICONA, url); stato.textContent = 'Icona salvata'; }
+      catch (e) { stato.textContent = 'Icona mostrata ma non salvata (spazio pieno)'; }
+      mostraIcona(url);
+      URL.revokeObjectURL(img.src);
+    };
+    img.onerror = () => { stato.textContent = 'Immagine non leggibile'; };
+    img.src = URL.createObjectURL(f);
+  };
+  // Tieni premuto «Icona» per tornare al segnaposto viola
+  let timerReset = null;
+  document.getElementById('btnIcona').addEventListener('pointerdown', () => {
+    appenaAzzerata = false;
+    timerReset = setTimeout(() => { try { localStorage.removeItem(CHIAVE_ICONA); } catch (e) {} mostraIcona(null); appenaAzzerata = true; stato.textContent = 'Segnaposto standard'; }, 1200);
+  });
+  ['pointerup', 'pointerleave'].forEach((ev) => document.getElementById('btnIcona').addEventListener(ev, () => clearTimeout(timerReset)));
   const marker = new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat(FALLBACK).addTo(map);
   window.__map = map;
 
@@ -282,29 +342,6 @@ return maplibregl$1;
       stato.textContent = 'GPS non disponibile: mostro Roma';
     }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 15000 });
   });
-  // Particelle di luce bianca che salgono piano (decorative, circa 30 fotogrammi al secondo)
-  (function particelle() {
-    const cv = document.getElementById('particelle'); const cx = cv.getContext('2d');
-    let W = 0, H = 0, last = 0; const dpr = Math.min(2, window.devicePixelRatio || 1);
-    function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    size(); addEventListener('resize', size);
-    const P = Array.from({ length: 28 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 3.5,
-      v: 0.00025 + Math.random() * 0.0006, a: 0.15 + Math.random() * 0.45, f: Math.random() * 6.28 }));
-    function frame(t) {
-      requestAnimationFrame(frame);
-      if (document.hidden || t - last < 33) return; last = t;
-      cx.clearRect(0, 0, W, H);
-      for (const p of P) {
-        p.y -= p.v; if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
-        const tw = 0.6 + 0.4 * Math.sin(t / 700 + p.f);
-        const g = cx.createRadialGradient(p.x * W, p.y * H, 0, p.x * W, p.y * H, p.r * 4);
-        g.addColorStop(0, `rgba(255,255,255,${p.a * tw})`); g.addColorStop(1, 'rgba(255,255,255,0)');
-        cx.fillStyle = g; cx.beginPath(); cx.arc(p.x * W, p.y * H, p.r * 4, 0, 6.283); cx.fill();
-      }
-    }
-    requestAnimationFrame(frame);
-  })();
-
   map.on('error', (e) => { stato.textContent = 'Errore mappa: ' + ((e && e.error && e.error.message) || 'sconosciuto'); });
 })();
 </script>
