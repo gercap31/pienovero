@@ -449,10 +449,10 @@
     }
     /* Mappa 3D reale nella zona sinistra (sotto il canvas, che lì resta trasparente) */
     .hud-map-layer {
-      position: absolute; left: 0; top: 0; bottom: 0; width: calc(48% + 24px); z-index: 3; /* sopra la vignettatura, sotto i comandi */
+      position: absolute; left: 0; top: 0; bottom: 0; width: 64%; z-index: 3; /* sopra la vignettatura, sotto i comandi */
       opacity: 0; transition: opacity 0.9s ease; background: #0b0f14;
-      -webkit-mask-image: linear-gradient(to right, #000 78%, transparent 100%);
-              mask-image: linear-gradient(to right, #000 78%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 62%, rgba(0,0,0,0.55) 80%, transparent 100%);
+              mask-image: linear-gradient(to right, #000 0%, #000 62%, rgba(0,0,0,0.55) 80%, transparent 100%);
     }
     .map-attiva .hud-map-layer { opacity: 1; }
     .map-attiva #hudBgCanvas { pointer-events: none; }
@@ -2802,7 +2802,8 @@
 
     // Modalità di dettatura: 'locale' (sul telefono), 'online' (servizio Google, solo col consenso), 'tastiera'
     let dettaturaOnlineConsentita = false;
-    try { dettaturaOnlineConsentita = localStorage.getItem('pv_dettatura_online') === '1'; } catch (e) {}
+    // Predefinito: microfono immediato (servizio Google). Spegnendolo nelle impostazioni si torna alla tastiera.
+    try { dettaturaOnlineConsentita = localStorage.getItem('pv_dettatura_online') !== '0'; } catch (e) { dettaturaOnlineConsentita = true; }
     function impostaDettaturaOnline(si) {
       dettaturaOnlineConsentita = Boolean(si);
       try { localStorage.setItem('pv_dettatura_online', si ? '1' : '0'); } catch (e) {}
@@ -2825,6 +2826,7 @@
           if (stato === 'available') return 'locale';
         } catch (e) {}
       }
+      if (navigator.onLine === false) return 'tastiera';   // senza rete il servizio Google non risponde
       return dettaturaOnlineConsentita ? 'online' : 'tastiera';
     }
 
@@ -3733,7 +3735,7 @@
               <div>
                 <div class="font-bold text-white">Dettatura vocale</div>
                 <div class="text-[10px] text-slate-400">${dettaturaOnlineConsentita
-                  ? 'Microfono dell\'app attivo: l\'audio passa dal servizio Google'
+                  ? 'Immediata: l\'audio passa dal servizio Google. Spegni per la modalità privata'
                   : 'Privata: usa il microfono della tastiera del telefono'}</div>
               </div>
               <button type="button" onclick="impostaDettaturaOnline(${dettaturaOnlineConsentita ? 'false' : 'true'}); openHudMediaAndBackupSheet()" role="switch" aria-checked="${dettaturaOnlineConsentita}"
@@ -4757,7 +4759,7 @@
       bgGrad.addColorStop(0.52, '#0D1824');
       bgGrad.addColorStop(1, '#070B11');
       ctx.fillStyle = bgGrad;
-      const mapZoneW = w * 0.48 + 24;
+      const mapZoneW = w * 0.64;
       if (window.hudMapActive) {
         // Zona sinistra trasparente: sotto c'è la mappa vera. Raccordo morbido verso destra.
         ctx.fillRect(mapZoneW, 0, w - mapZoneW, h);
@@ -4803,7 +4805,7 @@
           vid.play().catch(() => {});
         }
 
-        const paneX = w * 0.44;
+        const paneX = window.hudMapActive ? w * 0.58 : w * 0.44;
         const paneW = w - paneX;
         const paneH = h;
 
@@ -4827,19 +4829,21 @@
         }
 
         videoBufferCtx.clearRect(0, 0, paneW, paneH);
+        if (canvasFilterSupported) videoBufferCtx.filter = 'brightness(1.45) contrast(1.08) saturate(1.15)';
         videoBufferCtx.drawImage(vid, sx, sy, sw, sh, 0, 0, paneW, paneH);
+        if (canvasFilterSupported) videoBufferCtx.filter = 'none';
 
         videoBufferCtx.globalCompositeOperation = 'destination-in';
         const fadeMask = videoBufferCtx.createLinearGradient(0, 0, paneW, 0);
         fadeMask.addColorStop(0.0, 'rgba(0, 0, 0, 0)');
-        fadeMask.addColorStop(0.28, 'rgba(0, 0, 0, 0.9)');
+        fadeMask.addColorStop(0.22, 'rgba(0, 0, 0, 0.95)');
         fadeMask.addColorStop(1.0, 'rgba(0, 0, 0, 1)');
         videoBufferCtx.fillStyle = fadeMask;
         videoBufferCtx.fillRect(0, 0, paneW, paneH);
         videoBufferCtx.globalCompositeOperation = 'source-over';
 
         ctx.save();
-        ctx.globalAlpha = 0.98;
+        ctx.globalAlpha = 1;
         ctx.drawImage(videoBufferCanvas, paneX, 0, paneW, paneH);
         ctx.restore();
       } else {
