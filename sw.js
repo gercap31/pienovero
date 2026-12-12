@@ -1,8 +1,9 @@
-const CACHE_NAME = 'pienovero-hud-v2.2.3';
+const CACHE_NAME = 'pienovero-hud-v2.3.0';
 // Indispensabili: se uno manca, l'installazione fallisce e resta attiva la versione precedente
 const CORE_REQUIRED = ['./', './index.html', './manifest.webmanifest'];
 // Facoltativi: se mancano, l'app funziona lo stesso
-const CORE_OPTIONAL = ['./icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+const CORE_OPTIONAL = ['./icon-192.png', './icon-512.png', './icon-maskable-512.png',
+  './lib/maplibre-gl.js', './lib/maplibre-gl.css'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -33,7 +34,10 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+  // Tessere della mappa e altri siti: direttamente in rete, senza passare dalla memoria dell'app
   if (url.origin !== self.location.origin) return;
+  // Logo e video della cartella media: li gestisce l'app (memoria locale), qui vanno sempre in rete
+  if (url.pathname.includes('/media/')) return;
 
   // Pagina: prima la cache, così l'app si apre anche senza rete (galleria, modalità aereo)
   if (req.mode === 'navigate') {
