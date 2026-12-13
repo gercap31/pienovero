@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pienovero-hud-v2.3.5';
+const CACHE_NAME = 'pienovero-hud-v2.3.8';
 // Indispensabili: se uno manca, l'installazione fallisce e resta attiva la versione precedente
 const CORE_REQUIRED = ['./', './index.html', './manifest.webmanifest'];
 // Facoltativi: se mancano, l'app funziona lo stesso

@@ -938,6 +938,119 @@
       border-color: #22d3ee;
     }
   </style>
+
+<style id="mockup-v236">
+/* 1. icona navigazione piu' piccola e sempre pulsante */
+.hud-map-icona { width: 62px !important; height: 84px !important; }
+.hud-map-icona img { width: 62px !important; animation: mappaBattito 1.6s ease-in-out infinite !important; }
+.hud-map-icona .bagliore { width: 86px !important; height: 86px !important; margin-left: -43px !important; animation: mappaBagliore 1.6s ease-in-out infinite !important; }
+.hud-map-icona .alone { width: 76px !important; height: 24px !important; margin-left: -38px !important; bottom: -9px !important; animation: mappaAlone 1.6s ease-out infinite !important; }
+.hud-map-icona .ombra { width: 34px !important; margin-left: -17px !important; }
+
+/* 4. barra superiore: palette e forma dell'arco delle sfere */
+.asphalt-hud-box {
+  border: 2px solid transparent !important;
+  border-radius: 26px 26px 34px 34px !important;
+  background:
+    radial-gradient(120% 90% at 82% 120%, rgba(45,212,191,0.16) 0%, rgba(0,0,0,0) 60%) padding-box,
+    linear-gradient(160deg, rgba(18,34,48,0.94), rgba(9,16,26,0.96)) padding-box,
+    linear-gradient(90deg, #E11D48 0%, #64748B 24%, #2DD4BF 50%, #94A3B8 74%, #F59E0B 100%) border-box !important;
+  box-shadow: 0 0 22px rgba(225,29,72,0.18), 0 0 26px rgba(45,212,191,0.18), 0 0 22px rgba(245,158,11,0.16), 0 10px 26px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.10) !important;
+  padding-bottom: 16px !important;
+}
+.mk-arco { position: absolute; left: 6%; right: 6%; bottom: -1px; height: 22px; pointer-events: none; }
+#hudSpeedGaugeWrap { border-radius: 50%; }
+#hudSpeedGaugeWrap::before { content: ''; position: absolute; inset: -3px; border-radius: 50%;
+  background: conic-gradient(from 200deg, #E11D48, #64748B, #2DD4BF, #94A3B8, #F59E0B, #E11D48);
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 64%); mask: radial-gradient(circle, transparent 62%, #000 64%);
+  filter: drop-shadow(0 0 6px rgba(45,212,191,0.6)); }
+
+/* 3. tasti +GPL e +Benzina: piu' grandi, lucidi, interattivi */
+.hud-bottom-dock button.mk-tasto { height: 52px !important; border-radius: 20px !important; font-size: 15px !important; letter-spacing: 0.02em;
+  position: relative; overflow: hidden; transform: translateZ(0); transition: transform .15s ease, box-shadow .2s ease; }
+.hud-bottom-dock button.mk-tasto::before { content: ''; position: absolute; left: 6%; right: 6%; top: 3px; height: 45%; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.42), rgba(255,255,255,0)); pointer-events: none; }
+.hud-bottom-dock button.mk-tasto::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent); animation: mkLuccichio 3.2s ease-in-out infinite; }
+.hud-bottom-dock button.mk-tasto svg { width: 20px !important; height: 20px !important; filter: drop-shadow(0 0 4px rgba(255,255,255,0.6)); }
+.mk-gpl { background: linear-gradient(160deg, #3fd0c4 0%, #14928a 45%, #0b5560 100%) !important; border: 1.5px solid rgba(204,251,241,0.85) !important;
+  box-shadow: 0 0 18px rgba(45,212,191,0.55), 0 6px 14px rgba(0,0,0,0.55), inset 0 -4px 8px rgba(4,47,46,0.6) !important; }
+.mk-benz { background: linear-gradient(160deg, #ffd36b 0%, #e0901a 45%, #8a4b0c 100%) !important; border: 1.5px solid rgba(254,243,199,0.9) !important;
+  box-shadow: 0 0 18px rgba(245,158,11,0.55), 0 6px 14px rgba(0,0,0,0.55), inset 0 -4px 8px rgba(69,26,3,0.6) !important; }
+.mk-tasto:active { transform: scale(0.94) !important; }
+@keyframes mkLuccichio { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+</style>
+
+<style id="v236-grande">
+/* v2.3.6: arco e sfere piu' grandi, caratteri piu' leggibili dalla posizione di guida */
+.hud-arc-zone { height: 396px; }
+#hudArcScaler { width: 390px; height: 380px; }
+.orb-node { width: 56px; height: 56px; }
+.orb-inner { width: 38px; height: 38px; }
+.orb-inner svg { width: 22px !important; height: 22px !important; }
+.orb-label { max-width: 118px; line-height: 1.2; }
+.orb-label > div:first-child { font-size: 13.5px !important; letter-spacing: 0.02em; }
+.orb-label > div:last-child { font-size: 12.5px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hub-circle-hud { left: 26px; top: 116px; width: 148px; height: 148px; }
+.hub-circle-hud > div { max-width: 120px; }
+#hubSlideTitle { font-size: 11px !important; }
+#hubSlideValue { font-size: 28px !important; }
+#hubSlideSub { font-size: 11px !important; }
+
+/* corona tagliandi */
+#serviceCorona line.cs { stroke-width: 0.8; stroke-linecap: round; opacity: 0.28; transition: stroke 0.5s ease, opacity 0.5s ease; }
+#serviceCorona line.cs.mid { stroke-width: 1.3; }
+#serviceCorona line.cs.maj { stroke-width: 1.8; opacity: 0.75; }
+#serviceCorona line.cs.on { opacity: 1; }
+#serviceCorona .cz-arc { fill: none; stroke-width: 1.1; opacity: 0.7; }
+#serviceCorona .cz-arc[data-s="0"] { stroke: #5fbf9a; }
+#serviceCorona .cz-arc[data-s="1"] { stroke: #d9b25a; }
+#serviceCorona .cz-arc[data-s="2"] { stroke: #d9596b; }
+#serviceCoronaDot { fill: #ffffff; transition: cx 0.8s ease, cy 0.8s ease; }
+#serviceCorona.allarme #serviceCoronaDot, #serviceCorona.allarme line.cs.on { animation: coronaAllarme 1.6s ease-in-out infinite; }
+@keyframes coronaAllarme { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.orb-inner.emb-disc { background: radial-gradient(circle at 40% 32%, #3b4a5c 0%, #1a2330 60%, #0b1119 100%) !important;
+  border: 1px solid var(--emb-bordo, #5fbf9a); box-shadow: 0 6px 12px rgba(0,0,0,0.6), inset 0 -3px 6px rgba(0,0,0,0.6) !important; overflow: hidden; }
+.emb-rot { position: absolute; inset: 0; transition: transform 0.8s ease; }
+.emb-rot img { position: absolute; left: 50%; top: 50%; width: 31px; height: auto; transform: translate(-50%, -50%); filter: drop-shadow(0 1px 1.5px rgba(0,0,0,0.8)); }
+.emb-tacca { position: absolute; left: 50%; top: 1.5px; width: 1.6px; height: 4px; margin-left: -0.8px; border-radius: 1px; background: #fff; }
+.orb-label { margin-left: 5px; }
+
+/* sfere a destra dell'hub: etichette allineate a sinistra */
+.orb-label { text-align: left !important; max-width: 104px; }
+/* hub piu' trasparente: si vede la mappa dietro */
+.hub-circle-hud {
+  background: radial-gradient(circle at 32% 24%, rgba(30, 58, 82, 0.14) 0%, rgba(12, 22, 36, 0.08) 58%, rgba(6, 11, 19, 0.16) 100%) !important;
+  backdrop-filter: blur(1.5px) !important; -webkit-backdrop-filter: blur(1.5px) !important;
+  border: 1px solid rgba(103, 232, 249, 0.30) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.30), inset 0 1px 3px rgba(255, 255, 255, 0.12) !important;
+}
+.hub-circle-hud > div { text-shadow: 0 1px 2px #000, 0 2px 10px rgba(0, 0, 0, 0.95); }
+
+/* barra in alto: caratteri piu' grandi */
+.asphalt-hud-box button.truncate { font-size: 14.5px !important; }
+.asphalt-hud-box #hudTelemetrySourceBadge { font-size: 10px !important; padding: 2px 6px !important; }
+.asphalt-hud-box .grid { gap: 2px 6px; }
+.asphalt-hud-box .grid > div > div:first-child { font-size: 10px !important; letter-spacing: 0.02em; white-space: nowrap; }
+.asphalt-hud-box .grid .font-hud { font-size: 17px !important; line-height: 1.15; white-space: nowrap; }
+.asphalt-hud-box .grid .font-hud span[id$="Unit"] { font-size: 11px !important; }
+.asphalt-hud-box #hudTripPartialBadge { font-size: 8.5px !important; }
+.asphalt-hud-box .btn-refresh { --btn-size: 36px; }
+.asphalt-hud-box button[title="Detta itinerario a voce"] { width: 38px !important; height: 38px !important; }
+.asphalt-hud-box button[title="Detta itinerario a voce"] svg { width: 19px !important; height: 19px !important; }
+#hudSpeedGaugeWrap { width: 76px; height: 76px; }
+.hud-bottom-dock button.mk-tasto { font-size: 15px !important; white-space: nowrap; }
+@media (max-width: 392px) {
+  .asphalt-hud-box button.truncate { font-size: 13px !important; }
+  .asphalt-hud-box #hudTelemetrySourceBadge { font-size: 8.5px !important; padding: 1px 4px !important; }
+  .asphalt-hud-box .grid { gap: 2px 3px; }
+  .asphalt-hud-box .grid > div > div:first-child { font-size: 8.5px !important; letter-spacing: 0; }
+  .asphalt-hud-box .grid .font-hud { font-size: 14.5px !important; }
+  .asphalt-hud-box button[title="Detta itinerario a voce"] { width: 32px !important; height: 32px !important; }
+  #hudSpeedGaugeWrap { width: 64px; height: 64px; }
+  .hud-bottom-dock button.mk-tasto { font-size: 13.5px !important; }
+}
+</style>
 </head>
 <body>
   <div class="hud-shell" id="hudAppShell">
@@ -1012,7 +1125,13 @@
           <canvas id="hudSpeedGaugeCanvas"></canvas>
         </div>
       </div>
-    </header>
+    <div style="position:absolute;left:0;right:0;bottom:-6px;height:10px;pointer-events:none">
+  <span style="position:absolute;left:16%;top:0;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE4E6,#FB7185 45%,#9F1239);box-shadow:0 0 6px #E11D48"></span>
+  <span style="position:absolute;left:32%;top:0;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F1F5F9,#94A3B8 45%,#334155)"></span>
+  <span style="position:absolute;left:50%;top:-1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#CCFBF1,#2DD4BF 45%,#0F766E);box-shadow:0 0 7px #2DD4BF"></span>
+  <span style="position:absolute;right:32%;top:0;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F8FAFC,#CBD5E1 45%,#475569)"></span>
+  <span style="position:absolute;right:16%;top:0;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FEF3C7,#FBBF24 45%,#92400E);box-shadow:0 0 6px #F59E0B"></span>
+</div></header>
 
     <!-- BANNER AGGIORNAMENTO PWA (SOLO A VEICOLO FERMO SU CONFERMA UTENTE) -->
     <div id="hudSwUpdateBanner" class="hidden relative z-30 mx-3 mt-1.5 px-3 py-2 rounded-2xl bg-slate-900/95 border border-emerald-400/50 shadow-xl flex items-center justify-between gap-2">
@@ -1029,146 +1148,125 @@
     <section class="hud-arc-zone" id="hudRadialLayer">
       <div id="hudArcScaler">
         <!-- SVG Arco Tridimensionale Concentrico (R=82) + 5 Raggi Gradienti + 5 Nodi 3D -->
-        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 390 350">
-          <defs>
-            <filter id="arc3dDropShadow" x="-15%" y="-15%" width="130%" height="130%">
-              <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#020617" flood-opacity="0.85" />
-            </filter>
-
-            <!-- Gradienti Segmenti Arco per ogni Sfera -->
-            <linearGradient id="arcSegRuby" x1="266" y1="93" x2="234.6" y2="99.2" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FDA4AF" />
-              <stop offset="100%" stop-color="#E11D48" />
-            </linearGradient>
-            <linearGradient id="arcSegRubySlate" x1="234.6" y1="99.2" x2="199.7" y2="126.8" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#E11D48" />
-              <stop offset="100%" stop-color="#64748B" />
-            </linearGradient>
-            <linearGradient id="arcSegSlateCyan" x1="199.7" y1="126.8" x2="184" y2="175" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#64748B" />
-              <stop offset="100%" stop-color="#2DD4BF" />
-            </linearGradient>
-            <linearGradient id="arcSegCyanSteel" x1="184" y1="175" x2="199.7" y2="223.2" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#2DD4BF" />
-              <stop offset="100%" stop-color="#94A3B8" />
-            </linearGradient>
-            <linearGradient id="arcSegSteelAmber" x1="199.7" y1="223.2" x2="234.6" y2="250.8" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#94A3B8" />
-              <stop offset="100%" stop-color="#F59E0B" />
-            </linearGradient>
-            <linearGradient id="arcSegAmberTail" x1="234.6" y1="250.8" x2="266" y2="257" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#F59E0B" />
-              <stop offset="100%" stop-color="#92400E" />
-            </linearGradient>
-
-            <!-- Gradienti 3D per i 5 Raggi -->
-            <linearGradient id="rayGradRuby" x1="234.6" y1="99.2" x2="216" y2="52" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FB7185" />
-              <stop offset="55%" stop-color="#E11D48" />
-              <stop offset="100%" stop-color="#9F1239" />
-            </linearGradient>
-            <linearGradient id="rayGradSlate" x1="199.7" y1="126.8" x2="156" y2="102" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#94A3B8" />
-              <stop offset="55%" stop-color="#475569" />
-              <stop offset="100%" stop-color="#1E293B" />
-            </linearGradient>
-            <linearGradient id="rayGradCyan" x1="184.0" y1="175.0" x2="134" y2="175" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#5EEAD4" />
-              <stop offset="55%" stop-color="#14B8A6" />
-              <stop offset="100%" stop-color="#0F766E" />
-            </linearGradient>
-            <linearGradient id="rayGradSteel" x1="199.7" y1="223.2" x2="156" y2="248" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#CBD5E1" />
-              <stop offset="55%" stop-color="#64748B" />
-              <stop offset="100%" stop-color="#334155" />
-            </linearGradient>
-            <linearGradient id="rayGradAmber" x1="234.6" y1="250.8" x2="216" y2="298" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FDE68A" />
-              <stop offset="55%" stop-color="#D97706" />
-              <stop offset="100%" stop-color="#92400E" />
-            </linearGradient>
-
-            <!-- Gradienti Sferici 3D per i 5 Nodi sull'Arco -->
-            <radialGradient id="node3dRuby" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#FFE4E6" />
-              <stop offset="45%" stop-color="#FB7185" />
-              <stop offset="100%" stop-color="#9F1239" />
-            </radialGradient>
-            <radialGradient id="node3dSlate" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#F1F5F9" />
-              <stop offset="45%" stop-color="#94A3B8" />
-              <stop offset="100%" stop-color="#334155" />
-            </radialGradient>
-            <radialGradient id="node3dCyan" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#CCFBF1" />
-              <stop offset="45%" stop-color="#2DD4BF" />
-              <stop offset="100%" stop-color="#0F766E" />
-            </radialGradient>
-            <radialGradient id="node3dSteel" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#F8FAFC" />
-              <stop offset="45%" stop-color="#CBD5E1" />
-              <stop offset="100%" stop-color="#475569" />
-            </radialGradient>
-            <radialGradient id="node3dAmber" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#FEF3C7" />
-              <stop offset="45%" stop-color="#FBBF24" />
-              <stop offset="100%" stop-color="#92400E" />
-            </radialGradient>
-          </defs>
-
-          <g filter="url(#arc3dDropShadow)">
-            <circle cx="266" cy="175" r="82" fill="none" stroke="rgba(4, 9, 17, 0.82)" stroke-width="10.4" />
-            <circle cx="266" cy="175" r="82" fill="none" stroke="rgba(56, 189, 248, 0.22)" stroke-width="4.8" />
-
-            <path d="M 266 93 A 82 82 0 0 0 234.6 99.2" fill="none" stroke="url(#arcSegRuby)" stroke-width="7.2" stroke-linecap="round" />
-            <path d="M 234.6 99.2 A 82 82 0 0 0 199.7 126.8" fill="none" stroke="url(#arcSegRubySlate)" stroke-width="7.2" stroke-linecap="round" />
-            <path d="M 199.7 126.8 A 82 82 0 0 0 184.0 175.0" fill="none" stroke="url(#arcSegSlateCyan)" stroke-width="7.2" stroke-linecap="round" />
-            <path d="M 184.0 175.0 A 82 82 0 0 0 199.7 223.2" fill="none" stroke="url(#arcSegCyanSteel)" stroke-width="7.2" stroke-linecap="round" />
-            <path d="M 199.7 223.2 A 82 82 0 0 0 234.6 250.8" fill="none" stroke="url(#arcSegSteelAmber)" stroke-width="7.2" stroke-linecap="round" />
-            <path d="M 234.6 250.8 A 82 82 0 0 0 266 257" fill="none" stroke="url(#arcSegAmberTail)" stroke-width="7.2" stroke-linecap="round" />
-
-            <path d="M 266 93 A 82 82 0 0 0 266 257" fill="none" stroke="rgba(255, 255, 255, 0.34)" stroke-width="1.92" stroke-linecap="round" />
-
-            <!-- Raggio 1: Contratti (Rubino) -->
-            <line x1="234.6" y1="99.2" x2="216" y2="52" stroke="rgba(4, 9, 17, 0.85)" stroke-width="8.32" stroke-linecap="round" />
-            <line x1="234.6" y1="99.2" x2="216" y2="52" stroke="url(#rayGradRuby)" stroke-width="5.12" stroke-linecap="round" />
-            <line x1="234.2" y1="98.6" x2="215.6" y2="51.4" stroke="rgba(255, 255, 255, 0.38)" stroke-width="1.44" stroke-linecap="round" />
-
-            <!-- Raggio 2: Parcheggio (Ardesia) -->
-            <line x1="199.7" y1="126.8" x2="156" y2="102" stroke="rgba(4, 9, 17, 0.85)" stroke-width="8" stroke-linecap="round" />
-            <line x1="199.7" y1="126.8" x2="156" y2="102" stroke="url(#rayGradSlate)" stroke-width="4.8" stroke-linecap="round" />
-            <line x1="199.4" y1="126.1" x2="155.7" y2="101.3" stroke="rgba(255, 255, 255, 0.32)" stroke-width="1.44" stroke-linecap="round" />
-
-            <!-- Raggio 3: Modo Eco (Ciano) -->
-            <line x1="184.0" y1="175.0" x2="134" y2="175" stroke="rgba(4, 9, 17, 0.85)" stroke-width="8.64" stroke-linecap="round" />
-            <line x1="184.0" y1="175.0" x2="134" y2="175" stroke="url(#rayGradCyan)" stroke-width="5.44" stroke-linecap="round" />
-            <line x1="184.0" y1="174.2" x2="134" y2="174.2" stroke="rgba(255, 255, 255, 0.42)" stroke-width="1.44" stroke-linecap="round" />
-
-            <!-- Raggio 4: Tagliandi (Acciaio) -->
-            <line x1="199.7" y1="223.2" x2="156" y2="248" stroke="rgba(4, 9, 17, 0.85)" stroke-width="8" stroke-linecap="round" />
-            <line x1="199.7" y1="223.2" x2="156" y2="248" stroke="url(#rayGradSteel)" stroke-width="4.8" stroke-linecap="round" />
-            <line x1="199.4" y1="222.5" x2="155.7" y2="247.3" stroke="rgba(255, 255, 255, 0.34)" stroke-width="1.44" stroke-linecap="round" />
-
-            <!-- Raggio 5: Storico (Ocra Dorato) -->
-            <line x1="234.6" y1="250.8" x2="216" y2="298" stroke="rgba(4, 9, 17, 0.85)" stroke-width="8.32" stroke-linecap="round" />
-            <line x1="234.6" y1="250.8" x2="216" y2="298" stroke="url(#rayGradAmber)" stroke-width="5.12" stroke-linecap="round" />
-            <line x1="234.2" y1="250.1" x2="215.6" y2="297.3" stroke="rgba(255, 255, 255, 0.38)" stroke-width="1.44" stroke-linecap="round" />
-
-            <!-- 5 Nodi Sferici 3D sull'Arco -->
-            <circle cx="234.6" cy="99.2" r="7.8" fill="url(#node3dRuby)" stroke="rgba(255, 228, 230, 0.75)" stroke-width="1.6" />
-            <circle cx="199.7" cy="126.8" r="7.2" fill="url(#node3dSlate)" stroke="rgba(226, 232, 240, 0.65)" stroke-width="1.6" />
-            <circle cx="184.0" cy="175.0" r="8.1" fill="url(#node3dCyan)" stroke="rgba(204, 251, 241, 0.8)" stroke-width="1.6" />
-            <circle cx="199.7" cy="223.2" r="7.2" fill="url(#node3dSteel)" stroke="rgba(241, 245, 249, 0.7)" stroke-width="1.6" />
-            <circle cx="234.6" cy="250.8" r="7.8" fill="url(#node3dAmber)" stroke="rgba(254, 243, 199, 0.75)" stroke-width="1.6" />
-          </g>
-        </svg>
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 390 380">
+<defs>
+<filter id="arc3dDropShadow" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="2.2" flood-color="#020617" flood-opacity="0.55" /></filter>
+<linearGradient id="arcSegRuby" x1="100.0" y1="100.0" x2="142.3" y2="110.5" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDA4AF" /><stop offset="100%" stop-color="#E11D48" /></linearGradient>
+<linearGradient id="arcSegRubySlate" x1="142.3" y1="110.5" x2="177.9" y2="145.0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#E11D48" /><stop offset="100%" stop-color="#64748B" /></linearGradient>
+<linearGradient id="arcSegSlateCyan" x1="177.9" y1="145.0" x2="190.0" y2="190.0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#64748B" /><stop offset="100%" stop-color="#2DD4BF" /></linearGradient>
+<linearGradient id="arcSegCyanSteel" x1="190.0" y1="190.0" x2="177.9" y2="235.0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2DD4BF" /><stop offset="100%" stop-color="#94A3B8" /></linearGradient>
+<linearGradient id="arcSegSteelAmber" x1="177.9" y1="235.0" x2="142.3" y2="269.5" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#94A3B8" /><stop offset="100%" stop-color="#F59E0B" /></linearGradient>
+<linearGradient id="arcSegAmberTail" x1="142.3" y1="269.5" x2="100.0" y2="280.0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#F59E0B" /><stop offset="100%" stop-color="#92400E" /></linearGradient>
+<linearGradient id="rayGradRuby" x1="142.3" y1="110.5" x2="166.7" y2="64.6" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FB7185" /><stop offset="55%" stop-color="#E11D48" /><stop offset="100%" stop-color="#9F1239" /></linearGradient>
+<radialGradient id="node3dRuby" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFE4E6" /><stop offset="45%" stop-color="#FB7185" /><stop offset="100%" stop-color="#9F1239" /></radialGradient>
+<linearGradient id="rayGradSlate" x1="177.9" y1="145.0" x2="223.0" y2="119.0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#94A3B8" /><stop offset="55%" stop-color="#475569" /><stop offset="100%" stop-color="#1E293B" /></linearGradient>
+<radialGradient id="node3dSlate" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#F1F5F9" /><stop offset="45%" stop-color="#94A3B8" /><stop offset="100%" stop-color="#334155" /></radialGradient>
+<linearGradient id="rayGradCyan" x1="190.0" y1="190.0" x2="242.0" y2="190.0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#5EEAD4" /><stop offset="55%" stop-color="#14B8A6" /><stop offset="100%" stop-color="#0F766E" /></linearGradient>
+<radialGradient id="node3dCyan" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#CCFBF1" /><stop offset="45%" stop-color="#2DD4BF" /><stop offset="100%" stop-color="#0F766E" /></radialGradient>
+<linearGradient id="rayGradSteel" x1="177.9" y1="235.0" x2="223.0" y2="261.0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#CBD5E1" /><stop offset="55%" stop-color="#64748B" /><stop offset="100%" stop-color="#334155" /></linearGradient>
+<radialGradient id="node3dSteel" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#F8FAFC" /><stop offset="45%" stop-color="#CBD5E1" /><stop offset="100%" stop-color="#475569" /></radialGradient>
+<linearGradient id="rayGradAmber" x1="142.3" y1="269.5" x2="166.7" y2="315.4" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDE68A" /><stop offset="55%" stop-color="#D97706" /><stop offset="100%" stop-color="#92400E" /></linearGradient>
+<radialGradient id="node3dAmber" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FEF3C7" /><stop offset="45%" stop-color="#FBBF24" /><stop offset="100%" stop-color="#92400E" /></radialGradient>
+</defs>
+<g filter="url(#arc3dDropShadow)">
+<circle cx="100.0" cy="190.0" r="90.0" fill="none" stroke="rgba(4, 9, 17, 0.55)" stroke-width="6.2" />
+<circle cx="100.0" cy="190.0" r="90.0" fill="none" stroke="rgba(148, 163, 184, 0.14)" stroke-width="1.2" />
+<line x1="177.0" y1="190.0" x2="185.0" y2="190.0" stroke="rgba(203, 213, 225, 0.5)" stroke-width="1.4" stroke-linecap="round" />
+<line x1="180.6" y1="181.5" x2="184.5" y2="181.1" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="179.2" y1="173.2" x2="183.1" y2="172.3" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="177.0" y1="165.0" x2="180.8" y2="163.7" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="174.0" y1="157.1" x2="177.7" y2="155.4" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="166.7" y1="151.5" x2="173.6" y2="147.5" stroke="rgba(203, 213, 225, 0.5)" stroke-width="1.4" stroke-linecap="round" />
+<line x1="165.5" y1="142.4" x2="168.8" y2="140.0" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="160.2" y1="135.8" x2="163.2" y2="133.1" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="154.2" y1="129.8" x2="156.9" y2="126.8" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="147.6" y1="124.5" x2="150.0" y2="121.2" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="138.5" y1="123.3" x2="142.5" y2="116.4" stroke="rgba(203, 213, 225, 0.5)" stroke-width="1.4" stroke-linecap="round" />
+<line x1="132.9" y1="116.0" x2="134.6" y2="112.3" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="125.0" y1="113.0" x2="126.3" y2="109.2" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="116.8" y1="110.8" x2="117.7" y2="106.9" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="108.5" y1="109.4" x2="108.9" y2="105.5" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="100.0" y1="113.0" x2="100.0" y2="105.0" stroke="rgba(203, 213, 225, 0.5)" stroke-width="1.4" stroke-linecap="round" />
+<line x1="91.5" y1="109.4" x2="91.1" y2="105.5" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="83.2" y1="110.8" x2="82.3" y2="106.9" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="75.0" y1="113.0" x2="73.7" y2="109.2" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="67.1" y1="116.0" x2="65.4" y2="112.3" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="61.5" y1="123.3" x2="57.5" y2="116.4" stroke="rgba(203, 213, 225, 0.5)" stroke-width="1.4" stroke-linecap="round" />
+<line x1="52.4" y1="124.5" x2="50.0" y2="121.2" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="45.8" y1="129.8" x2="43.1" y2="126.8" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="39.8" y1="135.8" x2="36.8" y2="133.1" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="34.5" y1="142.4" x2="31.2" y2="140.0" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="33.3" y1="151.5" x2="26.4" y2="147.5" stroke="rgba(203, 213, 225, 0.5)" stroke-width="1.4" stroke-linecap="round" />
+<line x1="26.0" y1="157.1" x2="22.3" y2="155.4" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="23.0" y1="165.0" x2="19.2" y2="163.7" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="20.8" y1="173.2" x2="16.9" y2="172.3" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="19.4" y1="181.5" x2="15.5" y2="181.1" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="23.0" y1="190.0" x2="15.0" y2="190.0" stroke="rgba(203, 213, 225, 0.5)" stroke-width="1.4" stroke-linecap="round" />
+<line x1="19.4" y1="198.5" x2="15.5" y2="198.9" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="20.8" y1="206.8" x2="16.9" y2="207.7" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="23.0" y1="215.0" x2="19.2" y2="216.3" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="26.0" y1="222.9" x2="22.3" y2="224.6" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="33.3" y1="228.5" x2="26.4" y2="232.5" stroke="rgba(203, 213, 225, 0.5)" stroke-width="1.4" stroke-linecap="round" />
+<line x1="34.5" y1="237.6" x2="31.2" y2="240.0" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="39.8" y1="244.2" x2="36.8" y2="246.9" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="45.8" y1="250.2" x2="43.1" y2="253.2" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="52.4" y1="255.5" x2="50.0" y2="258.8" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="61.5" y1="256.7" x2="57.5" y2="263.6" stroke="rgba(203, 213, 225, 0.5)" stroke-width="1.4" stroke-linecap="round" />
+<line x1="67.1" y1="264.0" x2="65.4" y2="267.7" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="75.0" y1="267.0" x2="73.7" y2="270.8" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="83.2" y1="269.2" x2="82.3" y2="273.1" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="91.5" y1="270.6" x2="91.1" y2="274.5" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="100.0" y1="267.0" x2="100.0" y2="275.0" stroke="rgba(203, 213, 225, 0.5)" stroke-width="1.4" stroke-linecap="round" />
+<line x1="108.5" y1="270.6" x2="108.9" y2="274.5" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="116.8" y1="269.2" x2="117.7" y2="273.1" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="125.0" y1="267.0" x2="126.3" y2="270.8" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="132.9" y1="264.0" x2="134.6" y2="267.7" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="138.5" y1="256.7" x2="142.5" y2="263.6" stroke="rgba(203, 213, 225, 0.5)" stroke-width="1.4" stroke-linecap="round" />
+<line x1="147.6" y1="255.5" x2="150.0" y2="258.8" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="154.2" y1="250.2" x2="156.9" y2="253.2" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="160.2" y1="244.2" x2="163.2" y2="246.9" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="165.5" y1="237.6" x2="168.8" y2="240.0" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="166.7" y1="228.5" x2="173.6" y2="232.5" stroke="rgba(203, 213, 225, 0.5)" stroke-width="1.4" stroke-linecap="round" />
+<line x1="174.0" y1="222.9" x2="177.7" y2="224.6" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="177.0" y1="215.0" x2="180.8" y2="216.3" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="179.2" y1="206.8" x2="183.1" y2="207.7" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="180.6" y1="198.5" x2="184.5" y2="198.9" stroke="rgba(203, 213, 225, 0.26)" stroke-width="0.9" stroke-linecap="round" />
+<path d="M 100.0 100.0 A 90.0 90.0 0 0 1 142.3 110.5" fill="none" stroke="url(#arcSegRuby)" stroke-width="3.4" stroke-linecap="round" opacity="0.88" />
+<path d="M 142.3 110.5 A 90.0 90.0 0 0 1 177.9 145.0" fill="none" stroke="url(#arcSegRubySlate)" stroke-width="3.4" stroke-linecap="round" opacity="0.88" />
+<path d="M 177.9 145.0 A 90.0 90.0 0 0 1 190.0 190.0" fill="none" stroke="url(#arcSegSlateCyan)" stroke-width="3.4" stroke-linecap="round" opacity="0.88" />
+<path d="M 190.0 190.0 A 90.0 90.0 0 0 1 177.9 235.0" fill="none" stroke="url(#arcSegCyanSteel)" stroke-width="3.4" stroke-linecap="round" opacity="0.88" />
+<path d="M 177.9 235.0 A 90.0 90.0 0 0 1 142.3 269.5" fill="none" stroke="url(#arcSegSteelAmber)" stroke-width="3.4" stroke-linecap="round" opacity="0.88" />
+<path d="M 142.3 269.5 A 90.0 90.0 0 0 1 100.0 280.0" fill="none" stroke="url(#arcSegAmberTail)" stroke-width="3.4" stroke-linecap="round" opacity="0.88" />
+<path d="M 100.0 100.0 A 90.0 90.0 0 0 1 100.0 280.0" fill="none" stroke="rgba(255, 255, 255, 0.22)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="142.3" y1="110.5" x2="166.7" y2="64.6" stroke="rgba(4, 9, 17, 0.7)" stroke-width="6.2" stroke-linecap="round" />
+<line x1="142.3" y1="110.5" x2="166.7" y2="64.6" stroke="url(#rayGradRuby)" stroke-width="3.4" stroke-linecap="round" opacity="0.9" />
+<line x1="141.9" y1="109.9" x2="166.3" y2="64.0" stroke="rgba(255, 255, 255, 0.24)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="177.9" y1="145.0" x2="223.0" y2="119.0" stroke="rgba(4, 9, 17, 0.7)" stroke-width="6.2" stroke-linecap="round" />
+<line x1="177.9" y1="145.0" x2="223.0" y2="119.0" stroke="url(#rayGradSlate)" stroke-width="3.4" stroke-linecap="round" opacity="0.9" />
+<line x1="177.5" y1="144.4" x2="222.6" y2="118.4" stroke="rgba(255, 255, 255, 0.24)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="190.0" y1="190.0" x2="242.0" y2="190.0" stroke="rgba(4, 9, 17, 0.7)" stroke-width="6.2" stroke-linecap="round" />
+<line x1="190.0" y1="190.0" x2="242.0" y2="190.0" stroke="url(#rayGradCyan)" stroke-width="3.4" stroke-linecap="round" opacity="0.9" />
+<line x1="189.6" y1="189.4" x2="241.6" y2="189.4" stroke="rgba(255, 255, 255, 0.24)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="177.9" y1="235.0" x2="223.0" y2="261.0" stroke="rgba(4, 9, 17, 0.7)" stroke-width="6.2" stroke-linecap="round" />
+<line x1="177.9" y1="235.0" x2="223.0" y2="261.0" stroke="url(#rayGradSteel)" stroke-width="3.4" stroke-linecap="round" opacity="0.9" />
+<line x1="177.5" y1="234.4" x2="222.6" y2="260.4" stroke="rgba(255, 255, 255, 0.24)" stroke-width="0.9" stroke-linecap="round" />
+<line x1="142.3" y1="269.5" x2="166.7" y2="315.4" stroke="rgba(4, 9, 17, 0.7)" stroke-width="6.2" stroke-linecap="round" />
+<line x1="142.3" y1="269.5" x2="166.7" y2="315.4" stroke="url(#rayGradAmber)" stroke-width="3.4" stroke-linecap="round" opacity="0.9" />
+<line x1="141.9" y1="268.9" x2="166.3" y2="314.8" stroke="rgba(255, 255, 255, 0.24)" stroke-width="0.9" stroke-linecap="round" />
+<circle cx="142.3" cy="110.5" r="8.7" fill="url(#node3dRuby)" stroke="rgba(255, 228, 230, 0.75)" stroke-width="1.7" />
+<circle cx="177.9" cy="145.0" r="8.1" fill="url(#node3dSlate)" stroke="rgba(226, 232, 240, 0.65)" stroke-width="1.7" />
+<circle cx="190.0" cy="190.0" r="9.1" fill="url(#node3dCyan)" stroke="rgba(204, 251, 241, 0.8)" stroke-width="1.7" />
+<circle cx="177.9" cy="235.0" r="8.1" fill="url(#node3dSteel)" stroke="rgba(241, 245, 249, 0.7)" stroke-width="1.7" />
+<circle cx="142.3" cy="269.5" r="8.7" fill="url(#node3dAmber)" stroke="rgba(254, 243, 199, 0.75)" stroke-width="1.7" />
+</g>
+</svg>
 
         <!-- SFERA 1: CONTRATTI (Rosso Rubino 3D) -->
-        <div class="orb-label" style="right: 204px; top: 34px;">
+        <div class="orb-label" style="left: 207px; top: 48px;">
           <div class="text-[11px] font-extrabold tracking-wide text-rose-300">CONTRATTI</div>
           <div id="badgeContractsSub" class="text-[10px] font-semibold text-slate-200">0 fascicoli</div>
         </div>
-        <button type="button" onclick="openHudContractsSheet()" class="orb-node orb-ruby" style="right: 151px; top: 29px;" aria-label="Contratti">
+        <button type="button" onclick="openHudContractsSheet()" class="orb-node orb-ruby" style="left: 139px; top: 37px;" aria-label="Contratti">
           <div class="orb-inner text-rose-700">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -1177,11 +1275,11 @@
         </button>
 
         <!-- SFERA 2: PARCHEGGIO (Ardesia 3D) -->
-        <div class="orb-label" style="right: 264px; top: 84px;">
+        <div class="orb-label" style="left: 263px; top: 102px;">
           <div class="text-[11px] font-extrabold tracking-wide text-slate-100">PARCHEGGIO</div>
           <div id="badgeParkingSub" class="text-[10px] font-semibold text-slate-300">Nessuna sosta</div>
         </div>
-        <button type="button" onclick="openHudParkingSheet()" class="orb-node orb-slate" style="right: 211px; top: 79px;" aria-label="Parcheggio">
+        <button type="button" onclick="openHudParkingSheet()" class="orb-node orb-slate" style="left: 195px; top: 91px;" aria-label="Parcheggio">
           <div class="orb-inner text-slate-800">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3z" />
@@ -1191,11 +1289,11 @@
         </button>
 
         <!-- SFERA 3: MODO ECO (Ciano 3D) -->
-        <div class="orb-label" style="right: 286px; top: 157px;">
+        <div class="orb-label" style="left: 282px; top: 173px;">
           <div class="text-[11px] font-extrabold tracking-wide text-teal-300">MODO ECO</div>
           <div id="badgeEcoSub" class="text-[10px] font-semibold text-slate-200">ON · Pulsante auto</div>
         </div>
-        <button type="button" onclick="openHudEcoSheet()" class="orb-node orb-cyan" style="right: 233px; top: 152px;" aria-label="Modo Eco">
+        <button type="button" onclick="openHudEcoSheet()" class="orb-node orb-cyan" style="left: 214px; top: 162px;" aria-label="Modo Eco">
           <div class="orb-inner text-teal-700">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 21c8 0 14-6 14-14V3h-4C7 3 3 9 3 17v4h2z" />
@@ -1205,24 +1303,24 @@
         </button>
 
         <!-- SFERA 4: TAGLIANDI (Acciaio 3D) -->
-        <div class="orb-label" style="right: 264px; top: 230px;">
+        <div class="orb-label" style="left: 263px; top: 244px;">
           <div class="text-[11px] font-extrabold tracking-wide text-slate-200">TAGLIANDI</div>
           <div id="badgeServiceSub" class="text-[10px] font-semibold text-slate-300">0 scadenze</div>
         </div>
-        <button type="button" onclick="openHudServiceSheet()" class="orb-node orb-steel" style="right: 211px; top: 225px;" aria-label="Tagliandi">
-          <div class="orb-inner text-slate-700">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
+        <button type="button" onclick="openHudServiceSheet()" class="orb-node orb-steel" style="left: 195px; top: 233px;" aria-label="Tagliandi">
+          <div class="orb-inner emb-disc" id="serviceEmbDisc">
+            <div id="serviceEmbRot" class="emb-rot"><span class="emb-tacca"></span><img src="data:image/png;base64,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" alt="" draggable="false" /></div>
           </div>
         </button>
+        <svg id="serviceCorona" class="absolute pointer-events-none" style="left: 181px; top: 219px; width: 84px; height: 84px; z-index: 20;" viewBox="0 0 84 84" aria-hidden="true"><path class="cz-arc" data-s="0" d="M43.38 2.52A39.5 39.5 0 0 1 76.88 60.54" /><path class="cz-arc" data-s="1" d="M75.50 62.93A39.5 39.5 0 0 1 8.50 62.93" /><path class="cz-arc" data-s="2" d="M7.12 60.54A39.5 39.5 0 0 1 40.62 2.52" /><line class="cs maj" data-k="0" x1="42.00" y1="12.00" x2="42.00" y2="4.00" /><line class="cs" data-k="1" x1="46.66" y1="8.83" x2="46.94" y2="6.85" /><line class="cs" data-k="2" x1="51.23" y1="9.80" x2="51.79" y2="7.88" /><line class="cs" data-k="3" x1="55.63" y1="11.40" x2="56.44" y2="9.57" /><line class="cs" data-k="4" x1="59.75" y1="13.59" x2="60.81" y2="11.89" /><line class="cs mid" data-k="5" x1="62.89" y1="17.10" x2="65.46" y2="14.04" /><line class="cs" data-k="6" x1="66.90" y1="19.58" x2="68.38" y2="18.25" /><line class="cs" data-k="7" x1="69.77" y1="23.27" x2="71.43" y2="22.15" /><line class="cs" data-k="8" x1="72.11" y1="27.31" x2="73.91" y2="26.44" /><line class="cs" data-k="9" x1="73.86" y1="31.65" x2="75.76" y2="31.03" /><line class="cs mid" data-k="10" x1="74.01" y1="36.36" x2="77.95" y2="35.66" /><line class="cs" data-k="11" x1="75.48" y1="40.83" x2="77.48" y2="40.76" /><line class="cs" data-k="12" x1="75.32" y1="45.50" x2="77.31" y2="45.71" /><line class="cs" data-k="13" x1="74.50" y1="50.10" x2="76.45" y2="50.59" /><line class="cs" data-k="14" x1="73.06" y1="54.55" x2="74.92" y2="55.30" /><line class="cs maj" data-k="15" x1="67.98" y1="57.00" x2="74.91" y2="61.00" /><line class="cs" data-k="16" x1="68.40" y1="62.62" x2="69.97" y2="63.86" /><line class="cs" data-k="17" x1="65.27" y1="66.10" x2="66.66" y2="67.54" /><line class="cs" data-k="18" x1="61.69" y1="69.10" x2="62.87" y2="70.72" /><line class="cs" data-k="19" x1="57.73" y1="71.58" x2="58.67" y2="73.34" /><line class="cs mid" data-k="20" x1="53.12" y1="72.54" x2="54.48" y2="76.30" /><line class="cs" data-k="21" x1="48.97" y1="74.77" x2="49.38" y2="76.72" /><line class="cs" data-k="22" x1="44.34" y1="75.42" x2="44.48" y2="77.41" /><line class="cs" data-k="23" x1="39.66" y1="75.42" x2="39.52" y2="77.41" /><line class="cs" data-k="24" x1="35.03" y1="74.77" x2="34.62" y2="76.72" /><line class="cs mid" data-k="25" x1="30.88" y1="72.54" x2="29.52" y2="76.30" /><line class="cs" data-k="26" x1="26.27" y1="71.58" x2="25.33" y2="73.34" /><line class="cs" data-k="27" x1="22.31" y1="69.10" x2="21.13" y2="70.72" /><line class="cs" data-k="28" x1="18.73" y1="66.10" x2="17.34" y2="67.54" /><line class="cs" data-k="29" x1="15.60" y1="62.62" x2="14.03" y2="63.86" /><line class="cs maj" data-k="30" x1="16.02" y1="57.00" x2="9.09" y2="61.00" /><line class="cs" data-k="31" x1="10.94" y1="54.55" x2="9.08" y2="55.30" /><line class="cs" data-k="32" x1="9.50" y1="50.10" x2="7.55" y2="50.59" /><line class="cs" data-k="33" x1="8.68" y1="45.50" x2="6.69" y2="45.71" /><line class="cs" data-k="34" x1="8.52" y1="40.83" x2="6.52" y2="40.76" /><line class="cs mid" data-k="35" x1="9.99" y1="36.36" x2="6.05" y2="35.66" /><line class="cs" data-k="36" x1="10.14" y1="31.65" x2="8.24" y2="31.03" /><line class="cs" data-k="37" x1="11.89" y1="27.31" x2="10.09" y2="26.44" /><line class="cs" data-k="38" x1="14.23" y1="23.27" x2="12.57" y2="22.15" /><line class="cs" data-k="39" x1="17.10" y1="19.58" x2="15.62" y2="18.25" /><line class="cs mid" data-k="40" x1="21.11" y1="17.10" x2="18.54" y2="14.04" /><line class="cs" data-k="41" x1="24.25" y1="13.59" x2="23.19" y2="11.89" /><line class="cs" data-k="42" x1="28.37" y1="11.40" x2="27.56" y2="9.57" /><line class="cs" data-k="43" x1="32.77" y1="9.80" x2="32.21" y2="7.88" /><line class="cs" data-k="44" x1="37.34" y1="8.83" x2="37.06" y2="6.85" /><circle id="serviceCoronaDot" cx="42.0" cy="2.5" r="1.9" /></svg>
+
 
         <!-- SFERA 5: STORICO (Ocra Dorato 3D) -->
-        <div class="orb-label" style="right: 204px; top: 280px;">
+        <div class="orb-label" style="left: 207px; top: 298px;">
           <div class="text-[11px] font-extrabold tracking-wide text-amber-300">STORICO</div>
           <div id="badgeHistorySub" class="text-[10px] font-semibold text-slate-200">0 rifornimenti</div>
         </div>
-        <button type="button" onclick="openHudHistorySheet()" class="orb-node orb-amber" style="right: 151px; top: 275px;" aria-label="Storico">
+        <button type="button" onclick="openHudHistorySheet()" class="orb-node orb-amber" style="left: 139px; top: 287px;" aria-label="Storico">
           <div class="orb-inner text-amber-700">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 15l3-3 3 2 4-5" />
@@ -1324,7 +1422,7 @@
     <footer class="hud-bottom-dock">
       <div class="grid grid-cols-3 items-center gap-2.5">
         <button type="button" onclick="openHudRefuelSheet('GPL', false)"
-                class="h-11 rounded-2xl bg-gradient-to-r from-[#1E4E5F] to-[#276878] border border-teal-300/35 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg active:scale-95 transition">
+                class="mk-tasto mk-gpl h-11 rounded-2xl bg-gradient-to-r from-[#1E4E5F] to-[#276878] border border-teal-300/35 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg active:scale-95 transition">
           <svg class="w-4 h-4 text-teal-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5C12 3.5 6 10 6 14.5a6 6 0 0012 0C18 10 12 3.5 12 3.5z" />
           </svg>
@@ -1343,7 +1441,7 @@
         </div>
 
         <button type="button" onclick="openHudRefuelSheet('Benzina', false)"
-                class="h-11 rounded-2xl bg-gradient-to-r from-[#855818] to-[#A67122] border border-amber-300/40 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg active:scale-95 transition">
+                class="mk-tasto mk-benz h-11 rounded-2xl bg-gradient-to-r from-[#855818] to-[#A67122] border border-amber-300/40 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg active:scale-95 transition">
           <svg class="w-4 h-4 text-amber-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 20V6a2 2 0 012-2h6a2 2 0 012 2v14M4 20h10M14 10h2a2 2 0 012 2v5a1.5 1.5 0 003 0V9l-3-3" />
           </svg>
@@ -1713,6 +1811,111 @@
       return `${y}-${m}-${day}`;
     }
 
+    const HUD_APP_VERSION = '2.3.8';
+
+    // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
+    let hudGpsKmSince = 0;
+    let hudGpsKmBase = 0;
+    let hudGpsSaveTs = 0;
+    let hudCoronaTs = 0;
+    function getEstimatedOdometerKm() {
+      const last = getLatestOdometerKm();
+      if (last <= 0) return 0;
+      if (hudGpsKmBase !== last) { hudGpsKmBase = last; hudGpsKmSince = 0; }
+      return Math.round(last + hudGpsKmSince);
+    }
+    function accumulaKmGps(deltaKm) {
+      if (!(deltaKm > 0)) return;
+      const last = getLatestOdometerKm();
+      if (last <= 0) return;
+      if (hudGpsKmBase !== last) { hudGpsKmBase = last; hudGpsKmSince = 0; }
+      hudGpsKmSince += deltaKm;
+      const now = Date.now();
+      if (now - hudGpsSaveTs > 15000) { hudGpsSaveTs = now; saveHudPersistentState(); }
+      if (now - hudCoronaTs > 4000) { hudCoronaTs = now; try { aggiornaCoronaServizio(); } catch (e) {} }
+    }
+
+    const CORONA_COL = ['#5fbf9a', '#d9b25a', '#d9596b'];
+    function coronaMix(a, b, t) {
+      const pa = a.match(/\w\w/g).map(h => parseInt(h, 16)), pb = b.match(/\w\w/g).map(h => parseInt(h, 16));
+      return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, '0')).join('');
+    }
+    function coronaColore(sett, f) {
+      return sett < 2 ? coronaMix(CORONA_COL[sett], CORONA_COL[sett + 1], Math.max(0, Math.min(1, f)) * 0.35) : CORONA_COL[2];
+    }
+    function dataScadenzaServizio(sv) {
+      if (!sv || !sv.fromDate) return null;
+      const d = new Date(sv.fromDate + 'T12:00:00');
+      if (isNaN(d)) return null;
+      d.setMonth(d.getMonth() + (Number(sv.intervalMonths) > 0 ? Number(sv.intervalMonths) : 12));
+      return d;
+    }
+    // Stato del prossimo tagliando: km e tempo, vale quello che scade prima
+    function statoProssimoTagliando() {
+      const pend = hudServices.filter(x => !x.done && Number(x.dueKm) > 0).sort((a, b) => a.dueKm - b.dueKm);
+      const sv = pend[0];
+      if (!sv) return null;
+      const odo = getEstimatedOdometerKm();
+      const I = Number(sv.intervalKm) > 0 ? Number(sv.intervalKm) : 15000;
+      const due = Number(sv.dueKm);
+      const n = Math.max(1, Math.round(due / I));          // numero del tagliando (1°, 2°, 3°...)
+      const sett = (n - 1) % 3;
+      const remKm = odo > 0 ? due - odo : null;
+      const fKm = remKm != null ? 1 - remKm / I : null;     // quanto del periodo e' gia' passato (0..1)
+      const dDue = dataScadenzaServizio(sv);
+      let remGg = null, fT = null;
+      if (dDue) {
+        const mesi = Number(sv.intervalMonths) > 0 ? Number(sv.intervalMonths) : 12;
+        remGg = Math.ceil((dDue - Date.now()) / 86400000);
+        fT = 1 - remGg / (mesi * 30.44);
+      }
+      const usaTempo = fT != null && (fKm == null || fT > fKm);
+      const f = usaTempo ? fT : fKm;
+      return { sv, n, sett, odo, due, I, remKm, remGg, dDue, f, usaTempo };
+    }
+
+    function aggiornaCoronaServizio() {
+      const sub = document.getElementById('badgeServiceSub');
+      const ring = document.getElementById('serviceCorona');
+      const rot = document.getElementById('serviceEmbRot');
+      const disc = document.getElementById('serviceEmbDisc');
+      const dot = document.getElementById('serviceCoronaDot');
+      if (!sub) return;
+      const st = statoProssimoTagliando();
+      if (ring) ring.classList.remove('allarme');
+      const posa = (pos01, accese, colore) => {
+        const ang = Math.max(0, Math.min(0.9999, pos01)) * 360;
+        if (ring) ring.querySelectorAll('line.cs').forEach(l => {
+          const k = Number(l.dataset.k), on = k < accese;
+          l.classList.toggle('on', on);
+          l.style.stroke = on ? coronaColore(Math.floor(k / 15), (k % 15) / 15) : CORONA_COL[Math.floor(k / 15)];
+        });
+        if (dot) {
+          const a = ang * Math.PI / 180;
+          dot.setAttribute('cx', (42 + 39.5 * Math.sin(a)).toFixed(2));
+          dot.setAttribute('cy', (42 - 39.5 * Math.cos(a)).toFixed(2));
+        }
+        if (rot) rot.style.transform = `rotate(${ang.toFixed(1)}deg)`;
+        if (disc) disc.style.setProperty('--emb-bordo', colore);
+      };
+      if (!st) { sub.textContent = '0 scadenze'; sub.style.color = ''; posa(0, 0, '#64748b'); return; }
+      if (st.f == null) {
+        sub.textContent = `Scad. ${st.due.toLocaleString('it-IT')} km`; sub.style.color = '';
+        posa(st.sett / 3, st.sett * 15, CORONA_COL[st.sett]);
+        return;
+      }
+      const f = Math.max(0, Math.min(1, st.f));
+      const colore = st.f >= 1 ? CORONA_COL[2] : coronaColore(st.sett, f);
+      if (st.usaTempo) {
+        sub.textContent = st.remGg >= 0 ? `−${st.remGg} gg` : `+${Math.abs(st.remGg)} gg`;
+      } else {
+        sub.textContent = `${st.remKm >= 0 ? '−' + st.remKm.toLocaleString('it-IT') : '+' + Math.abs(st.remKm).toLocaleString('it-IT')} km`;
+      }
+      sub.style.color = colore;
+      posa((st.sett + f) / 3, st.sett * 15 + Math.round(f * 15), colore);
+      if (st.f >= 0.9 && ring) ring.classList.add('allarme');
+    }
+
     function getLatestOdometerKm() {
       if (!HUD_REFUELS.length) return 0;
       return Math.max(...HUD_REFUELS.map(r => Number(r.odo) || 0));
@@ -1751,6 +1954,8 @@
           gplNetTankLiters,
           preferredObdDeviceName,
           services: hudServices,
+          gpsKmSince: hudGpsKmSince,
+          gpsKmBase: hudGpsKmBase,
           contracts: hudContracts,
           route: activeRoute,
           home: hudHome,
@@ -1781,6 +1986,8 @@
           preferredObdDeviceName = data.preferredObdDeviceName;
         }
         if (Array.isArray(data.services)) hudServices = data.services;
+        if (typeof data.gpsKmSince === 'number' && data.gpsKmSince >= 0) hudGpsKmSince = data.gpsKmSince;
+        if (typeof data.gpsKmBase === 'number') hudGpsKmBase = data.gpsKmBase;
         if (Array.isArray(data.contracts)) hudContracts = data.contracts;
         if (data.route && typeof data.route === 'object') {
           activeRoute = Object.assign({ from: '', to: '', distKm: null, isAirLine: false }, data.route);
@@ -2396,7 +2603,7 @@
       recalculateHudHubSlides();
       renderActiveHudHubSlide();
 
-      const odo = getLatestOdometerKm();
+      const odo = getEstimatedOdometerKm();
       const pendingServices = hudServices.filter(s => !s.done && Number(s.dueKm) > 0);
       const nextService = pendingServices.sort((a, b) => a.dueKm - b.dueKm)[0] || hudServices[0];
 
@@ -2415,17 +2622,8 @@
           : '0 fascicoli';
       }
       if (bPark) bPark.textContent = hudParking.label;
-      if (bEco) bEco.textContent = hudEcoMode ? 'ON · Pulsante auto' : 'OFF · Standard';
-      if (bServ) {
-        if (!hudServices.length || !nextService || !Number(nextService.dueKm)) {
-          bServ.textContent = '0 scadenze';
-        } else if (odo > 0) {
-          const remKm = Number(nextService.dueKm) - odo;
-          bServ.textContent = `${remKm >= 0 ? '−' + remKm.toLocaleString('it-IT') : '+' + Math.abs(remKm).toLocaleString('it-IT')} km`;
-        } else {
-          bServ.textContent = `Scad. ${Number(nextService.dueKm).toLocaleString('it-IT')} km`;
-        }
-      }
+      if (bEco) bEco.textContent = hudEcoMode ? 'ON · Auto' : 'OFF · Std';
+      if (bServ) aggiornaCoronaServizio();
       if (bHist) bHist.textContent = `${HUD_REFUELS.length} rifornimenti`;
 
       if (rTitle) {
@@ -3640,9 +3838,15 @@
 
     function updateHudServiceField(idx, field, val) {
       if (!hudServices[idx]) return;
-      if (field === 'dueKm') {
+      if (field === 'intervalMonths') {
         const parsed = parseInt(String(val || ''), 10);
-        hudServices[idx].dueKm = Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+        hudServices[idx].intervalMonths = Number.isFinite(parsed) && parsed > 0 ? parsed : 12;
+      } else if (field === 'fromDate') {
+        hudServices[idx].fromDate = /^\d{4}-\d{2}-\d{2}$/.test(String(val || '')) ? String(val) : '';
+        setTimeout(() => { try { openHudServiceSheet(); } catch (e) {} }, 0);
+      } else if (field === 'dueKm' || field === 'intervalKm') {
+        const parsed = parseInt(String(val || ''), 10);
+        hudServices[idx][field] = Number.isFinite(parsed) && parsed > 0 ? parsed : (field === 'intervalKm' ? 15000 : 0);
       } else {
         hudServices[idx][field] = String(val || '').trim();
       }
@@ -3651,11 +3855,14 @@
     }
 
     function addHudServiceItem() {
-      const odo = getLatestOdometerKm();
+      const odo = getEstimatedOdometerKm();
       hudServices.push({
         id: 's_' + Date.now(),
         title: 'Nuova Scadenza Tagliando',
         dueKm: odo > 0 ? odo + 15000 : 15000,
+        intervalKm: 15000,
+        intervalMonths: 12,
+        fromDate: new Date().toISOString().slice(0, 10),
         done: false
       });
       syncAllHudBadgesFromState();
@@ -3680,11 +3887,11 @@
     }
 
     function openHudServiceSheet() {
-      const odo = getLatestOdometerKm();
+      const odo = getEstimatedOdometerKm();
       const html = `
         <div class="space-y-2.5 text-xs tnum">
           <div class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 flex justify-between">
-            <span class="text-slate-400">Odometro da ultimo rifornimento</span>
+            <span class="text-slate-400">Odometro stimato (rifornimento + GPS)</span>
             <span class="font-hud font-bold text-cyan-300">${odo > 0 ? odo.toLocaleString('it-IT') + ' km' : 'Nessun dato'}</span>
           </div>
           ${hudServices.length === 0 ? `
@@ -3713,6 +3920,27 @@
                     <input type="number" step="500" min="0" value="${due || ''}" placeholder="15000" onchange="updateHudServiceField(${idx}, 'dueKm', this.value)"
                            class="w-24 px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-hud font-bold text-right text-xs" />
                     <span class="text-[10px] text-slate-400">km</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] text-slate-400">Ogni quanti km</span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" step="500" min="1000" value="${Number(s.intervalKm) > 0 ? s.intervalKm : 15000}" onchange="updateHudServiceField(${idx}, 'intervalKm', this.value)"
+                           class="w-24 px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 text-slate-200 font-hud font-bold text-right text-xs" />
+                    <span class="text-[10px] text-slate-400">km</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] text-slate-400">Ultimo tagliando (o acquisto)</span>
+                  <input type="date" value="${s.fromDate || ''}" onchange="updateHudServiceField(${idx}, 'fromDate', this.value)"
+                         class="w-36 px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 text-slate-200 font-bold text-xs" />
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] text-slate-400">${dataScadenzaServizio(s) ? 'Scade il ' + dataScadenzaServizio(s).toLocaleDateString('it-IT') + ' · ogni' : 'Oppure ogni'}</span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" step="1" min="1" max="36" value="${Number(s.intervalMonths) > 0 ? s.intervalMonths : 12}" onchange="updateHudServiceField(${idx}, 'intervalMonths', this.value)"
+                           class="w-16 px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 text-slate-200 font-hud font-bold text-right text-xs" />
+                    <span class="text-[10px] text-slate-400">mesi</span>
                   </div>
                 </div>
               </div>
@@ -4059,6 +4287,8 @@
           gplNetTankLiters,
           preferredObdDeviceName,
           services: hudServices,
+          gpsKmSince: hudGpsKmSince,
+          gpsKmBase: hudGpsKmBase,
           contracts: hudContracts,
           route: activeRoute,
           home: hudHome,
@@ -4099,6 +4329,8 @@
           if (typeof data.gplNetTankLiters === 'number') gplNetTankLiters = data.gplNetTankLiters;
           if (typeof data.preferredObdDeviceName === 'string') preferredObdDeviceName = data.preferredObdDeviceName;
           if (Array.isArray(data.services)) hudServices = data.services;
+        if (typeof data.gpsKmSince === 'number' && data.gpsKmSince >= 0) hudGpsKmSince = data.gpsKmSince;
+        if (typeof data.gpsKmBase === 'number') hudGpsKmBase = data.gpsKmBase;
           if (Array.isArray(data.contracts)) hudContracts = data.contracts;
           if (data.route) activeRoute = Object.assign({ from: '', to: '', distKm: null, isAirLine: false }, data.route);
           if (data.home && typeof data.home === 'object') hudHome = Object.assign({ address: '', lat: null, lon: null }, data.home);
@@ -4124,6 +4356,71 @@
         }
       };
       reader.readAsText(file);
+    }
+
+    // Guida rapida: testi separati dal codice dell'interfaccia, per sezioni e con versione.
+    // Sono la base da cui si potra' ricavare un manuale completo.
+    const HUD_GUIDA = {
+      versione: '2.3.8',
+      sezioni: [
+        { titolo: 'Le cinque sfere', voci: [
+          'Contratti: i fascicoli e le scadenze di polizza, bollo, garanzia e revisione.',
+          'Parcheggio: salva dove hai lasciato l\'auto.',
+          'Modo Eco: segna se guidi con il pulsante Eco acceso, per confrontare i consumi.',
+          'Tagliandi: la corona mostra i tre tagliandi (verde, ocra, rosso). Il puntino bianco e il simbolo girano man mano che passano km o mesi; vale la scadenza che arriva prima.',
+          'Storico: tutti i rifornimenti, da modificare o cancellare.' ] },
+        { titolo: 'L\'hub al centro', voci: [
+          'Toccalo per scorrere cinque indicatori: costo reale ogni 100 km, resa GPL, autonomia GPL, effetto Modo Eco, totale speso.',
+          'I primi tre servono almeno due rifornimenti (due pieni di GPL per la resa).' ] },
+        { titolo: 'Rifornimenti', voci: [
+          '+ GPL e + Benzina aprono il modulo. Bastano due dati su tre tra importo, litri e prezzo al litro: il terzo si calcola.',
+          'Puoi dettarli a voce. Se i km sono inferiori all\'ultimo rifornimento compare un avviso rosso.' ] },
+        { titolo: 'Barra in alto', voci: [
+          'Tasto a sinistra: toccalo due volte entro pochi secondi per azzerare il parziale del viaggio.',
+          'Microfono: detta la destinazione; «Casa» usa l\'indirizzo salvato e apre la mappa.',
+          'Contachilometri: velocità da GPS, o da OBD se collegato.' ] },
+        { titolo: 'Tasti in basso', voci: [
+          'Bluetooth: collega l\'adattatore OBD-II BLE.',
+          'Mirino: attiva il GPS reale.',
+          'Ingranaggio: impostazioni, versione, dettatura, backup, guida.',
+          'Play: modalità dimostrativa con dati finti.',
+          'SCHERMO / ATTIVO: indica se lo schermo resta acceso durante la guida.' ] },
+        { titolo: 'I tuoi dati', voci: [
+          'Restano solo su questo telefono, nella memoria del browser.',
+          'Fai spesso il backup JSON dalle impostazioni e conservalo tu. Non caricarlo nel repository: contiene le posizioni dei parcheggi.',
+          'Cancellare i dati del sito da Chrome cancella anche i rifornimenti: prima esporta il backup.' ] }
+      ],
+      faq: [
+        { d: 'Perché non vedo la versione nuova?', r: 'Chiudi l\'app del tutto e riaprila con la rete accesa. Se compare «Nuova versione pronta», tocca «Aggiorna ora». La versione in uso è scritta nelle impostazioni.' },
+        { d: 'I km dei tagliandi sono quelli del cruscotto?', r: 'No, sono stimati: km dell\'ultimo rifornimento più quelli contati dal GPS con l\'app aperta. Tendono a essere un po\' meno dei veri e si riallineano a ogni rifornimento.' },
+        { d: 'Dove imposto la data del tagliando?', r: 'Nella sfera Tagliandi: «Ultimo tagliando (o acquisto)» e ogni quanti mesi. Quando lo fai, spunta il tagliando e aggiungi il successivo.' },
+        { d: 'La dettatura è privata?', r: 'In modalità immediata l\'audio passa dal servizio di Google. Spegnendo «Dettatura vocale» nelle impostazioni si usa il microfono della tastiera.' },
+        { d: 'Perché la mappa non mostra il traffico?', r: 'La cartografia usata non ha dati sul traffico. Per il traffico usa Google Maps insieme all\'app.' },
+        { d: 'L\'adattatore OBD scarica la batteria?', r: 'Un adattatore fatto per restare inserito va in sleep ad auto spenta e consuma pochissimo. Se l\'auto resta ferma per molte settimane, staccalo.' }
+      ],
+      nota: 'Guida rapida per uso personale. Non sostituisce un manuale d\'uso né un\'informativa sulla privacy, che servirebbero se l\'app fosse distribuita ad altri.'
+    };
+
+    function apriGuidaRapida() {
+      const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const html = `
+        <div class="space-y-3 text-xs leading-relaxed">
+          ${HUD_GUIDA.sezioni.map(sz => `
+            <div class="p-3 rounded-2xl bg-slate-900 border border-slate-700">
+              <div class="font-bold text-teal-300 text-[13px] mb-1">${esc(sz.titolo)}</div>
+              <ul class="list-disc pl-4 space-y-1 text-slate-200">${sz.voci.map(v => `<li>${esc(v)}</li>`).join('')}</ul>
+            </div>`).join('')}
+          <div class="p-3 rounded-2xl bg-slate-900 border border-amber-400/30">
+            <div class="font-bold text-amber-300 text-[13px] mb-1">Domande frequenti</div>
+            ${HUD_GUIDA.faq.map(q => `
+              <details class="py-1 border-b border-slate-800">
+                <summary class="font-bold text-white cursor-pointer">${esc(q.d)}</summary>
+                <div class="text-slate-300 mt-1">${esc(q.r)}</div>
+              </details>`).join('')}
+          </div>
+          <div class="text-[10px] text-slate-500">${esc(HUD_GUIDA.nota)} · Guida v${HUD_GUIDA.versione}</div>
+        </div>`;
+      openHudModal('Guida rapida', 'Come funziona PienoVero', html);
     }
 
     function openHudMediaAndBackupSheet() {
@@ -4171,6 +4468,13 @@
       const html = `
         <div class="space-y-3 text-xs">
           ${lockCard}
+          <div class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 flex justify-between">
+            <span class="text-slate-400">Versione app</span>
+            <span class="font-hud font-bold text-teal-300">${HUD_APP_VERSION}</span>
+          </div>
+          <button type="button" onclick="apriGuidaRapida()" class="w-full py-2.5 rounded-xl bg-slate-800 border border-teal-400/40 text-teal-200 font-bold">
+            Guida rapida e domande frequenti
+          </button>
           ${mapCard}
           <div class="p-3 rounded-2xl bg-slate-900 border border-slate-700 space-y-2">
             <div class="flex items-center justify-between gap-2">
@@ -4637,6 +4941,7 @@
 
           if (deltaKm > 0) {
             activeTripDistKm = +(activeTripDistKm + deltaKm).toFixed(2);
+            accumulaKmGps(deltaKm);
           }
 
           const currentSampleSpeed = obdBleConnected ? (obdSignalInvalid ? 0 : activeSpeedKmh) : Math.round(rawKmh);
@@ -5296,7 +5601,7 @@
 
         videoBufferCtx.globalCompositeOperation = 'source-over';
         videoBufferCtx.clearRect(0, 0, bw, bh);
-        if (canvasFilterSupported) videoBufferCtx.filter = 'brightness(1.45) contrast(1.08) saturate(1.15)';
+        if (canvasFilterSupported) videoBufferCtx.filter = 'brightness(1.8) contrast(1.1) saturate(1.2)';
         videoBufferCtx.drawImage(vid, 0, 0, vw, vh, 0, 0, bw, bh);
         if (canvasFilterSupported) videoBufferCtx.filter = 'none';
 
