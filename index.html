@@ -1865,7 +1865,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return `${y}-${m}-${day}`;
     }
 
-    const HUD_APP_VERSION = '2.3.9';
+    const HUD_APP_VERSION = '2.3.10';
 
     // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
     let hudGpsKmSince = 0;
@@ -3294,6 +3294,12 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       text = text.replace(new RegExp('(?<![\\d.])([1-9]\\d{1,2})\\s(\\d{3})\\b(?=\\s*' + KMPAR + ')', 'g'), '$1$2');
       text = text.replace(new RegExp('(\\b' + KMPAR + '\\s*)([1-9]\\d{1,2})\\s(\\d{3})\\b', 'g'), '$1$2$3');
 
+      // centesimi: "84 centesimi" = 0,84; "1 euro e 79 centesimi" = 1,79 (sotto i 3 euro e' un prezzo al litro)
+      text = text.replace(/(?<![\d.])(\d{1,2})\s*euro\s*e\s*(\d{1,3}(?:\.\d)?)\s*centesim[io]\b/g, (t, e, c) => {
+        const v = Number(e) + Number(c) / 100;
+        return v < 3 ? ` prezzo ${v.toFixed(3)} ` : ` ${v.toFixed(2)} euro `;
+      });
+      text = text.replace(/(?<![\d.])(\d{1,3}(?:\.\d{1,2})?)\s*centesim[io]\b/g, (t, c) => ` prezzo ${(Number(c) / 100).toFixed(3)} `);
       let odo = null, ppl = null, eur = null, lit = null;
       const consuma = (re) => {
         const m = text.match(re);
@@ -3303,8 +3309,16 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       };
 
       // prezzo al litro con etichetta ("prezzo 0.719", "prezzo 719")
-      let m = consuma(/\b(?:prezzo|colonnina|al litro|costo)\s*(?:di\s*)?([012]\.\d{2,3}|0?\d{3})(?![\d.])/);
-      if (m) ppl = m[1].includes('.') ? parseFloat(m[1]) : parseFloat('0.' + m[1].replace(/^0/, ''));
+      // anche con parole in mezzo: "prezzo alla colonnina di 84" = 0,84; "prezzo 179" = 1,79; "prezzo 0719" = 0,719
+      let m = consuma(/\b(?:prezzo|colonnina|al litro|costo)\D{0,24}?(?<![\d.])(?:([012]\.\d{2,3})(?![\d.])|(0\d{3}|\d{2,3})(?![\d.])(?!\s*(?:km|chilometri|kilometri|litri|litro|euro)\b))/);
+      if (m) {
+        const g = m[1] || m[2];
+        if (g.includes('.')) ppl = parseFloat(g);
+        else if (g.length === 4) ppl = parseFloat('0.' + g.slice(1));          // 0719
+        else if (g.length === 3) ppl = g[0] === '0' ? parseFloat('0.' + g.slice(1)) : (Number(g) <= 299 ? Number(g) / 100 : Number(g) / 1000);   // 179 = 1,79 ; 719 = 0,719
+        else ppl = Number(g) / 100;                                             // 84 = 0,84
+        if (!(ppl > 0.3 && ppl < 3)) ppl = null;
+      }
 
       // km
       m = consuma(/(?<![\d.])(\d{3,6})\s*(?:km|kilometri|chilometri|chilometro)\b/);
@@ -3313,7 +3327,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 
       // litri
       m = consuma(/(?<![\d.])(\d{1,3}(?:\.\d{1,3})?)\s*(?:litri|litro|lt|l)\b(?!\s*\/)/);
-      if (!m) m = consuma(/\b(?:litri|litro|lt)\s*(\d{1,3}(?:\.\d{1,3})?)\b/);
+      if (!m) m = consuma(/(?<!\bal\s)\b(?:litri|litro|lt)\s*(\d{1,3}(?:\.\d{1,3})?)\b/);   // non: al litro 25 euro
       if (m) lit = parseFloat(m[1]);
 
       // euro (anche "25 euro e 50")
