@@ -1,9 +1,10 @@
-const CACHE_NAME = 'pienovero-hud-v2.3.8';
+const CACHE_NAME = 'pienovero-hud-v2.3.9';
 // Indispensabili: se uno manca, l'installazione fallisce e resta attiva la versione precedente
 const CORE_REQUIRED = ['./', './index.html', './manifest.webmanifest'];
 // Facoltativi: se mancano, l'app funziona lo stesso
 const CORE_OPTIONAL = ['./icon-192.png', './icon-512.png', './icon-maskable-512.png',
-  './lib/maplibre-gl.js', './lib/maplibre-gl.css'];
+  './lib/maplibre-gl.js', './lib/maplibre-gl.css',
+  './lib/chakra-500.woff2', './lib/chakra-600.woff2', './lib/chakra-700.woff2', './lib/aggancio.mp3', './lib/porta.mp3'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
