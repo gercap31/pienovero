@@ -1828,7 +1828,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     let hudHubIdx = 0;
     let hudHubSlides = [];
     let hudRefuelSelectedType = 'GPL';
-    let hudRefuelFullTank = true;
+    let hudRefuelFullTank = false;
     let hudVideoLayerEnabled = true;
 
     let horizontalLogoLayout = Object.assign({}, DEFAULT_HORIZONTAL_LOGO_LAYOUT);
@@ -1865,7 +1865,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return `${y}-${m}-${day}`;
     }
 
-    const HUD_APP_VERSION = '2.3.10';
+    const HUD_APP_VERSION = '2.3.11';
 
     // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
     let hudGpsKmSince = 0;
@@ -3084,7 +3084,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 
     function openHudRefuelSheet(initialType = 'GPL', autoVoice = false) {
       hudRefuelSelectedType = initialType;
-      hudRefuelFullTank = true;
+      hudRefuelFullTank = false;   // predefinito: rabbocco; il pieno va detto o toccato
       const latestPpl = getLatestFuelPrice(initialType);
       const defaultPpl = latestPpl != null ? latestPpl.toFixed(3) : '';
       const defaultOdo = getLatestOdometerKm() || '';
@@ -3177,6 +3177,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         </div>
       `;
       openHudModal(initialType === 'GPL' ? 'Rifornimento GPL' : 'Rifornimento Benzina', 'Bastano due valori su tre: il terzo lo calcolo', html);
+      setHudRefuelFullTank(false);
       if (autoVoice) setTimeout(() => startHudSpeechRecognition('refuel'), 180);
     }
 
@@ -3274,7 +3275,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       else if (/\bbenzina\b|\bverde\b/.test(text)) type = 'Benzina';
 
       let fullTank = null;
-      if (/\brabbocco\b|\bparziale\b|\bnon pieno\b|\bmezzo\b/.test(text)) fullTank = false;
+      if (/\brabbocco\b|\bparziale\b|\bmezzo\b|\bnon\b(?:\s+\S+){0,4}\s+pieno\b/.test(text)) fullTank = false;
       else if (/\bpieno\b/.test(text)) fullTank = true;
 
       text = paroleInCifre(text.trim());
@@ -4629,7 +4630,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
           'I primi tre servono almeno due rifornimenti (due pieni di GPL per la resa).' ] },
         { titolo: 'Rifornimenti', voci: [
           'Trascina il microfono della barra a sinistra (GPL) o a destra (Benzina): al rilascio si apre la scheda e l\'app ascolta. Anche un tocco su GPL o BENZ fa lo stesso.',
-          'Detta solo i numeri: importo, litri, prezzo al litro, km, e «pieno» o «rabbocco». Il carburante lo decide la barra. Bastano due valori su tre tra importo, litri e prezzo: il terzo si calcola.',
+          'Detta solo i numeri: importo, litri, prezzo al litro, km. La scheda parte da «rabbocco»: se hai fatto il pieno dillo («pieno») o tocca Pieno. Il carburante lo decide la barra. Bastano due valori su tre tra importo, litri e prezzo: il terzo si calcola.',
           'Se i km sono inferiori all\'ultimo rifornimento compare un avviso rosso.' ] },
         { titolo: 'Barra in alto', voci: [
           'Tasto a sinistra: toccalo due volte entro pochi secondi per azzerare il parziale del viaggio.',
