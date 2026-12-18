@@ -1034,7 +1034,9 @@
 .asphalt-hud-box .grid > div > div:first-child { font-size: 10px !important; letter-spacing: 0.02em; white-space: nowrap; }
 .asphalt-hud-box .grid .font-hud { font-size: 17px !important; line-height: 1.15; white-space: nowrap; }
 .asphalt-hud-box .grid .font-hud span[id$="Unit"] { font-size: 11px !important; }
-.asphalt-hud-box #hudTripPartialBadge { font-size: 8.5px !important; }
+.asphalt-hud-box #hudTripPartialBadge { font-size: 7.5px !important; padding: 0 3px !important; }
+.asphalt-hud-box .grid > div { min-width: 0; }
+.asphalt-hud-box .grid > div:first-child > div:first-child { overflow: hidden; }
 .asphalt-hud-box .btn-refresh { --btn-size: 36px; }
 .asphalt-hud-box button[title="Detta itinerario a voce"] { width: 38px !important; height: 38px !important; }
 .asphalt-hud-box button[title="Detta itinerario a voce"] svg { width: 19px !important; height: 19px !important; }
@@ -1064,15 +1066,15 @@ button.orb-node[aria-label="Tagliandi"] .orb-inner { width: 50px; height: 50px; 
 button.orb-node[aria-label="Tagliandi"] .emb-rot img { width: 41px; }
 /* valori accanto alle sfere */
 .orb-label.pv-val { max-width: none; margin-left: 0; pointer-events: none; }
-.orb-label.pv-val > div.pv-v { font: 700 20px/1.05 'Chakra Petch', system-ui, sans-serif !important; color: #fff; white-space: nowrap; overflow: visible;
+.orb-label.pv-val > div.pv-v { font: 700 16px/1.05 'Chakra Petch', system-ui, sans-serif !important; color: #fff; white-space: nowrap; overflow: visible;
   text-shadow: 0 1px 3px #000, 0 0 10px rgba(0,0,0,0.9); letter-spacing: 0; }
-.orb-label.pv-val > div.pv-v.pic { font-size: 15px !important; }
-.pv-v .pv-u { font-size: 10.5px; font-weight: 600; color: #cbd5e1; margin-left: 3px; }
+.orb-label.pv-val > div.pv-v.pic { font-size: 13px !important; }
+.pv-v .pv-u { font-size: 9.5px; font-weight: 600; color: #cbd5e1; margin-left: 3px; }
 .orb-label.pv-nascosto { display: none !important; }
 #pvSigle { left: 0; top: 0; width: 390px; height: 380px; overflow: visible; z-index: 21; }
 #pvSigle .pv-sig { font: 700 10.5px 'Chakra Petch', system-ui, sans-serif; letter-spacing: 1.9px; paint-order: stroke; stroke: rgba(0,0,0,0.85); stroke-width: 2.4px; }
-#pvSigle .pv-curva { font: 700 15px 'Chakra Petch', system-ui, sans-serif; letter-spacing: 0.5px; paint-order: stroke; stroke: rgba(0,0,0,0.85); stroke-width: 3px; fill: #fff; transition: fill .4s; }
-#pvSigle .pv-cu { font-size: 9.5px; fill: #cbd5e1; }
+#pvSigle .pv-curva { font: 700 13px 'Chakra Petch', system-ui, sans-serif; letter-spacing: 0.5px; paint-order: stroke; stroke: rgba(0,0,0,0.85); stroke-width: 3px; fill: #fff; transition: fill .4s; }
+#pvSigle .pv-cu { font-size: 8.5px; fill: #cbd5e1; }
 #hudModalTitle { font-family: 'Chakra Petch', system-ui, sans-serif !important; letter-spacing: 0.06em; }
 /* scritta DACIA: piu' accesa, con riflesso */
 #hudHorizontalLogoImg { filter: brightness(1.18) contrast(1.2) saturate(1.25) drop-shadow(0 2px 4px rgba(0,0,0,0.8)); }
@@ -1178,7 +1180,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
             <div>
               <div class="flex items-center gap-1 text-[8px] font-bold uppercase tracking-wider text-slate-400">
                 <span>DIST</span>
-                <span id="hudTripPartialBadge" class="hidden px-1 rounded bg-amber-500/25 border border-amber-400/50 text-[7px] font-extrabold text-amber-300 leading-tight">PARZIALE</span>
+                <span id="hudTripPartialBadge" class="hidden px-1 rounded bg-amber-500/25 border border-amber-400/50 text-[7px] font-extrabold text-amber-300 leading-tight">PARZ.</span>
               </div>
               <div class="text-[12px] font-hud font-bold text-white"><span id="hudTripDist">—</span><span id="hudTripDistUnit" class="hidden text-[9px] font-sans text-slate-300 ml-0.5">km</span></div>
             </div>
@@ -1352,7 +1354,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         </button>
 
         <!-- SFERA 2: PARCHEGGIO (Ardesia 3D) -->
-        <div class="orb-label pv-val" style="left: 251px; top: 108px;"><div id="badgeParkingSub" class="pv-v"><span class="pv-n">—</span></div></div>
+        <div class="orb-label pv-val" style="left: 253px; top: 120px;"><div id="badgeParkingSub" class="pv-v"><span class="pv-n">—</span></div></div>
         <button type="button" onclick="openHudParkingSheet()" class="orb-node orb-slate" style="left: 195px; top: 91px;" aria-label="Parcheggio">
           <div class="orb-inner text-slate-800">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1730,6 +1732,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     applicaNatura(natura);
   };
 
+  let ultimaMossa = null;
   window.hudMapSegui = (lat, lon, heading, kmh) => {
     ultima = [lon, lat];
     const ora = Date.now();
@@ -1743,8 +1746,18 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     // più veloce vai, più la mappa si allarga
     opt.zoom = kmh > 90 ? 14.5 : kmh > 50 ? 14.9 : 15.4;
     if (typeof heading === 'number' && !Number.isNaN(heading) && kmh > 5) opt.bearing = heading;
+    // batteria: niente animazione se lo spostamento è di pochi metri e la direzione non cambia
+    if (ultimaMossa) {
+      const dLat = (lat - ultimaMossa.lat) * 111320;
+      const dLon = (lon - ultimaMossa.lon) * 111320 * Math.cos(lat * Math.PI / 180);
+      const metri = Math.hypot(dLat, dLon);
+      const dRotta = opt.bearing === undefined ? 0 : Math.abs(((opt.bearing - ultimaMossa.bearing) + 540) % 360 - 180);
+      if (metri < 8 && dRotta < 8 && opt.zoom === ultimaMossa.zoom) return;
+    }
+    ultimaMossa = { lat, lon, zoom: opt.zoom, bearing: opt.bearing === undefined ? (ultimaMossa ? ultimaMossa.bearing : 0) : opt.bearing };
     map.easeTo(opt);
   };
+  window.hudMapSosta = () => { ultimaMossa = null; };
 
   window.hudMapAvvia = async () => {
     try {
@@ -1865,7 +1878,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return `${y}-${m}-${day}`;
     }
 
-    const HUD_APP_VERSION = '2.3.11';
+    const HUD_APP_VERSION = '2.3.12';
 
     // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
     let hudGpsKmSince = 0;
@@ -2847,7 +2860,11 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       if (bContracts) {
         pvValore(bContracts, String(hudContracts.length), 'fasc.');
       }
-      if (bPark) pvValore(bPark, (hudParking.lat != null && hudParking.time && hudParking.time !== '—') ? hudParking.time : '—', '');
+      if (bPark) {
+        const t = (hudParking.lat != null && hudParking.time && hudParking.time !== '—') ? String(hudParking.time) : '—';
+        const parti = t.split(', ');
+        if (parti.length === 2) pvValore(bPark, parti[1], parti[0].toLowerCase()); else pvValore(bPark, t, '');
+      }
       if (bEco) pvValore(bEco, hudEcoMode ? 'ON' : 'OFF', '');
       if (bServ) aggiornaCoronaServizio();
       if (bHist) pvValore(bHist, String(HUD_REFUELS.length), 'rif.');
@@ -3301,7 +3318,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         return v < 3 ? ` prezzo ${v.toFixed(3)} ` : ` ${v.toFixed(2)} euro `;
       });
       text = text.replace(/(?<![\d.])(\d{1,3}(?:\.\d{1,2})?)\s*centesim[io]\b/g, (t, c) => ` prezzo ${(Number(c) / 100).toFixed(3)} `);
-      let odo = null, ppl = null, eur = null, lit = null;
+      let odo = null, ppl = null, eur = null, lit = null, odoScelta = null;
       const consuma = (re) => {
         const m = text.match(re);
         if (!m) return null;
@@ -3321,10 +3338,19 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         if (!(ppl > 0.3 && ppl < 3)) ppl = null;
       }
 
-      // km
-      m = consuma(/(?<![\d.])(\d{3,6})\s*(?:km|kilometri|chilometri|chilometro)\b/);
-      if (!m) m = consuma(/\b(?:km|kilometri|chilometri|chilometraggio|contachilometri|contakm|odometro|totali|percorsi)\D{0,14}?(?<![\d.])(\d{3,6})\b(?![.,]\d)/);
-      if (m) odo = parseInt(m[1], 10);
+      // km: raccolgo tutti i valori con etichetta (anche 1-2 cifre: auto nuova).
+      // Uno solo -> lo scrivo; due o piu' diversi -> non scelgo io, chiedo con un tocco.
+      const kmTrovati = [];
+      let mk;
+      while ((mk = consuma(/(?<![\d.])(\d{1,6}) ?(?:km|kilometri|chilometri|chilometro)\b/))) kmTrovati.push(parseInt(mk[1], 10));
+      while ((mk = consuma(/\b(?:km|kilometri|chilometri|chilometraggio|contachilometri|contakm|odometro)\D{0,14}?(?<![\d.])(\d{1,6})\b(?![.,]\d)/))) kmTrovati.push(parseInt(mk[1], 10));
+      if (!kmTrovati.length) {
+        mk = consuma(/\b(?:totali|percorsi)\D{0,14}?(?<![\d.])(\d{3,6})\b(?![.,]\d)/);
+        if (mk) kmTrovati.push(parseInt(mk[1], 10));
+      }
+      const kmDiversi = [...new Set(kmTrovati)];
+      if (kmDiversi.length === 1) odo = kmDiversi[0];
+      else if (kmDiversi.length > 1) odoScelta = kmDiversi;
 
       // litri
       m = consuma(/(?<![\d.])(\d{1,3}(?:\.\d{1,3})?)\s*(?:litri|litro|lt|l)\b(?!\s*\/)/);
@@ -3348,13 +3374,13 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       // numeri rimasti senza etichetta: li assegno per grandezza
       const resto = (text.match(/\d+(?:\.\d+)?/g) || []).map(Number);
       for (const n of resto) {
-        if (odo === null && Number.isInteger(n) && n >= 260) odo = n;
+        if (odo === null && !odoScelta && Number.isInteger(n) && n >= 260) odo = n;
         else if (ppl === null && !Number.isInteger(n) && n > 0.45 && n < 2.6) ppl = n;
         else if (eur === null && n >= 3 && n <= 250) eur = n;
         else if (lit === null && n >= 2 && n <= 90) lit = n;
       }
 
-      return { type, fullTank, eur, lit, ppl, odo };
+      return { type, fullTank, eur, lit, ppl, odo, odoScelta };
     }
 
     /* ============================================================================
@@ -3643,6 +3669,26 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       showHudToast('Tocca il microfono della tastiera e parla: leggo io il testo');
     }
 
+    // Due chilometraggi diversi nella stessa frase: li mostro e scegli tu con un tocco
+    function pvSceltaKm(odoInp, valori) {
+      const box = document.createElement('div');
+      box.id = 'rfKmScelta';
+      box.className = 'mt-1.5 px-2.5 py-2 rounded-xl bg-amber-500/15 border border-amber-400/60 text-[11px] text-amber-100';
+      box.innerHTML = '<div class="font-bold mb-1.5">Ho sentito più chilometraggi: tocca quello del cruscotto</div><div class="flex flex-wrap gap-1.5"></div>';
+      const riga = box.lastElementChild;
+      valori.forEach(v => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'px-3 py-1.5 rounded-lg bg-slate-900 border border-amber-300/70 text-white font-hud font-bold text-sm';
+        b.textContent = v.toLocaleString('it-IT') + ' km';
+        b.onclick = () => { odoInp.value = String(v); box.remove(); validateHudRefuelOdo(false, true); };
+        riga.appendChild(b);
+      });
+      odoInp.value = '';
+      odoInp.parentElement.appendChild(box);
+      showHudToast('Due chilometraggi diversi: scegli quello giusto');
+    }
+
     // Applica il testo dettato (dal riconoscimento o dalla tastiera) ai campi della scheda
     function applicaTestoVoce(targetMode, testo) {
       const combined = String(testo || '').replace(/\s+/g, ' ').trim();
@@ -3667,9 +3713,12 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
           }
           updateHudRefuelLitersPreview(null, soloVista);
         }
+        document.getElementById('rfKmScelta')?.remove();
         if (odoInp && parsed.odo !== null) {
           odoInp.value = String(parsed.odo);
           validateHudRefuelOdo(false, true);   // allarme visivo immediato
+        } else if (odoInp && parsed.odoScelta) {
+          pvSceltaKm(odoInp, parsed.odoScelta);
         }
       } else if (targetMode === 'home') {
         const campoCasa = document.getElementById('rtInHome');
@@ -4263,7 +4312,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     // Logo e video pubblicati nella cartella media/ del repository: valgono per tutti i dispositivi
     const MEDIA_REPO = [
       { key: 'horizontal_logo', url: './media/logo.png' },
-      { key: 'bg_video', url: './media/video.mp4' }
+      { key: 'bg_video', url: './media/video_v2.mp4' }
     ];
     let hudMediaFromRepo = false;
     try { hudMediaFromRepo = localStorage.getItem('pv_media_repo') === '1'; } catch (e) {}
@@ -4617,7 +4666,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     // Guida rapida: testi separati dal codice dell'interfaccia, per sezioni e con versione.
     // Sono la base da cui si potra' ricavare un manuale completo.
     const HUD_GUIDA = {
-      versione: '2.3.9',
+      versione: '2.3.12',
       sezioni: [
         { titolo: 'Le cinque sfere', voci: [
           'DOCUMENTI (Contratti): i fascicoli e le scadenze di polizza, bollo, garanzia e revisione. Accanto, il numero di fascicoli.',
@@ -4631,7 +4680,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         { titolo: 'Rifornimenti', voci: [
           'Trascina il microfono della barra a sinistra (GPL) o a destra (Benzina): al rilascio si apre la scheda e l\'app ascolta. Anche un tocco su GPL o BENZ fa lo stesso.',
           'Detta solo i numeri: importo, litri, prezzo al litro, km. La scheda parte da «rabbocco»: se hai fatto il pieno dillo («pieno») o tocca Pieno. Il carburante lo decide la barra. Bastano due valori su tre tra importo, litri e prezzo: il terzo si calcola.',
-          'Se i km sono inferiori all\'ultimo rifornimento compare un avviso rosso.' ] },
+          'Se i km sono inferiori all\'ultimo rifornimento compare un avviso rosso.',
+          'Se nella stessa frase senti due chilometraggi diversi, l\'app non sceglie: mostra i due valori e tocchi quello del cruscotto.' ] },
         { titolo: 'Barra in alto', voci: [
           'Tasto a sinistra: toccalo due volte entro pochi secondi per azzerare il parziale del viaggio.',
           'Microfono: detta la destinazione; «Casa» usa l\'indirizzo salvato e apre la mappa.',
@@ -4641,7 +4691,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
           'Mirino: attiva il GPS reale.',
           'Ingranaggio: impostazioni, versione, suoni, dettatura, backup, guida.',
           'Play: modalità dimostrativa con dati finti.',
-          'SCHERMO / ATTIVO: indica se lo schermo resta acceso durante la guida.' ] },
+          'SCHERMO / ATTIVO: indica se lo schermo resta acceso durante la guida.',
+          'Sosta: da fermo per più di 20 secondi l\'app rallenta le animazioni e mette in pausa il video, per scaldare meno il telefono. Riparte da sola appena ti muovi.' ] },
         { titolo: 'I tuoi dati', voci: [
           'Restano solo su questo telefono, nella memoria del browser.',
           'Fai spesso il backup JSON dalle impostazioni e conservalo tu. Non caricarlo nel repository: contiene le posizioni dei parcheggi.',
@@ -5682,6 +5733,20 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     let roadOffset = 0;
 
     const HUD_TARGET_FRAME_MS = 1000 / 30;
+    const PV_SOSTA_FRAME_MS = 250;          // in sosta lo sfondo si ridisegna 4 volte al secondo
+    const PV_SOSTA_DOPO_MS = 20000;         // fermo da 20 s = sosta
+    let pvSosta = false, pvUltimoMoto = Date.now(), pvGaugeFirma = null;
+    function pvAggiornaSosta() {
+      const v = getEffectiveSpeedKmh();
+      const ora = Date.now();
+      if (typeof v === 'number' && v > 3) pvUltimoMoto = ora;
+      const sosta = (ora - pvUltimoMoto) > PV_SOSTA_DOPO_MS;
+      if (sosta !== pvSosta) {
+        pvSosta = sosta;
+        document.body.classList.toggle('pv-sosta', sosta);
+        if (window.hudMapSosta) window.hudMapSosta(sosta);
+      }
+    }
     let lastBgFrameTime = 0;
     let lastBgVideoPlayAttempt = 0;
 
@@ -5792,7 +5857,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     function renderHudFrame(ts) {
       requestAnimationFrame(renderHudFrame);
       if (!canvas || !ctx || document.hidden) return;
-      if (ts && (ts - lastBgFrameTime) < HUD_TARGET_FRAME_MS) return;
+      pvAggiornaSosta();
+      if (ts && (ts - lastBgFrameTime) < (pvSosta ? PV_SOSTA_FRAME_MS : HUD_TARGET_FRAME_MS)) return;
       lastBgFrameTime = ts || performance.now();
 
       const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -5848,7 +5914,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       const hasReadyVideo = vid && hudVideoLayerEnabled && vid.readyState >= 2 && vid.videoWidth > 0 && vid.videoHeight > 0;
 
       if (hasReadyVideo) {
-        if (vid.paused && (performance.now() - lastBgVideoPlayAttempt) > 2000) {
+        if (pvSosta && !vid.paused) vid.pause();
+        if (!pvSosta && vid.paused && (performance.now() - lastBgVideoPlayAttempt) > 2000) {
           lastBgVideoPlayAttempt = performance.now();
           vid.play().catch(() => {});
         }
@@ -5867,7 +5934,6 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 
         videoBufferCtx.globalCompositeOperation = 'source-over';
         videoBufferCtx.clearRect(0, 0, bw, bh);
-        if (canvasFilterSupported) videoBufferCtx.filter = 'brightness(2.6) contrast(1.15) saturate(1.3)';
         videoBufferCtx.drawImage(vid, 0, 0, vw, vh, 0, 0, bw, bh);
         if (canvasFilterSupported) videoBufferCtx.filter = 'none';
 
@@ -5959,6 +6025,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       const size = Math.max(72, Math.round(rect.width || 72));
       gaugeCanvas.width = size * dpr;
       gaugeCanvas.height = size * dpr;
+      pvGaugeFirma = null;
       const scale = (size * dpr) / 280;
       gaugeCtx.setTransform(scale, 0, 0, scale, 0, 0);
     }
@@ -6044,6 +6111,10 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       if (gaugeCurrentSpeed < 0.15 && targetSpeed === 0) gaugeCurrentSpeed = 0;
       if (gaugeCurrentSpeed < 0) gaugeCurrentSpeed = 0;
       if (gaugeCurrentSpeed > GAUGE_MAX_SPEED) gaugeCurrentSpeed = GAUGE_MAX_SPEED;
+
+      const firmaGauge = Math.round(gaugeCurrentSpeed * 10) + (isInvalidSpeed ? 'x' : '') + (obdBleConnected ? 'o' : '') + (realGpsWatchId !== null ? 'g' : '');
+      if (!isPureDemo && firmaGauge === pvGaugeFirma && Math.abs(gaugeVelocity) < 0.01) return;
+      pvGaugeFirma = firmaGauge;
 
       gaugeCtx.clearRect(0, 0, w, h);
 
