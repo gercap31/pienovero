@@ -1192,6 +1192,9 @@
 #pv24 .tel{border-radius:0}
 #pv24.mappa{background:transparent}
 #pv24.mappa .tel,#pv24.mappa .dentro{background:transparent!important}
+#pv24.mappa .cornice{background:none!important}
+#pv24 .cornice::before{content:'';position:absolute;inset:0;border-radius:26px;padding:2px;background:linear-gradient(160deg,#e11d48,#2dd4bf 50%,#f59e0b);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:0;z-index:9}
+#pv24.mappa .cornice::before{opacity:1}
 #pv24.mappa .sfondoV{opacity:0}
 #pv24.mappa .asfalto3d,#pv24.mappa .bordi,#pv24.mappa .nome3d{opacity:0}
 #pv24 .tastoMappa #icVideo{display:none}#pv24.mappa .tastoMappa #icVideo{display:block}#pv24.mappa .tastoMappa #icMappa{display:none}
@@ -6992,7 +6995,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     const g = (($('hudLiveGpl') || {}).textContent || '—').trim(); $('vGpl').textContent = g === '—' ? '—' : g + ' €/L';
     try { $('gpsDot').classList.toggle('off', realGpsWatchId === null); } catch (e) {}
     try { $('btDot').classList.toggle('off', !obdBleConnected); } catch (e) {}
-    const [pn, pu] = lettura('badgeParkingSub'); vPark(pn, pu);
+    const [pn, pu] = lettura('badgeParkingSub'); vPark(pn == null ? pn : pn.replace(/\s*\(.*?\)\s*/g, ' ').trim(), pu);
     const [en, eu] = lettura('badgeEcoSub'); vEco(en, eu);
     const [sn, su] = lettura('badgeServiceSub'); vServ(sn, su);
     const [hn, hu] = lettura('badgeHistorySub'); vSto(hn, hu);
