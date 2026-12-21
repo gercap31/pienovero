@@ -1,0 +1,3 @@
+pdf.js (pdfjs-dist 4.10.38) - Apache License 2.0 - Mozilla
+Tesseract.js 5.1.1 e tesseract.js-core - Apache License 2.0
+Dati lingua italiana (tessdata, 4.0.0_best_int) - Apache License 2.0 - Google
