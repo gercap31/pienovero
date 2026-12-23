@@ -1823,6 +1823,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 #pv24 .slot .dur{line-height:1.3;margin-top:6px}
 #pvd .anteprima.riga span{text-align:left}
 #pvd .griglia .campo label{font-size:11.5px}
+#pvd .campo textarea{display:block;width:100%;background:none;border:0;color:#cffafe;font:700 15px/1.35 'Chakra Petch';padding:3px 0 0;outline:none;resize:none}
+#pvd .campo textarea::placeholder{color:#8b98ad;font-weight:500}
 </style>
 </head>
 <body>
@@ -3611,7 +3613,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         pvValore(bContracts, String(hudContracts.length), 'fasc.');
       }
       if (bPark) {
-        const t = (hudParking.lat != null && hudParking.time && hudParking.time !== '—') ? String(hudParking.time) : '—';
+        const t = (hudParking.lat != null && hudParking.time && hudParking.time !== '—') ? pvOraSosta() : '—';
         const parti = t.split(', ');
         if (parti.length === 2) pvValore(bPark, parti[1], parti[0].toLowerCase()); else pvValore(bPark, t, '');
       }
@@ -4751,6 +4753,12 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return 'Posizione GPS non rilevata';
     }
 
+    function pvOraSosta() {
+      const p = hudParking || {}; if (!p.time || p.time === '—') return '—';
+      if (!p.ts) return String(p.time).replace(/^oggi,\s*/i, '');   // salvata prima della v2.6: il giorno non si conosce
+      const d = new Date(p.ts), o = new Date(), h = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+      return (d.toDateString() === o.toDateString() ? 'Oggi' : d.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' })) + ', ' + h + (p.acc || '');
+    }
     function saveHudParkingNow() {
       if (!navigator.geolocation) {
         showHudToast('GPS non disponibile su questo dispositivo');
@@ -4766,7 +4774,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
             label: `GPS ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`,
             lat: latitude,
             lon: longitude,
-            time: `Oggi, ${nowStr}${accStr}`
+            time: `Oggi, ${nowStr}${accStr}`, ts: Date.now(), acc: accStr
           };
           syncAllHudBadgesFromState();
           saveHudPersistentState();
@@ -4791,7 +4799,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
             <div class="text-[10px] uppercase font-bold text-slate-400">Ultimo Parcheggio Registrato</div>
             <div class="font-bold text-sm text-white mt-0.5">${hudParking.label}</div>
             <div class="text-[11px] text-cyan-300 mt-1">
-              ${hasCoords ? `${hudParking.time} · Lat ${hudParking.lat.toFixed(5)}, Lon ${hudParking.lon.toFixed(5)}` : 'Tocca "Salva Posizione Ora" a veicolo fermo per fissare il GPS reale'}
+              ${hasCoords ? `${pvOraSosta()} · Lat ${hudParking.lat.toFixed(5)}, Lon ${hudParking.lon.toFixed(5)}` : 'Tocca "Salva Posizione Ora" a veicolo fermo per fissare il GPS reale'}
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2">
@@ -5459,6 +5467,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         { d: 'La dettatura è privata?', r: 'In modalità immediata l\'audio passa dal servizio di Google. Spegnendo «Dettatura vocale» nelle impostazioni si usa il microfono della tastiera.' },
         { d: 'Perché la mappa non mostra il traffico?', r: 'La cartografia usata non ha dati sul traffico. Per il traffico usa Google Maps insieme all\'app.' },
         { d: 'Come carico i documenti dell\'auto?', r: 'Tocca uno slot dei documenti in sosta, poi Carica documenti: puoi scegliere piu\' foto e PDF insieme. L\'app li legge sul telefono e per ognuno ti mostra subito l\'anteprima con i dati trovati. Conferma, correggi o scarta: il file viene salvato solo se confermi. Le copie e i documenti personali (carta d\'identita\', passaporto, tessera sanitaria) non vengono aggiunti.' },
+        { d: 'Posso caricare anche altre polizze oltre alla RCA?', r: 'Si\'. Furto e incendio, kasko, cristalli, infortuni del conducente, tutela legale, GAP, protezione del credito e soccorso hanno ognuna il proprio fascicolo con la sua scadenza. Se le garanzie sono nella stessa polizza della RCA resta un fascicolo solo, con l\'elenco delle garanzie comprese: controllalo nell\'anteprima.' },
         { d: 'Come funziona il finanziamento?', r: 'Carica il contratto o il piano di ammortamento: l\'app propone il piano delle rate e tu lo approvi. Le rate gia\' scadute sono considerate pagate (presunte): toccale per correggerle. In sosta la rata compare solo negli ultimi 7 giorni.' },
         { d: 'Come controllo le gomme?', r: 'Nella voce Pneumatici registri i millimetri misurati con uno strumento, con le foto se vuoi. Dalla seconda misura, dopo almeno 1.000 km, l\'app stima i km residui. Al cambio gomme carichi la fattura e si apre un nuovo treno.' },
         { d: 'Perche\' alcuni campi hanno il bordo giallo o rosso?', r: 'Giallo: dato trovato ma incerto. Rosso: dato non trovato. Controllalo sul documento (tasto Vedi) e correggilo prima di confermare.' },
@@ -7321,7 +7330,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   const tema = t => {
     t = (t || '').toLowerCase();
     if (/bollo/.test(t)) return ['linear-gradient(140deg,#7c3aed,#db2777)', ICO.cal];
-    if (/assicur|rca|soccorso/.test(t)) return ['linear-gradient(140deg,#0e7490,#2563eb)', ICO.scu];
+    if (/assicur|rca|soccorso|kasko|furto|infortun|tutela legale|cristall|gap|protezione del cred|polizza/.test(t)) return ['linear-gradient(140deg,#0e7490,#2563eb)', ICO.scu];
     if (/revision|collaudo/.test(t)) return ['linear-gradient(140deg,#15803d,#0d9488)', ICO.ok];
     if (/gpl|bombola/.test(t)) return ['linear-gradient(140deg,#b45309,#ea580c)', ICO.ok];
     if (/patente/.test(t)) return ['linear-gradient(140deg,#15803d,#0d9488)', ICO.ok];
@@ -7500,6 +7509,14 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     { k: 'rca', titolo: 'Assicurazione RCA', ente: 'Compagnia', numero: 'N. polizza',
       chiavi: [[/responsabilit[aà] civile/i, 4], [/\bR\.?C\.?A\b/i, 4], [/polizza/i, 3], [/certificato di assicurazione/i, 5], [/carta verde/i, 3],
                [/premio/i, 2], [/assicurat[oa]/i, 2], [/contraente/i, 3], [/massimal/i, 3], [/quietanza/i, 2], [/IVASS/i, 3]] },
+    { k: 'furto', titolo: 'Furto e incendio', ente: 'Compagnia', numero: 'N. polizza', chiavi: [] },
+    { k: 'kasko', titolo: 'Kasko', ente: 'Compagnia', numero: 'N. polizza', chiavi: [] },
+    { k: 'cristalli', titolo: 'Cristalli ed eventi naturali', ente: 'Compagnia', numero: 'N. polizza', chiavi: [] },
+    { k: 'infortuni', titolo: 'Infortuni del conducente', ente: 'Compagnia', numero: 'N. polizza', chiavi: [] },
+    { k: 'legale', titolo: 'Tutela legale', ente: 'Compagnia', numero: 'N. polizza', chiavi: [] },
+    { k: 'gap', titolo: 'Polizza GAP', ente: 'Compagnia', numero: 'N. polizza', chiavi: [] },
+    { k: 'cpi', titolo: 'Protezione del credito', ente: 'Compagnia', numero: 'N. polizza', chiavi: [] },
+    { k: 'polizza', titolo: 'Altra polizza', ente: 'Compagnia', numero: 'N. polizza', chiavi: [] },
     { k: 'bollo', titolo: 'Bollo auto', ente: 'Regione / ente', numero: 'Codice avviso',
       chiavi: [[/tassa automobilistica/i, 6], [/\bbollo\b/i, 4], [/pagoPA/i, 2], [/\bACI\b/, 2], [/codice avviso/i, 2], [/kW|potenza fiscale/i, 1]] },
     { k: 'revisione', titolo: 'Revisione', ente: 'Centro revisioni', numero: 'N. certificato',
@@ -7535,6 +7552,44 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   const REGIONI = ['Abruzzo', 'Basilicata', 'Calabria', 'Campania', 'Emilia-Romagna', 'Friuli Venezia Giulia', 'Lazio', 'Liguria', 'Lombardia', 'Marche',
     'Molise', 'Piemonte', 'Puglia', 'Sardegna', 'Sicilia', 'Toscana', 'Trentino', 'Umbria', "Valle d'Aosta", 'Veneto'];
   const MESI = { gennaio: 1, febbraio: 2, marzo: 3, aprile: 4, maggio: 5, giugno: 6, luglio: 7, agosto: 8, settembre: 9, ottobre: 10, novembre: 11, dicembre: 12 };
+
+  // ============================================================================
+  // POLIZZE — quale polizza e' e quali garanzie comprende (regole fisse, poi conferma l'utente)
+  // ============================================================================
+  const POLIZZE = [
+    ['cpi', 'Protezione del credito', /protezione\s+(?:del\s+)?(?:credito|prestito|finanziament\w*)|credit\s+protection|\bC\.?P\.?I\.?\b|creditor\s+protection/i],
+    ['gap', 'GAP', /\bG\.?A\.?P\.?\b|perdit[ae]\s+pecuniari[ae]|valore\s+a\s+nuovo/i],
+    ['kasko', 'Kasko', /\b(?:mini\s*|maxi\s*)?kasko\b|\bcollisione\b/i],
+    ['furto', 'Furto e incendio', /furto(?:\s+(?:e|ed|\/)\s*|\s*[,&+\/]\s*)incendio|incendio\s*(?:e|ed|,|\/|&|\+)\s*furto|\bfurto\b/i],
+    ['cristalli', 'Cristalli ed eventi naturali', /\bcristalli\b|eventi\s+(?:naturali|atmosferici|sociopolitici)|\bgrandine\b|atti\s+vandalici/i],
+    ['infortuni', 'Infortuni del conducente', /infortuni\s+(?:del\s+|al\s+)?conducente|infortuni\s+(?:in\s+)?circolazione/i],
+    ['legale', 'Tutela legale', /(?:tutela|assistenza|difesa)\s+legale/i],
+    ['soccorso', 'Assistenza stradale', /(?:soccorso|assistenza)\s+stradale|carro\s+attrezzi/i]
+  ];
+  const ASS = ['rca', 'furto', 'kasko', 'cristalli', 'infortuni', 'legale', 'gap', 'cpi', 'soccorso', 'polizza'];
+  const RCA_FORTE = /responsabilit[aà]['’]?\s+civile\s+(?:obbligatoria\s+)?(?:auto|dei\s+veicoli|verso\s+terzi|derivante\s+dalla\s+circolazione|(?:da|della)\s+circolazione)|\bR\.?\s?C\.?\s?A\b\.?|\bR\.?C\.?\s+auto|certificato\s+(?:internazionale\s+)?di\s+assicurazione|carta\s+verde/i;
+  const E_POLIZZA = /polizz|assicurazion|assicurat|IVASS|contraente/i;
+  const SEGNI_AUTO = /\btarga\b|veicol|autovettur|circolazione|conducente|\bDuster\b|\bDacia\b|\bkasko\b|finanziament/i;
+  const NON_AUTO = [['casa', /(?:polizza|assicurazione|multirischi)\s+(?:\w+\s+){0,2}(?:casa|abitazione|condominio)|responsabilit[aà]['’]?\s+civile\s+(?:della\s+famiglia|del\s+capofamiglia)/i], ['vita', /(?:polizza|assicurazione)\s+(?:\w+\s+){0,2}vita\b|temporanea\s+caso\s+morte/i],
+    ['salute', /(?:polizza|assicurazione)\s+(?:\w+\s+){0,2}(?:salute|sanitaria|malattia|dentale)/i], ['viaggio', /(?:polizza|assicurazione)\s+(?:\w+\s+){0,2}viaggi[o]?\b/i], ['animali', /(?:polizza|assicurazione)\s+(?:\w+\s+){0,2}(?:animali|cane|gatto)\b/i], ['professionale', /responsabilit[aà]['’]?\s+civile\s+professionale/i]];
+  // una garanzia conta come compresa solo se la sua riga lo dice (importo, «si'», «compresa»), non perche' e' citata nelle condizioni
+  function garanzieComprese(t, fuori) {
+    const righe = t.split('\n'), out = [];
+    POLIZZE.forEach(([k, n, re]) => { if (k === fuori) return;
+      if (righe.some(r => r.length < 160 && re.test(r) && !/\b(?:no|non|esclus\w*|assente)\b/i.test(r) && !/[-–—]\s*$/.test(r) && (/\d,\d{2}\b/.test(r) || /\b(?:s[iì]['’]?|compres\w+|inclus\w+|operant\w+|attiv\w+|acquistat\w+|prestat\w+)(?=\W|$)/i.test(r)) && !/\b0,00\b/.test(r))) out.push(n); });
+    return out;
+  }
+  // k = categoria trovata dalle parole chiave; restituisco quella giusta tra le polizze
+  function qualePolizza(t, nome) {
+    const testa = (String(nome || '').replace(/[_\-]+/g, ' ') + '\n' + t).slice(0, 520), rT = RCA_FORTE.exec(testa);
+    if (!SEGNI_AUTO.test(t)) { const x = NON_AUTO.find(([, re]) => re.test(testa)); if (x) return { k: 'polizza', c: 'bassa', nonAuto: x[0] }; }
+    const inTesta = POLIZZE.map(([k, , re]) => { const m = re.exec(testa); return m ? { k, i: m.index } : null; }).filter(Boolean).sort((a, b) => a.i - b.i);
+    if (rT && (!inTesta.length || rT.index <= inTesta[0].i)) return { k: 'rca', c: 'alta' };
+    if (inTesta.length && !rT) return { k: inTesta[0].k, c: inTesta.length === 1 ? 'alta' : 'media' };
+    if (rT) return { k: 'rca', c: 'media' };       // titolo misto: di solito e' la RCA con le garanzie accessorie
+    if (RCA_FORTE.test(t)) return { k: 'rca', c: 'media' };
+    const nel = POLIZZE.filter(([, , re]) => re.test(t)); return nel.length === 1 ? { k: nel[0][0], c: 'media' } : { k: 'polizza', c: 'bassa' };
+  }
 
   // ---------- stato ----------
   let docs = [];
@@ -7655,6 +7710,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     return m ? { v: m[1] + m[2] + m[3], c: 'alta' } : null;
   }
   function trovaNumero(t, k) {
+    if (ASS.includes(k) && k !== 'soccorso') k = 'rca';
     const parole = { rca: 'polizza|contratto|certificato', multa: 'verbale|avviso|cron(?:ologico)?', revisione: 'certificato|protocollo|pratica',
       tagliando: 'fattura|documento', patente: 'patente', libretto: 'telaio', soccorso: 'tessera|contratto', bollo: 'avviso|codice avviso|IUV' }[k] || 'numero|n\\.';
     if (k === 'patente') { const p = t.match(/\b5\.\s*([A-Z0-9]{8,12})\b/); if (p) return { v: p[1], c: 'alta' }; }
@@ -7667,7 +7723,10 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     return { v, c: 'media' };
   }
   function trovaEnte(t, k) {
-    if (k === 'rca' || k === 'soccorso') { const c = COMPAGNIE.find(n => new RegExp('\\b' + n.replace(/ /g, '\\s+') + '\\b', 'i').test(t)); if (c) return { v: c, c: 'alta' }; }
+    if (ASS.includes(k)) { // vale la compagnia nominata per prima; «condizioni generali» non e' Generali
+      const u = t.replace(/\b(?:condizioni|norme|disposizioni|informazioni|dati|note|avvertenze|clausole|definizioni)\s+generali\b/gi, ' ');
+      const c = COMPAGNIE.map((n, o) => { const m = new RegExp('\\b' + n.replace(/ /g, '\\s+') + '\\b', n === 'Generali' || n === 'Linear' || n === 'Vittoria' || n === 'Dialogo' || n === 'Cattolica' ? '' : 'i').exec(u) || (n === 'Generali' ? /\bGENERALI\b/.exec(u) : null); return m ? { n, i: m.index, o } : null; }).filter(Boolean).sort((a, b) => a.i - b.i || a.o - b.o)[0];
+      if (c) return { v: c.n, c: 'alta' }; }
     if (k === 'bollo') { const r = REGIONI.find(n => new RegExp('regione\\s+' + n, 'i').test(t)) || REGIONI.find(n => new RegExp('\\b' + n + '\\b', 'i').test(t)); if (r) return { v: 'Regione ' + r, c: 'media' }; }
     if (k === 'multa') { const m = t.match(/(polizia (?:locale|municipale|stradale)(?: di [A-ZÀ-Ü][\wàèéìòù']+)?|comune di [A-ZÀ-Ü][\wàèéìòù']+)/i); if (m) return { v: m[1].replace(/\s+/g, ' '), c: 'media' }; }
     const righe = t.split('\n').map(x => x.trim()).filter(Boolean);
@@ -7676,7 +7735,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     if (k === 'pneumatici') return riga(/gomm|pneus|s\.r\.l|s\.n\.c/i);
     if (k === 'revisione') return riga(/centro\s+(di\s+)?revision/i);
     if (k === 'tagliando') return riga(/officina|autofficina|concessionari|s\.r\.l|s\.p\.a/i);
-    if (k === 'rca') return riga(/assicurazioni\b|s\.p\.a/i);
+    if (ASS.includes(k)) return riga(/assicurazioni\b|s\.p\.a/i);
     return null;
   }
   function piuMesi(iso, mesi) { const [a, m, g] = iso.split('-').map(Number); const d = new Date(a, m - 1 + mesi + 1, 0); return getIso(d); }
@@ -7689,20 +7748,25 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     let k = punti[0].s >= 4 ? punti[0].k : 'altro';
     if (/T\.?A\.?E\.?G/i.test(t) && /finanziam|credito/i.test(t) && /\brat[ae]\b/i.test(t)) k = 'finanziamento'; // cita anche polizze e assicurati, ma e' un finanziamento
     if (k === 'garanzia' && /impianto\s+(a\s+)?GPL/i.test(t)) k = 'garanzia_gpl';
-    const catConf = punti[0].s >= 8 && punti[0].s - punti[1].s >= 4 ? 'alta' : punti[0].s >= 4 ? 'media' : 'bassa';
+    // polizza: capisco di quale si tratta (RCA, furto, kasko...) e se riguarda davvero l'auto
+    let pol = null; const sRca = (punti.find(p => p.k === 'rca') || {}).s || 0;
+    if (['rca', 'soccorso'].includes(k) || (k === 'altro' && E_POLIZZA.test(t) && POLIZZE.some(([, , re]) => re.test(t))) || (k !== 'finanziamento' && k !== 'altro' && sRca >= 7 && sRca >= punti[0].s) ) { if (k !== 'soccorso' || E_POLIZZA.test(t)) { pol = qualePolizza(norm(testo), nome); k = pol.k; } }
+    let catConf = punti[0].s >= 8 && punti[0].s - punti[1].s >= 4 ? 'alta' : punti[0].s >= 4 ? 'media' : 'bassa';
+    if (pol) catConf = pol.c;
     const date = trovaDate(t);
     let scad = scegliData(t, date, R_SCAD), dec = scegliData(t, date, R_DEC);
     // «dal ... al ...»: la seconda data e' la scadenza
     const dalAl = t.match(/dal\s+(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}).{0,25}?al\s+(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4})/i);
     if (dalAl) { const a = trovaDate(dalAl[1])[0], b = trovaDate(dalAl[2])[0]; if (a) dec = { v: a.iso, c: 'alta' }; if (b) scad = { v: b.iso, c: 'alta' }; }
     if (scad && dec && scad.v === dec.v) dec = null;
-    if (!scad && date.length && ['rca', 'bollo', 'soccorso', 'garanzia', 'garanzia_gpl'].includes(k)) {
+    if (!scad && date.length && ['bollo', 'garanzia', 'garanzia_gpl'].concat(ASS).includes(k)) {
       const fut = date.map(d => d.iso).sort().pop(); scad = { v: fut, c: 'bassa' };
     }
     let nota = '';
     if (k === 'revisione' && !scad && dec) { scad = { v: piuMesi(dec.v, 24), c: 'bassa' }; nota = 'Scadenza calcolata: 2 anni dalla revisione (fine mese). Verificala.'; }
     const campi = { scadenza: scad, decorrenza: dec, importo: trovaImporto(t), targa: trovaTarga(t), numero: trovaNumero(t, k), ente: trovaEnte(t, k) };
-    return { categoria: k, catConf, punti: punti.slice(0, 3), campi, nota };
+    if (k === 'rca' || k === 'polizza') { const G = garanzieComprese(norm(testo), null); if (G.length) campi.garanzie = { v: G.join(', '), c: 'media' }; }
+    return { categoria: k, catConf, punti: punti.slice(0, 3), campi, nota, nonAuto: pol && pol.nonAuto || '' };
   }
 
   // ============================================================================
@@ -7738,7 +7802,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   // ============================================================================
   const GRUPPI = [
     { k: 'lib', t: 'Libretto & veicolo', c: '#3b82f6', cats: ['libretto', 'revisione', 'gpl', 'garanzia', 'garanzia_gpl', 'altro'] },
-    { k: 'ass', t: 'Assicurazione', c: '#22c55e', cats: ['rca', 'soccorso'] },
+    { k: 'ass', t: 'Assicurazione', c: '#22c55e', cats: ASS },
     { k: 'pat', t: 'Patente', c: '#14b8a6', cats: ['patente'] },
     { k: 'bol', t: 'Bollo', c: '#a855f7', cats: ['bollo'] },
     { k: 'tag', t: 'Tagliandi', c: '#f59e0b', cats: ['tagliando'] },
@@ -7780,7 +7844,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     if (cat) return GRUPPI.findIndex(g => g.cats.includes(cat.k));
     const t = String(c.title || '').toLowerCase();
     if (/finanziam|leasing/.test(t)) return 6; if (/pneumat|gomm/.test(t)) return 7;
-    return /assicur|rca|polizz|soccorso|carta verde/.test(t) ? 1 : /patente/.test(t) ? 2 : /bollo/.test(t) ? 3 : /tagliand|manutenz/.test(t) ? 4 : /mult|verbal/.test(t) ? 5 : 0;
+    return /assicur|\brca\b|polizz|kasko|furto|infortun|tutela legale|cristall|\bgap\b|protezione del cred|soccorso|carta verde/.test(t) ? 1 : /patente/.test(t) ? 2 : /bollo/.test(t) ? 3 : /tagliand|manutenz/.test(t) ? 4 : /mult|verbal/.test(t) ? 5 : 0;
   }
   const gruppoCat = (k) => Math.max(0, GRUPPI.findIndex(g => g.cats.includes(k)));
   // voci di un gruppo: prima le proposte da confermare, poi i fascicoli per scadenza
@@ -7981,7 +8045,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     let barra = '';
     if (g != null && dal && !superato) { const tot = Math.max(1, g - gg(dal)); barra = `<div class="bb"><i class="${g <= 60 ? 'at' : ''}" style="transform:scaleX(${g < 0 ? 0 : Math.max(0, Math.min(1, g / tot)).toFixed(3)})"></i></div>`; }
     const grande = superato ? 'concluso' : g == null ? 'nessuna' : g < 0 ? `scaduto da ${-g} gg` : g === 0 ? 'oggi' : 'tra ' + durata(g);
-    const campi = Object.entries(y.dati).map(([k, x]) => `<div class="campo${String(x.v).length > 14 ? ' lungo' : ''}"><label>${esc(String(x.etichetta || k).toUpperCase())}</label><input data-k="${esc(k)}" value="${esc(/^\d{4}-\d\d-\d\d$/.test(x.v) ? dataIt(x.v) : x.v)}"></div>`).join('');
+    const campi = Object.entries(y.dati).map(([k, x]) => `<div class="campo${String(x.v).length > 14 ? ' lungo' : ''}"><label>${esc(String(x.etichetta || k).toUpperCase())}</label>${k === 'garanzie' ? `<textarea data-k="garanzie" rows="${1 + Math.floor(String(x.v).length / 34)}">${esc(x.v)}</textarea>` : `<input data-k="${esc(k)}" value="${esc(/^\d{4}-\d\d-\d\d$/.test(x.v) ? dataIt(x.v) : x.v)}">`}</div>`).join('');
     const collegati = docs.filter(d => y.docs.includes(d.id));
     const D = apriDet(`<div class="tt" style="--c:${GRUPPI[gi].c}"><button type="button" class="tondo" id="pvdDetInd" aria-label="Indietro">‹</button><span class="barra"></span>
         <div style="min-width:0"><h2>${esc(c.title)}</h2><div class="sub">${esc(GRUPPI[gi].t)}</div></div></div>
@@ -7998,7 +8062,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     if ($('pvdVecchio')) $('pvdVecchio').onclick = () => { try { apriDocumentoContratto(idx); } catch (e) {} };
     $('pvdSalva').onclick = () => {
       const s = $('pvdScad').value;
-      D.querySelectorAll('input[data-k]').forEach(inp => { const k = inp.dataset.k; if (!y.dati[k]) return; const v = inp.value.trim();
+      D.querySelectorAll('[data-k]').forEach(inp => { const k = inp.dataset.k; if (!y.dati[k]) return; const v = inp.value.trim();
         const m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); y.dati[k].v = m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : v; });
       if (s && s !== y.scad) { y.scad = s; const a = s.slice(0, 4); // la scadenza cambia anno: sposto il segnalibro
         if (a !== sel && !c.anni[a]) { delete c.anni[sel]; c.anni[a] = y; } }
@@ -8017,33 +8081,34 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   function salva() { try { syncAllHudBadgesFromState(); saveHudPersistentState(); } catch (e) {} }
 
   // ---------- anteprima di un documento letto: Conferma, correggi i campi, oppure Scarta ----------
-  const CAMPI_P = [['scadenza', 'SCADENZA', 'date'], ['decorrenza', 'DECORRENZA / DATA', 'date'], ['importo', 'IMPORTO €', 'text'], ['ente', null, 'text'], ['numero', null, 'text'], ['targa', 'TARGA', 'text']];
+  const CAMPI_P = [['scadenza', 'SCADENZA', 'date'], ['decorrenza', 'DECORRENZA / DATA', 'date'], ['importo', 'IMPORTO €', 'text'], ['ente', null, 'text'], ['numero', null, 'text'], ['targa', 'TARGA', 'text'], ['garanzie', 'GARANZIE COMPRESE', 'text']];
   const ET_CAT = { finanziamento: { scadenza: 'FINE CONTRATTO', decorrenza: null, importo: 'IMPORTO RATA €' }, pneumatici: { scadenza: null, decorrenza: 'DATA FATTURA', targa: null }, tagliando: { scadenza: null, decorrenza: 'DATA FATTURA' }, multa: { scadenza: 'TERMINE DI PAGAMENTO' }, libretto: { scadenza: null, importo: null } };
   function dettaglioProposta(id) {
     const d = trovaDoc(id); if (!d) return; const a = d.analisi || (d.analisi = { categoria: 'altro', campi: {} }), cat = CAT[a.categoria] || CAT.altro, gi = gruppoCat(cat.k), inCoda = coda.includes(d);
     const metodo = d.errore ? 'non letto: ' + d.errore : d.metodo === 'pdf' ? 'PDF con testo' : `foto o scansione · letta al ${d.ocrConf != null ? d.ocrConf + '%' : '—'}`;
     if (cat.k === 'finanziamento' && !a.piano) { a.piano = leggiPiano(d._testo || d.testo || ''); if (a.piano.rata) a.campi.importo = { v: soldi(a.piano.rata), c: 'alta' }; const L = rateDi(a.piano), fine = L.length && !a.piano.k ? L[L.length - 1].data : a.piano.ultima; a.campi.scadenza = fine ? { v: fine, c: 'alta' } : null; }
-    const copia = d._copia ? trovaDoc(d._copia) : null;
-    const campo = ([f, et0, tipo]) => { const E = ET_CAT[cat.k] || {}; if (f in E && E[f] === null) return ''; const et = E[f] || et0, x = a.campi[f], lab = et || (f === 'ente' ? cat.ente : cat.numero).toUpperCase();
-      const cls = !x ? 'ko' : x.c === 'media' || x.c === 'bassa' ? 'at' : ''; const nota = !x ? 'mancante' : cls === 'at' ? 'da verificare' : x.c === 'zotac' ? 'dalla Zotac' : '';
-      return `<div class="campo ${cls}${x && String(x.v).length > 14 ? ' lungo' : ''}"><label>${esc(lab)}${nota ? ` · <em>${nota}</em>` : ''}</label><input data-f="${f}" type="${tipo}" value="${esc(x ? x.v : '')}"></div>`; };
+    const copia = d._copia ? trovaDoc(d._copia) : null, estranea = !copia && a.nonAuto;
+    const campo = ([f, et0, tipo]) => { const E = ET_CAT[cat.k] || {}; if (f in E && E[f] === null) return ''; const facolt = f === 'garanzie'; if (facolt && cat.k !== 'rca' && cat.k !== 'polizza') return ''; const et = E[f] || et0, x = a.campi[f], lab = et || (f === 'ente' ? cat.ente : cat.numero).toUpperCase();
+      const cls = !x ? (facolt ? 'lungo' : 'ko') : x.c === 'media' || x.c === 'bassa' ? 'at' : ''; const nota = !x ? (facolt ? '' : 'mancante') : cls === 'at' ? 'da verificare' : x.c === 'zotac' ? 'dalla Zotac' : '';
+      return `<div class="campo ${cls}${x && String(x.v).length > 14 ? ' lungo' : ''}"><label>${esc(lab)}${nota ? ` · <em>${nota}</em>` : ''}</label>${facolt ? `<textarea data-f="${f}" rows="${x && String(x.v).length > 32 ? 1 + Math.ceil(String(x.v).length / 34) : 1}" placeholder="solo responsabilità civile">${esc(x ? x.v : '')}</textarea>` : `<input data-f="${f}" type="${tipo}" value="${esc(x ? x.v : '')}">`}</div>`; };
     const pp = cat.k === 'finanziamento' && a.piano, rp = pp ? [pp.k ? `rata ${pp.k} di ${pp.n}` : pp.n ? pp.n + ' rate' : '', pp.rata ? 'da ' + euro(pp.rata) : '', pp.prima && !pp.k ? 'la prima il ' + dataIt(pp.prima) : '', pp.maxi ? 'maxirata ' + euro(pp.maxi) : ''].filter(Boolean).join(', ') : '';
     const D = apriDet(`<div class="tt" style="--c:${GRUPPI[gi].c}"><button type="button" class="tondo" id="pvdDetInd" aria-label="Indietro">‹</button><span class="barra"></span>
         <div style="min-width:0"><h2>${esc(cat.titolo)}</h2><div class="sub"><b style="color:var(--nuovo)">da confermare</b> · ${esc(metodo)}${d.zotac ? ' · riletto dalla Zotac' : ''}</div><div class="sub" id="pvdConta">${inCoda ? testoCoda() : ''}</div></div></div>
       <div class="corpo" style="--c:${GRUPPI[gi].c}">
         <button type="button" class="foglio" id="pvdVedi" aria-label="Ingrandisci il documento"><img id="pvdFoglio" alt=""><span>${esc(d.nome)}</span><i>ingrandisci</i></button>
         ${copia ? `<div class="copia"><b>Sembra già presente</b>Assomiglia a «${esc(copia.nome)}»${copia.stato === 'confermato' ? ', già nel fascicolo' : ', ancora da confermare'}. Se è lo stesso documento, scartalo.</div>` : ''}
+        ${estranea ? `<div class="copia"><b>Non sembra una polizza dell'auto</b>Pare una polizza ${esc(({ casa: 'della casa', vita: 'vita', salute: 'sulla salute', viaggio: 'di viaggio', animali: 'per animali', professionale: 'professionale' })[estranea] || '')}: qui tengo solo i documenti della Duster.</div>` : ''}
         <div class="campo lungo ${a.catConf === 'media' || a.catConf === 'bassa' ? 'at' : ''}"><label>CHE DOCUMENTO È${a.catConf === 'media' || a.catConf === 'bassa' ? ' · <em>da verificare</em>' : ''}</label>
           <select id="pvdCat">${CATEGORIE.map(c => `<option value="${c.k}"${c.k === cat.k ? ' selected' : ''}>${esc(c.titolo)}</option>`).join('')}</select></div>
         <div class="griglia" style="margin-top:8px">${CAMPI_P.map(campo).join('')}</div>
         ${rp ? `<div class="nota-det"><b>Ho trovato:</b> ${esc(rp)}. Dopo la conferma ti propongo il piano da approvare.</div>` : ''}
         ${a.nota ? `<div class="nota-det at">${esc(a.nota)}</div>` : ''}${inCoda ? '<div class="nota-det">Non è ancora salvato: entra nel telefono solo se confermi.</div>' : ''}</div>
-      <div class="azioni">${copia ? '<button type="button" class="si" id="pvdScar">Scarta la copia</button><button type="button" class="no neutro" id="pvdConf">È diverso</button>' : '<button type="button" class="si" id="pvdConf">Conferma</button><button type="button" class="no" id="pvdScar">Scarta</button>'}</div>`);
+      <div class="azioni">${copia || estranea ? `<button type="button" class="si" id="pvdScar">${copia ? 'Scarta la copia' : 'Scarta'}</button><button type="button" class="no neutro" id="pvdConf">${copia ? 'È diverso' : 'È dell’auto'}</button>` : '<button type="button" class="si" id="pvdConf">Conferma</button><button type="button" class="no" id="pvdScar">Scarta</button>'}</div>`);
     foglioDi(d).then(u => { const i = $('pvdFoglio'); if (i && u && trovaDoc(id) === d) { i.src = u; i.parentElement.classList.add('c'); } });
     $('pvdDetInd').onclick = indietro; $('pvdVedi').onclick = () => vediQui(d.id);
-    const leggi = () => { a.categoria = $('pvdCat').value; D.querySelectorAll('input[data-f]').forEach(inp => { const v = inp.value.trim(), x = a.campi[inp.dataset.f]; if (!x || String(x.v) !== v) a.campi[inp.dataset.f] = v ? { v, c: 'utente' } : null; }); if (!inCoda) salvaDocs(); };
-    D.querySelectorAll('input[data-f]').forEach(el => el.addEventListener('change', leggi));
-    $('pvdCat').addEventListener('change', () => { leggi(); a.catConf = 'utente'; delete a.piano; dettaglioProposta(id); });
+    const leggi = () => { a.categoria = $('pvdCat').value; D.querySelectorAll('.corpo [data-f]').forEach(inp => { const v = inp.value.trim(), x = a.campi[inp.dataset.f]; if (!x || String(x.v) !== v) a.campi[inp.dataset.f] = v ? { v, c: 'utente' } : null; }); if (!inCoda) salvaDocs(); };
+    D.querySelectorAll('.corpo [data-f]').forEach(el => el.addEventListener('change', leggi));
+    $('pvdCat').addEventListener('change', () => { leggi(); a.catConf = 'utente'; a.nonAuto = ''; delete a.piano; dettaglioProposta(id); });
     $('pvdConf').onclick = async () => {
       leggi(); a.catConf = 'utente'; $('pvdConf').disabled = true; const k = a.categoria, piano = a.piano; let cid;
       try { cid = await confermaDoc(d); } catch (e) { $('pvdConf').disabled = false; avviso('Non riesco a salvare il file: memoria del telefono piena?'); return; }
@@ -8061,7 +8126,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   async function confermaDoc(d) {
     const a = d.analisi, cat = CAT[a.categoria] || CAT.altro, v = (f) => a.campi[f] ? String(a.campi[f].v).trim() : '';
     if (d._file) { await saveMediaBlob('doc_' + d.id, d._file); if (!await loadMediaBlob('doc_' + d.id)) throw new Error('non salvato'); }
-    d.dati = { categoria: a.categoria, scadenza: (ET_CAT[cat.k] || {}).scadenza === null ? '' : v('scadenza'), decorrenza: v('decorrenza'), importo: v('importo'), ente: v('ente'), numero: v('numero'), targa: v('targa') };
+    d.dati = { categoria: a.categoria, scadenza: (ET_CAT[cat.k] || {}).scadenza === null ? '' : v('scadenza'), decorrenza: v('decorrenza'), importo: v('importo'), ente: v('ente'), numero: v('numero'), targa: v('targa'), garanzie: cat.k === 'rca' || cat.k === 'polizza' ? v('garanzie') : '' };
     const piano = a.piano; delete a.piano; delete d._file; delete d._testo; delete d._copia; d.stato = 'confermato';
     const q = coda.indexOf(d); if (q >= 0) coda.splice(q, 1); if (!docs.includes(d)) docs.push(d);
     if (cat.k === 'pneumatici') { d.contratto = 'gomme'; const t = trenoOra(); t.docs = t.docs || []; if (!t.docs.includes(d.id)) t.docs.push(d.id); salvaGom(); salvaDocs(); salva(); return 'gomme'; }
@@ -8186,7 +8251,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     const k = d.analisi.categoria, v = (x, f) => { const s = x.dati ? x.dati[f] : x.analisi && x.analisi.campi && x.analisi.campi[f] ? x.analisi.campi[f].v : ''; return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); };
     const W = parole(d.testo);
     return docs.concat(coda).find(e => { if (e === d) return false; const ke = e.dati ? e.dati.categoria : e.analisi && e.analisi.categoria;
-      if (W.size > 25 && e.testo) { const E = parole(e.testo); let c = 0; W.forEach(x => { if (E.has(x)) c++; }); if (c / (W.size + E.size - c) >= .8) return true; }
+      if (W.size > 25 && e.testo) { const E = parole(e.testo); let c = 0; W.forEach(x => { if (E.has(x)) c++; }); if (c / (W.size + E.size - c) >= .8 && ke === k && (v(d, 'scadenza') === v(e, 'scadenza') || !v(d, 'scadenza') || !v(e, 'scadenza')) && (v(d, 'numero') === v(e, 'numero') || !v(d, 'numero') || !v(e, 'numero'))) return true; }
       if (ke !== k || k === 'altro') return false;
       const n1 = v(d, 'numero'), n2 = v(e, 'numero'), s1 = v(d, 'scadenza'), s2 = v(e, 'scadenza'), i1 = v(d, 'importo'), i2 = v(e, 'importo'), t1 = v(d, 'decorrenza'), t2 = v(e, 'decorrenza');
       if (n1.length >= 5 && n1 === n2) return (s1 === s2 || !s1 || !s2) && (t1 === t2 || !t1 || !t2);
@@ -8230,7 +8295,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       const gemello = d.impronta && docs.concat(coda).find(x => x.impronta === d.impronta); if (gemello) { rifiuta('già presente come «' + gemello.nome + '»'); continue; }
       try {
         const r = await leggiFile(f, i + 1, files.length);
-        d.testo = r.testo.slice(0, 12000); d._testo = r.testo; d.metodo = r.metodo; d.ocrConf = r.ocrConf; d.pagine = r.pagine; d.analisi = analizza(r.testo, f.name);
+        d.testo = r.testo.slice(0, 12000); d._testo = r.testo; d.regole = 28; d.metodo = r.metodo; d.ocrConf = r.ocrConf; d.pagine = r.pagine; d.analisi = analizza(r.testo, f.name);
       } catch (e) { d.errore = (e && e.message) || 'lettura non riuscita'; d.testo = ''; d.analisi = analizza('', f.name); }
       const pers = personale(d.testo, d.nome, d.analisi); if (pers) { rifiuta(pers + ': documento personale, non salvato'); continue; }
       if (!d.errore && zotacUrl() && incerto(d.analisi)) { stato(`Documento ${i + 1} di ${files.length}: lo faccio rileggere alla Zotac`); await rileggiZotac(d); }
@@ -8292,11 +8357,11 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     C.dataset.f = 'idle'; mostra(q, r);
   }
   const normQ = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const CATS_Q = [[/finanziam|\brat[ae]\b|maxirata/, 6], [/gomm|pneumatic|battistrad/, 7], [/bollo|tassa/, 3], [/assicur|rca|polizz|carta verde|soccorso|compagnia/, 1], [/patente/, 2], [/revision|collaudo|bombola|garanzia|libretto|circolazione|telaio|targa/, 0], [/mult|verbal/, 5], [/tagliand|officina|manutenz/, 4]];
+  const CATS_Q = [[/finanziam|\brat[ae]\b|maxirata/, 6], [/gomm|pneumatic|battistrad/, 7], [/bollo|tassa/, 3], [/assicur|\brca\b|polizz|carta verde|soccorso|compagnia|kasko|furto|incendio|infortun|tutela legale|cristall|eventi naturali|\bgap\b|protezione del credito/, 1], [/patente/, 2], [/revision|collaudo|bombola|garanzia|libretto|circolazione|telaio|targa/, 0], [/mult|verbal/, 5], [/tagliand|officina|manutenz/, 4]];
   function trovaFascicolo(q) {
     const c = CATS_Q.find(([re]) => re.test(q)); if (!c) return null;
     const V = voci(c[1]).filter(v => v.tipo === 'f'); if (!V.length) return { gi: c[1], v: null };
-    const v = V.find(x => normQ(x.n).split(/\W+/).some(p => p.length > 3 && q.includes(p))) || V.find(x => x.c.expiry) || V[0];
+    const SOLITE = /^(del|della|altra|polizza|auto|assicurazione|eventi)$/, v = V.find(x => normQ(x.n).split(/\W+/).some(p => p.length > 2 && !SOLITE.test(p) && new RegExp('\\b' + p + '\\b').test(q))) || (c[1] === 1 && !nomeGaranzia(q) ? V.find(x => x.c.title === CAT.rca.titolo) : null) || V.find(x => x.c.expiry) || V[0];
     return { gi: c[1], v };
   }
   const datoDi = (c, re) => { const e = Object.values(c.dati || {}).find(x => re.test(x.etichetta || '') && x.v); return e ? e : null; };
@@ -8320,6 +8385,17 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     return { tit: L.length === 1 ? '1 documento caricato' : L.length + ' documenti caricati', righe, elenco: true,
       fonte: daConf ? daConf + ' da confermare (dati ancora da controllare)' : 'tutti confermati' };
   }
+  const nomeGaranzia = (q) => { const g = POLIZZE.find(([, , re]) => re.test(q)); return g ? g : /\bincendio\b/.test(q) ? POLIZZE.find(x => x[0] === 'furto') : null; };
+  // «ho la kasko?», «sono coperto per i cristalli?»: guardo fascicoli e garanzie confermate
+  function garanziaPresente(g) {
+    const cat = CAT[g[0]], f = hudContracts.find(c => c.title === cat.titolo), attiva = (c) => { const d = gg(c.expiry); return d == null || d >= 0; };
+    if (f) return { tit: attiva(f) ? 'Sì, hai una polizza a parte' : 'C\'è, ma è scaduta', righe: [`<strong>${esc(f.title)}</strong>${f.expiry ? ' · scade il ' + dataIt(f.expiry) : ''}`], id: f.id, fonte: f.title };
+    // guardo la polizza in corso oggi, non il rinnovo gia' caricato per l'anno dopo
+    const inCorso = (c) => { const o = oggiIso(), K = anniDi(c); return c.anni[K.find(k => { const y = c.anni[k], dal = y.dati && y.dati.decorrenza ? y.dati.decorrenza.v : ''; return y.scad && y.scad >= o && (!dal || dal <= o); }) || K[K.length - 1]]; };
+    let y = null; const r = hudContracts.find(c => { if (![CAT.rca.titolo, CAT.polizza.titolo].includes(c.title)) return false; y = inCorso(c); return !!(y && y.dati && y.dati.garanzie && normQ(y.dati.garanzie.v).includes(normQ(g[1]))); });
+    if (r) return { tit: !y.scad || y.scad >= oggiIso() ? 'Sì, è compresa' : 'Era compresa, ma è scaduta', righe: [`<strong>${esc(g[1])}</strong> è tra le garanzie confermate in «${esc(r.title)}»${y.scad ? ', valida fino al ' + dataIt(y.scad) : ''}.`, 'Limiti e franchigie vanno letti sulla polizza.'], id: r.id, fonte: r.title };
+    return { vuota: true, tit: 'Non risulta dai documenti confermati', righe: [`Non trovo «${esc(g[1])}» né come polizza a parte né tra le garanzie della RCA. Se ce l'hai, carica o correggi il documento.`], fonte: '' };
+  }
   function rispondi(qq) {
     const q = normQ(qq);
     if (Q_ELENCO.test(q) && !Q_NON_ELENCO.test(q)) return elencoDocumenti(q);
@@ -8332,7 +8408,10 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       const t = trenoOra(), M = misOrd(t), u = M[M.length - 1], k = kmResidui(t);
       return { tit: u ? mm(minMis(u)) + ' mm il più consumato' : 'Prima misura da fare', righe: [`<strong>${esc(t.marca)}</strong> · ${esc(t.misura)}${t.montate ? ' · montate il ' + dataIt(t.montate) : ''}`, u ? (k != null ? `Durano ancora circa ${kmPunti(Math.round(k / 500) * 500)} km (stima dalle tue misure).` : 'Per stimare i km residui servono due misure distanti almeno 1.000 km.') : ''].filter(Boolean), id: 'gomme', fonte: 'Pneumatici' };
     }
-    if (/copr|copertur|franchig|cristall|furto|incendi|atmosfer|kasko|massimal|rivalsa|clausol|condizion|cosa dice|prevede/.test(q)) return { contenuto: true };
+    const gar = nomeGaranzia(q);
+    if (gar && !/franchig|massimal|scopert|clausol|cosa dice|prevede|cosa copre|quando|scad|quanto|cost|numero|premio/.test(q)) return garanziaPresente(gar);
+    if (gar && /quando|scad|quanto|cost|numero|premio/.test(q) && !/franchig|massimal|scopert/.test(q)) { if (!hudContracts.some(c => c.title === CAT[gar[0]].titolo)) return garanziaPresente(gar); }
+    else if (/copr|copertur|franchig|cristall|furto|incendi|atmosfer|kasko|massimal|rivalsa|clausol|condizion|cosa dice|prevede/.test(q)) return { contenuto: true };
     if (/cosa scade|prossim|in scadenza|scadenze|(quali|che) (documenti|cose) .*scad|cosa sta scadendo/.test(q)) {
       const L = hudContracts.map(c => ({ c, d: gg(c.expiry) })).filter(o => o.d != null && o.d <= 400).sort((a, b) => a.d - b.d);
       if (!L.length) return { tit: 'Niente in scadenza nei prossimi mesi', righe: [], fonte: 'Tutti i fascicoli' };
@@ -8394,7 +8473,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   // ============================================================================
   // 6. FASCICOLI PER ANNO — un segnalibro per ogni anno di scadenza
   // ============================================================================
-  const CAMPI_DATI = (cat) => [['ente', cat.ente], ['numero', cat.numero], ['targa', 'Targa'], ['importo', 'Importo €'], ['decorrenza', 'Decorrenza']];
+  const CAMPI_DATI = (cat) => [['garanzie', 'Garanzie comprese'], ['ente', cat.ente], ['numero', cat.numero], ['targa', 'Targa'], ['importo', 'Importo €'], ['decorrenza', 'Decorrenza']];
   const annoDoc = (d) => { const x = d.dati || {}; const s = x.scadenza || x.decorrenza || ''; return /^\d{4}-/.test(s) ? s.slice(0, 4) : ''; };
   function mettiAnno(c, d) {
     const a = annoDoc(d) || 'altro', y = c.anni[a] = c.anni[a] || { scad: '', dati: {}, docs: [] }, x = d.dati || {}, cat = CAT[x.categoria] || CATEGORIE.find(k => k.titolo === c.title) || CAT.altro;
@@ -8629,6 +8708,9 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     return o;
   }
 
+  // proposte lasciate in sospeso dalla versione precedente: le rileggo con le regole nuove (se non le hai corrette a mano)
+  (() => { let n = 0; docs.forEach(d => { if (d.stato !== 'proposta' || !d.testo || d.regole === 28 || d.zotac) return; const a = d.analisi; d.regole = 28; n++;
+    if (a && (a.catConf === 'utente' || Object.values(a.campi || {}).some(x => x && x.c === 'utente'))) return; d.analisi = analizza(d.testo, d.nome); }); if (n) salvaDocs(); })();
   // ---------- comandi pubblici ----------
   window.pvDocApri = (gi) => apriPannello(typeof gi === 'number' ? gi : null);
   window.pvDocFin = () => { apriPannello(6); dettaglioFin(); };
