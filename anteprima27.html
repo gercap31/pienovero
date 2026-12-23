@@ -14,7 +14,7 @@ if (/[?&]esempio\b/.test(location.search)) (() => {
   const P = Storage.prototype;
   P.getItem = k => M.has(String(k)) ? M.get(String(k)) : null; P.setItem = (k, v) => { M.set(String(k), String(v)); }; P.removeItem = k => { M.delete(String(k)); }; P.clear = () => M.clear(); P.key = i => [...M.keys()][i] ?? null;
   const ap = IDBFactory.prototype.open; IDBFactory.prototype.open = function (n, v) { return v === undefined ? ap.call(this, 'esempio_' + n) : ap.call(this, 'esempio_' + n, v); };
-  addEventListener('DOMContentLoaded', () => { const e = document.createElement('div'); e.textContent = 'ESEMPIO · dati inventati'; e.style.cssText = "position:fixed;left:50%;bottom:1px;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#fbbf24;color:#111827;font:700 11px/16px 'Chakra Petch',sans-serif;padding:0 10px;border-radius:7px 7px 0 0"; document.body.appendChild(e); });
+  addEventListener('DOMContentLoaded', () => { const e = document.createElement('div'); e.textContent = 'ESEMPIO · dati inventati · prova 2'; e.style.cssText = "position:fixed;left:50%;bottom:1px;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#fbbf24;color:#111827;font:700 11px/16px 'Chakra Petch',sans-serif;padding:0 10px;border-radius:7px 7px 0 0"; document.body.appendChild(e); });
 })();
 </script>
 
@@ -1874,6 +1874,13 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 #pvd .scelta b{display:block;font-size:17px;color:#ccfbf1}
 #pvd .scelta span{font-size:14px;color:#c3cfdd;line-height:1.4}
 #pvd .azioni .no.neutro{flex-basis:116px}
+#pvd .detta{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 8px 8px 12px;border-radius:14px;border:1px solid rgba(94,234,212,.35);background:rgba(20,184,166,.08)}
+#pvd .detta span{flex:1;font-size:14px;line-height:1.35;color:#c3cfdd}
+#pvd .detta button{flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(94,234,212,.6);display:grid;place-items:center;cursor:pointer}
+#pvd .detta svg{width:22px;height:22px}
+#pvd input.dettata{width:100%;box-sizing:border-box;margin-top:8px;padding:11px 12px;border-radius:12px;border:1px solid rgba(94,234,212,.5);background:rgba(0,0,0,.25);color:#fff;font:600 15px 'Chakra Petch';outline:none}
+#pvd input.dettata.hidden{display:none}
+#hudToastBox{z-index:70}
 </style>
 </head>
 <body>
@@ -4089,6 +4096,26 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return out.join(' ');
     }
 
+    // Riepilogo del mese a voce: «5.100 km, 68 euro con la carta, 10 in contanti» in qualunque ordine
+    function pvLeggiMese(rawText) {
+      let t = ' ' + paroleInCifre(String(rawText || '').toLowerCase().replace(/[éè]/g, 'e').replace(/€/g, ' euro ').replace(/[;:!?]/g, ' ').replace(/,(?!\d)/g, ' ').replace(/\s+/g, ' ').trim()) + ' ';
+      t = t.replace(/(\d+)\s*virgola\s*(\d{1,2})\b/g, '$1.$2').replace(/(\d),(\d)/g, '$1.$2').replace(/\b(\d{1,3})\.(\d{3})\b/g, '$1$2').replace(/\.(?!\d)/g, ' ');
+      const KM = '(?:km|kilometri|chilometri|chilometro|chilometraggio|contachilometri|cruscotto|odometro)';
+      t = t.replace(new RegExp('\\b(\\d{1,3}) (\\d{3})(?=\\s*' + KM + '\\b)', 'g'), '$1$2').replace(/(\d+)\s*euro\s*e\s*(\d{1,2})\b(?!\s*(?:euro|in\b|contant))/g, (x, a, b) => `${a}.${b.length === 1 ? b + '0' : b} euro`);
+      const o = { km: null, carta: null, contanti: null };
+      // un numero prima e uno dopo «km»: il cruscotto e' sempre il piu' grande
+      const prima = t.match(new RegExp('(?<![\\d.])(\\d{1,6})\\s*' + KM + '\\b')), dopo = t.match(new RegExp('\\b' + KM + '\\D{0,16}?(?<![\\d.])(\\d{1,6})\\b(?![.]\\d)'));
+      const m = prima && dopo ? (Number(dopo[1]) > Number(prima[1]) ? dopo : prima) : prima || dopo || t.match(/(?<![\d.])(\d{4,6})(?![\d.])/);
+      if (m) { o.km = parseInt(m[1], 10); t = t.replace(m[0], ' '); }
+      const T = t.match(/\d+(?:\.\d{1,2})?|contant\w*|carta|carte|bancomat/g) || [], chi = x => /^cont/.test(x) ? 'contanti' : /^\d/.test(x) ? '' : 'carta';
+      const primaEtichetta = T.length > 0 && chi(T[0]) !== ''; let att = primaEtichetta ? chi(T[0]) : '', num = null;
+      T.slice(primaEtichetta ? 1 : 0).forEach(x => { const k = chi(x);
+        if (primaEtichetta) { if (k) att = k; else if (o[att] === null) o[att] = Number(x); }
+        else if (k) { if (num !== null) { o[k] = num; num = null; } } else { if (num !== null && o.carta === null) o.carta = num; num = Number(x); } });
+      if (num !== null) { if (o.carta === null) o.carta = num; else if (o.contanti === null) o.contanti = num; }
+      return o;
+    }
+
     function parseHudRefuelVoice(rawText) {
       let text = ' ' + String(rawText || '').toLowerCase().replace(/[éè]/g, 'e').replace(/€/g, ' euro ').replace(/\s+/g, ' ') + ' ';
       let type = null;
@@ -4112,7 +4139,9 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       // separatore delle migliaia: "11.950", "11 950"
       text = text.replace(/\b(\d{2,3})\.(\d{3})\b(?!\.\d)/g, '$1$2');
       const KMPAR = '(?:km|kilometri|chilometri|chilometro|chilometraggio|contachilometri|contakm|odometro)';
-      text = text.replace(new RegExp('\\b([1-9])\\.(\\d{3})\\b(?=\\s*' + KMPAR + '\\b)(?!\\s*' + KMPAR + '\\s*\\d)', 'g'), '$1$2');
+      text = text.replace(new RegExp('\\b([1-9])\\.(\\d{3})\\b(?=\\s*' + KMPAR + '\\b)(?!\\s*' + KMPAR + '\\s*(?!0\\.)\\d+(?:\\.\\d+)?\\b(?!\\s*(?:euro|litri|litro|lt)\\b(?!\\s*\\d)))', 'g'), '$1$2');
+      text = text.replace(new RegExp('(?<!(?<!(?<!\\d\\s)euro\\s)(?<![\\d.])\\d+\\s)\\b(' + KMPAR + '\\s*)([1-9])\\.(\\d{3})\\b', 'g'), '$1$2$3');   // «chilometri 1.810»
+      text = text.replace(new RegExp('\\b([3-9])\\.(\\d{3})\\b(?=\\s*' + KMPAR + '\\b)', 'g'), '$1$2');   // sopra i 3 euro non e' mai un prezzo al litro
       text = text.replace(new RegExp('(?<![\\d.])([1-9]\\d{1,2})\\s(\\d{3})\\b(?=\\s*' + KMPAR + ')', 'g'), '$1$2');
       text = text.replace(new RegExp('(\\b' + KMPAR + '\\s*)([1-9]\\d{1,2})\\s(\\d{3})\\b', 'g'), '$1$2$3');
 
@@ -4146,8 +4175,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       // Uno solo -> lo scrivo; due o piu' diversi -> non scelgo io, chiedo con un tocco.
       const kmTrovati = [];
       let mk;
-      while ((mk = consuma(/(?<![\d.])(\d{1,6}) ?(?:km|kilometri|chilometri|chilometro)\b/))) kmTrovati.push(parseInt(mk[1], 10));
-      while ((mk = consuma(/\b(?:km|kilometri|chilometri|chilometraggio|contachilometri|contakm|odometro)\D{0,14}?(?<![\d.])(\d{1,6})\b(?![.,]\d)/))) kmTrovati.push(parseInt(mk[1], 10));
+      while ((mk = consuma(/(?<![\d.])(?<!(?<!\d\s)euro\s)(\d{1,6}) ?(?:km|kilometri|chilometri|chilometro)\b/))) kmTrovati.push(parseInt(mk[1], 10));
+      while ((mk = consuma(/\b(?:km|kilometri|chilometri|chilometraggio|contachilometri|contakm|odometro)\D{0,14}?(?<![\d.])(\d{1,6})\b(?![.,]\d)(?!\s*(?:euro|litri|litro|lt)\b(?!\s*\d))/))) kmTrovati.push(parseInt(mk[1], 10));
       if (!kmTrovati.length) {
         mk = consuma(/\b(?:totali|percorsi)\D{0,14}?(?<![\d.])(\d{3,6})\b(?![.,]\d)/);
         if (mk) kmTrovati.push(parseInt(mk[1], 10));
@@ -4419,7 +4448,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         try { activeSpeechRec.stop(); } catch (e) {}
         activeSpeechRec = null;
       }
-      const btn = document.getElementById('rfMicInsideBtn') || document.getElementById('rtMicInsideBtn') || document.getElementById('rtHomeMicBtn');
+      const btn = document.getElementById('pvMmic') || document.getElementById('rfMicInsideBtn') || document.getElementById('rtMicInsideBtn') || document.getElementById('rtHomeMicBtn');
       if (btn) {
         btn.classList.remove('mic-pulse-ring', 'bg-rose-600', 'text-white');
         btn.classList.add('bg-teal-900/70', 'text-teal-300');
@@ -4465,7 +4494,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     }
 
     function avviaDettaturaTastiera(targetMode) {
-      const inp = document.getElementById(targetMode === 'home' ? 'rtInHome' : targetMode === 'route' ? 'rtDettaInput' : 'rfDettaInput');
+      const inp = document.getElementById(targetMode === 'mese' ? 'pvMdetta' : targetMode === 'home' ? 'rtInHome' : targetMode === 'route' ? 'rtDettaInput' : 'rfDettaInput');
       if (!inp) return;
       inp.classList.remove('hidden');
       inp.value = '';
@@ -4497,6 +4526,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     function applicaTestoVoce(targetMode, testo) {
       const combined = String(testo || '').replace(/\s+/g, ' ').trim();
       if (!combined) return;
+      if (targetMode === 'mese') { if (window.pvMeseVoce) window.pvMeseVoce(combined); return; }
       if (targetMode === 'refuel') {
         const box = document.getElementById('rfVoiceTranscript');
         if (box) box.innerHTML = `«<span class="text-white font-semibold">${escapeHtmlAttr(combined)}</span>»`;
@@ -4571,7 +4601,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       let chiuso = false;
 
       const setMicListeningUi = (active) => {
-        const micBtn = document.getElementById(targetMode === 'home' ? 'rtHomeMicBtn' : targetMode === 'route' ? 'rtMicInsideBtn' : 'rfMicInsideBtn');
+        const micBtn = document.getElementById(targetMode === 'mese' ? 'pvMmic' : targetMode === 'home' ? 'rtHomeMicBtn' : targetMode === 'route' ? 'rtMicInsideBtn' : 'rfMicInsideBtn');
         if (!micBtn) return;
         if (active) {
           micBtn.classList.add('mic-pulse-ring', 'bg-rose-600', 'text-white');
@@ -4592,7 +4622,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         if (activeSpeechRec === rec) activeSpeechRec = null;
         setMicListeningUi(false);
         const finale = testoCompleto();
-        const schedaAperta = document.getElementById(targetMode === 'home' ? 'rtInHome' : targetMode === 'route' ? 'rtInFrom' : 'rfInEur');
+        const schedaAperta = document.getElementById(targetMode === 'mese' ? 'pvMa' : targetMode === 'home' ? 'rtInHome' : targetMode === 'route' ? 'rtInFrom' : 'rfInEur');
         if (finale && schedaAperta) {
           applicaTestoVoce(targetMode, finale);
           if (targetMode === 'home') { confermaCasaEVaiAllaMappa(); return; }
@@ -8074,7 +8104,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     else espandi();
   }
   function chiudiDavvero() {
-    if (!R) return; fermaChiedi(); soloDet = false;
+    if (!R) return; fermaChiedi(); soloDet = false; try { if (keepVoiceListening) stopHudSpeechRecognition(); } catch (e) {}
     const H = $('pvdHalo'); H.classList.add('chiude'); $('pvdDet').classList.remove('su'); H.classList.remove('largo');
     setTimeout(() => { R.classList.remove('aperto'); R.setAttribute('aria-hidden', 'true'); try { window.pvSlot26 && window.pvSlot26(); } catch (e) {} H.classList.remove('chiude'); }, 200);
     try { syncAllHudBadgesFromState(); } catch (e) {}
@@ -8777,6 +8807,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   // 9. MESI — riepilogo mensile, spesa dell'anno, rifornimenti saltati (v2.7)
   // ============================================================================
   const MESI_N = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  let meseVoce = null; window.pvMeseVoce = (t) => { if (meseVoce) meseVoce(t); };
   const C_MES = '#14b8a6', C_SPE = '#f59e0b';
   const ymPiu = (ym, k) => { const [a, m] = ym.split('-').map(Number), d = new Date(a, m - 1 + k, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
   const ymTra = (da, a) => { const L = []; for (let x = da; x <= a && L.length < 240; x = ymPiu(x, 1)) L.push(x); return L; };
@@ -8822,6 +8853,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     const n = ymTra(P.da, P.a).length, dop = nomeP(P.da, P.a), stima = vecchio ? 0 : kmOra(), bloccaKm = vecchio && !ult;
     const D = apriSolo(testaM(maiu('riepilogo ' + diP(P.da, P.a)), vecchio ? 'Mese chiuso: puoi correggerlo' : n > 1 ? n + ' mesi in un solo riepilogo' : 'Due numeri, una volta al mese', C_MES) + `<div class="corpo" style="--c:${C_MES}">
       <div class="scad fin"><small>${n > 1 ? 'COSTO REALE DEL PERIODO' : 'COSTO REALE DEL MESE'}</small><b class="gr" id="pvMc"></b><div class="q" id="pvMq" style="margin:0"></div></div>
+      <div class="detta"><span id="pvMt">Puoi dettare: «5.100 km, 68 euro con la carta, 10 in contanti»</span><button type="button" id="pvMmic" class="bg-teal-900/70 text-teal-300" aria-label="Detta i numeri del mese"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+      <input type="text" id="pvMdetta" class="hidden dettata" autocomplete="off" placeholder="Tocca il microfono della tastiera e parla" aria-label="Testo dettato">
       <div class="tit-m">1 · I chilometri</div>
       <div class="griglia due">${bloccaKm ? `<div class="campo"><label>FINE</label><strong>${kmPunti(P.kmFin)} km</strong></div>` : campoM('pvMk', vecchio ? 'KM ALLA CHIUSURA' : 'CRUSCOTTO OGGI', vecchio ? kmPunti(P.kmFin) : '', stima > P.kmIni ? 'circa ' + kmPunti(stima) : 'km totali', 'numeric')}<div class="campo"><label>INIZIO</label><strong class="spento">${kmPunti(P.kmIni)} km</strong></div></div>
       <div class="tit-m">2 · La spesa ${diP(P.da, P.a)}</div>
@@ -8846,6 +8879,10 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       $('pvMav').textContent = av; $('pvMav').classList.toggle('at', at); $('pvM1').disabled = !(kmOk && spOk); return x;
     };
     ['pvMk', 'pvMa', 'pvMn'].forEach(i => $(i) && $(i).addEventListener('input', vedi)); vedi();
+    // la voce riempie solo i campi che hai detto; poi controlli tu e chiudi
+    meseVoce = (t) => { if (!$('pvMa') || !$('pvMt')) return; const v = pvLeggiMese(t), sc = x => String(x).replace('.', ','); $('pvMt').textContent = '«' + t + '»';
+      if (v.km !== null && $('pvMk')) $('pvMk').value = kmPunti(v.km); if (v.carta !== null) $('pvMa').value = sc(v.carta); if (v.contanti !== null) $('pvMn').value = sc(v.contanti); vedi(); };
+    $('pvMmic').onclick = () => { try { toggleHudSpeechRecognition('mese'); } catch (e) {} }; $('pvMdetta').oninput = () => meseVoce($('pvMdetta').value);
     if ($('pvMs')) $('pvMs').onclick = () => { $('pvMa').value = soldi(P.rifEur); $('pvMn').value = ''; vedi(); };
     $('pvM0').onclick = () => { if (vecchio) { paginaSpesa(P.a.slice(0, 4)); return; } pvMesi.rimanda = getIso(new Date(Date.now() + 7 * 864e5)); pvMesiSalva(); indietro(); setTimeout(() => { try { showHudToast('Te lo ricordo tra una settimana'); } catch (e) {} }, 350); };
     $('pvM1').onclick = () => {
