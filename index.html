@@ -1752,6 +1752,12 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 #pvBar .pv-cap{width:22px}
 #pvBar .pv-cap:first-child{border-left:2px solid #fff;border-radius:20px 0 0 22px}
 #pvBar .pv-cap:last-child{border-right:2px solid #fff;border-radius:0 20px 22px 0}
+/* 2.6.1: posti fissi nella barra in alto, cosi' Bluetooth, TOP/MED e prezzo non si toccano mai */
+#pv24 .perla .mid.tm{position:absolute;left:156px;top:50%;transform:translateY(-50%);margin:0;gap:7px;white-space:nowrap}
+#pv24 .perla .tm b{font-size:21px}
+#pv24 .perla .tm u{font-size:9px;margin-left:-3px}
+#pv24 .perla .dx span{font-size:17px}
+#pv24 .perla .btdot{left:124px}
 /* ===== PienoVero v2.6 — documenti: segnalibri, anteprima, piano rate, pneumatici ===== */
 #pv24 .slot .mini{position:absolute;right:9px;bottom:0;display:flex;gap:3px;align-items:flex-end}
 #pv24 .slot .mini i{font:700 10px/19px 'Chakra Petch';font-style:normal;width:25px;height:20px;text-align:center;background:rgba(0,0,0,.35);color:#fff;clip-path:polygon(50% 0,100% 24%,100% 100%,0 100%,0 24%)}
@@ -1825,6 +1831,39 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 #pvd .griglia .campo label{font-size:11.5px}
 #pvd .campo textarea{display:block;width:100%;background:none;border:0;color:#cffafe;font:700 15px/1.35 'Chakra Petch';padding:3px 0 0;outline:none;resize:none}
 #pvd .campo textarea::placeholder{color:#8b98ad;font-weight:500}
+</style>
+<style>/* ===== PienoVero v2.7 — riepilogo del mese, spesa, tratti da chiarire ===== */
+#pvd .tit-m{font-size:15.5px;font-weight:700;color:#e8eef7;margin:16px 0 8px}
+#pvd .campo strong.spento{color:#c3cfdd}
+#pvd #pvMkb input,#pvd #pvMab input,#pvd #pvMnb input,#pvd #pvTb input{font-size:20px}
+#pvd #pvMkb input::placeholder,#pvd #pvMab input::placeholder,#pvd #pvMnb input::placeholder{color:#7f8ca1;font-weight:500;font-size:17px}
+#pvd .campo:focus-within{border-color:#5eead4}
+#pvd .riga-d small{display:block;font-size:12.5px;color:#a3b1c4;font-weight:500}
+#pvd .riga-d b.falso,#pvd .riga-d b.falso small{color:var(--rosso)}
+#pvd .elimina.segnati{color:#99f6e4;background:rgba(20,184,166,.12);border-color:rgba(94,234,212,.45);margin-top:8px}
+#pvd .graf{display:flex;align-items:flex-end;gap:6px;height:108px;margin:14px 2px 12px}
+#pvd .cb{flex:1;text-align:center}
+#pvd .cb u{display:block;border-radius:6px 6px 2px 2px;background:linear-gradient(#fbbf24,#b45309);text-decoration:none}
+#pvd .cb.unito u{background:repeating-linear-gradient(135deg,#fbbf24 0 5px,#92510b 5px 10px)}
+#pvd .cb.aperto u{background:rgba(251,191,36,.25);border:1.5px dashed #fbbf24;box-sizing:border-box}
+#pvd .cb.no u{background:rgba(255,255,255,.12)}
+#pvd .cb s{text-decoration:none;font-size:12.5px;color:#c3cfdd}
+#pvd .rata span:first-child em{color:#a9b6c8}
+#pvd .rata em.ok{color:#5eead4}
+#pvd .rata em.aperto{color:var(--ambra)}
+#pvd .dom{font-size:20px;font-weight:700;margin:18px 0 10px;color:#f1f5f9}
+#pvd .scelta{display:block;width:100%;text-align:left;padding:13px 14px;border-radius:14px;border:1px solid rgba(94,234,212,.5);background:rgba(20,184,166,.12);margin-bottom:9px;font-family:'Chakra Petch';cursor:pointer}
+#pvd .scelta.su{border-width:2px;background:rgba(20,184,166,.3)}
+#pvd .scelta b{display:block;font-size:17px;color:#ccfbf1}
+#pvd .scelta span{font-size:14px;color:#c3cfdd;line-height:1.4}
+#pvd .azioni .no.neutro{flex-basis:116px}
+#pvd .detta{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 8px 8px 12px;border-radius:14px;border:1px solid rgba(94,234,212,.35);background:rgba(20,184,166,.08)}
+#pvd .detta span{flex:1;font-size:14px;line-height:1.35;color:#c3cfdd}
+#pvd .detta button{flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(94,234,212,.6);display:grid;place-items:center;cursor:pointer}
+#pvd .detta svg{width:22px;height:22px}
+#pvd input.dettata{width:100%;box-sizing:border-box;margin-top:8px;padding:11px 12px;border-radius:12px;border:1px solid rgba(94,234,212,.5);background:rgba(0,0,0,.25);color:#fff;font:600 15px 'Chakra Petch';outline:none}
+#pvd input.dettata.hidden{display:none}
+#hudToastBox{z-index:70}
 </style>
 </head>
 <body>
@@ -2628,7 +2667,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return `${y}-${m}-${day}`;
     }
 
-    const HUD_APP_VERSION = '2.6.0';
+    const HUD_APP_VERSION = '2.7.0';
 
     // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
     let hudGpsKmSince = 0;
@@ -2908,8 +2947,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pvDockInit); else pvDockInit();
 
     function getLatestOdometerKm() {
-      if (!HUD_REFUELS.length) return 0;
-      return Math.max(...HUD_REFUELS.map(r => Number(r.odo) || 0));
+      return Math.max(0, ...HUD_REFUELS.map(r => Number(r.odo) || 0), ...pvMesi.chiusi.map(m => m.kmFin));
     }
 
     function getLatestFuelPrice(type) {
@@ -3452,59 +3490,68 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     /* ============================================================================
        4. CALCOLO KPI PIENO-SU-PIENO (ZERO COSTANTI INVENTATE) & SINCRONIZZAZIONE
        ============================================================================ */
+    /* ===== v2.7: mesi chiusi e tratti con rifornimenti saltati =====
+       Un mese chiuso e' una fotografia: km, spesa e rifornimenti di quel momento. Non si ricalcola piu' da solo. */
+    const PV_KEY_MESI = 'pienovero_mesi_v1';
+    function pvMesiPulisci(x) {
+      const o = { v: 1, chiusi: [], copia: '', rimanda: '' }, ym = /^\d{4}-(0[1-9]|1[0-2])$/;
+      if (!x || typeof x !== 'object') return o;
+      if (typeof x.copia === 'string') o.copia = x.copia; if (typeof x.rimanda === 'string') o.rimanda = x.rimanda;
+      (Array.isArray(x.chiusi) ? x.chiusi : []).forEach(m => {
+        if (!m || !ym.test(m.da) || !ym.test(m.a) || m.a < m.da) return;
+        const n = k => Number(m[k]) || 0; if (!(n('kmFin') > n('kmIni')) || n('eur') < 0) return;
+        o.chiusi.push(Object.assign({}, m, { kmIni: n('kmIni'), kmFin: n('kmFin'), carta: n('carta'), contanti: n('contanti'), eur: n('eur'), rif: n('rif'), rifEur: n('rifEur'), escl: n('escl') }));
+      });
+      o.chiusi.sort((a, b) => a.da < b.da ? -1 : 1);
+      o.chiusi = o.chiusi.filter((m, i, A) => i === 0 || m.da > A[i - 1].a);
+      return o;
+    }
+    let pvMesi = (() => { try { return pvMesiPulisci(JSON.parse(localStorage.getItem(PV_KEY_MESI) || 'null')); } catch (e) { return pvMesiPulisci(null); } })();
+    function pvMesiSalva() { try { localStorage.setItem(PV_KEY_MESI, JSON.stringify(pvMesi)); return true; } catch (e) { return false; } }
+    const pvMeseChiuso = (iso) => { const m = String(iso || '').slice(0, 7); return pvMesi.chiusi.some(x => m >= x.da && m <= x.a); };
+
+    // Costo reale: dai rifornimenti, se ci sono tutti; dai mesi chiusi, se in quei mesi hai speso piu' di quanto segnato
+    function pvCostoReale() {
+      const s = [...HUD_REFUELS].sort((a, b) => a.odo - b.odo), som = A => A.reduce((t, r) => t + Number(r.eur || 0), 0);
+      let km = s.length >= 2 ? s[s.length - 1].odo - s[0].odo : 0, eur = s.length >= 2 ? som(s.slice(1)) : 0;
+      computeFullToFullGplMetrics(s).tratti.forEach(t => { if (t.stato === 'ok' || (t.stato === 'benzina' && s.some(r => r.type !== 'GPL' && r.odo > t.da && r.odo <= t.a))) return; km -= t.km; eur -= som(s.filter(r => r.odo > t.da && r.odo <= t.a)); });
+      const C = pvMesi.chiusi, kC = C.reduce((t, m) => t + m.kmFin - m.kmIni, 0), eC = C.reduce((t, m) => t + m.eur - m.escl, 0);
+      if (C.length && eC > 0 && (kC >= km || C.some(m => m.eur - m.rifEur > 1))) return { km: kC, eur: eC, mesi: C.length };
+      return { km: Math.max(0, km), eur: Math.max(0, eur), mesi: 0 };
+    }
+    function pvTotaleSpeso() {
+      const fuori = HUD_REFUELS.filter(r => !pvMeseChiuso(r.date));
+      return { eur: pvMesi.chiusi.reduce((t, m) => t + m.eur, 0) + fuori.reduce((t, r) => t + Number(r.eur || 0), 0), mesi: pvMesi.chiusi.length, rif: fuori.length };
+    }
+
+    // Tratti tra due pieni di GPL. Un tratto e' dubbio se i km sono troppi per i litri immessi: resta fuori dai conti finche' non rispondi
+    const PV_RESA_MAX = 16;
     function computeFullToFullGplMetrics(sortedAsc) {
-      let totalKm = 0;
-      let totalLiters = 0;
-      let ecoOnKm = 0, ecoOnL = 0;
-      let ecoOffKm = 0, ecoOffL = 0;
-
-      let prevFullOdo = null;
-      let pendingLiters = 0;
-
+      const tratti = []; let da = null, litri = 0;
       for (const r of sortedAsc) {
         if (r.type !== 'GPL') continue;
-        const odo = Number(r.odo) || 0;
-        const lit = Number(r.liters) || 0;
-        if (prevFullOdo === null) {
-          if (r.fullTank !== false && odo > 0) prevFullOdo = odo;
-          continue;
-        }
-        pendingLiters += lit;
-        if (r.fullTank !== false && odo > prevFullOdo && pendingLiters > 0) {
-          const segKm = odo - prevFullOdo;
-          totalKm += segKm;
-          totalLiters += pendingLiters;
-          if (r.ecoMode) {
-            ecoOnKm += segKm;
-            ecoOnL += pendingLiters;
-          } else {
-            ecoOffKm += segKm;
-            ecoOffL += pendingLiters;
-          }
-          prevFullOdo = odo;
-          pendingLiters = 0;
+        const odo = Number(r.odo) || 0, lit = Number(r.liters) || 0;
+        if (da === null) { if (r.fullTank !== false && odo > 0) da = odo; continue; }
+        litri += lit;
+        if (r.fullTank !== false && odo > da && litri > 0) {
+          tratti.push({ id: r.id, da, a: odo, km: odo - da, litri, resa: (odo - da) / litri, eco: !!r.ecoMode, stato: r.tratto === 'salto' || r.tratto === 'benzina' ? r.tratto : 'ok' });
+          da = odo; litri = 0;
         }
       }
-
-      return {
-        kmPerLiter: totalLiters > 0 ? (totalKm / totalLiters) : null,
-        measuredKm: totalKm,
-        ecoOnKmL: ecoOnL > 0 ? (ecoOnKm / ecoOnL) : null,
-        ecoOffKmL: ecoOffL > 0 ? (ecoOffKm / ecoOffL) : null
-      };
+      const R = tratti.filter(t => t.stato === 'ok').map(t => t.resa).sort((a, b) => a - b);
+      const solita = R.length >= 2 ? R[Math.floor((R.length - 1) / 2)] : null, tetto = solita ? Math.min(PV_RESA_MAX, solita * 1.5) : PV_RESA_MAX;
+      tratti.forEach(t => { if (t.stato === 'ok' && t.resa > tetto) t.stato = 'dubbio'; });
+      const S = f => { const A = tratti.filter(t => t.stato === 'ok' && f(t)); return { km: A.reduce((x, t) => x + t.km, 0), l: A.reduce((x, t) => x + t.litri, 0) }; };
+      const T = S(() => true), on = S(t => t.eco), off = S(t => !t.eco);
+      return { kmPerLiter: T.l > 0 ? T.km / T.l : null, measuredKm: T.km, ecoOnKmL: on.l > 0 ? on.km / on.l : null, ecoOffKmL: off.l > 0 ? off.km / off.l : null, tratti };
     }
 
     // sotto questa distanza tra il primo e l'ultimo rifornimento il costo al km non e' attendibile
     const PV_COSTO_KM_MIN = 300;
     function recalculateHudHubSlides() {
       const sorted = [...HUD_REFUELS].sort((a, b) => a.odo - b.odo);
-      const totalEurAll = sorted.reduce((s, r) => s + Number(r.eur || 0), 0);
-
-      const spanKm = sorted.length >= 2 ? (sorted[sorted.length - 1].odo - sorted[0].odo) : 0;
-      const eurAfterBaseline = sorted.length >= 2
-        ? sorted.slice(1).reduce((s, r) => s + Number(r.eur || 0), 0)
-        : 0;
-      const realCost100 = spanKm >= PV_COSTO_KM_MIN ? (eurAfterBaseline / spanKm) * 100 : null;
+      const speso = pvTotaleSpeso(), costo = pvCostoReale(), spanKm = Math.round(costo.km);
+      const realCost100 = spanKm >= PV_COSTO_KM_MIN && costo.eur > 0 ? (costo.eur / costo.km) * 100 : null;
 
       const f2f = computeFullToFullGplMetrics(sorted);
       const kmPerLiterGpl = f2f.kmPerLiter;
@@ -3519,7 +3566,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         {
           title: 'COSTO REALE',
           value: realCost100 != null ? `${realCost100.toFixed(2).replace('.', ',')} €` : '—',
-          sub: realCost100 != null ? `ogni 100 km (su ${spanKm.toLocaleString('it-IT')} km)` : (sorted.length < 2 ? 'Servono 2 rifornimenti' : `Servono ${PV_COSTO_KM_MIN} km tra i rifornimenti (ora ${Math.max(0, spanKm)})`),
+          sub: realCost100 != null ? `ogni 100 km (su ${spanKm.toLocaleString('it-IT')} km)` : (sorted.length < 2 && !costo.mesi ? 'Servono 2 rifornimenti' : `Servono ${PV_COSTO_KM_MIN} km tra i rifornimenti (ora ${Math.max(0, spanKm)})`),
           color: 'text-white'
         },
         {
@@ -3527,7 +3574,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
           value: kmPerLiterGpl != null ? `${kmPerLiterGpl.toFixed(1).replace('.', ',')} km/L` : '—',
           sub: kmPerLiterGpl != null
             ? 'pieno su pieno, benzina inclusa'
-            : 'Servono 2 pieni GPL',
+            : (f2f.tratti.some(t => t.stato === 'dubbio') ? 'Un tratto da chiarire: Storico' : 'Servono 2 pieni GPL'),
           color: 'text-teal-300'
         },
         {
@@ -3538,8 +3585,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         },
         {
           title: 'TOTALE SPESO',
-          value: HUD_REFUELS.length > 0 ? `${totalEurAll.toFixed(2).replace('.', ',')} €` : '—',
-          sub: `${HUD_REFUELS.length} rifornimenti`,
+          value: HUD_REFUELS.length > 0 || speso.mesi ? `${speso.eur.toFixed(2).replace('.', ',')} €` : '—',
+          sub: speso.mesi ? `${speso.mesi} ${speso.mesi === 1 ? 'riepilogo' : 'riepiloghi'}${speso.rif ? ` + ${speso.rif} rif.` : ''}` : `${HUD_REFUELS.length} ${HUD_REFUELS.length === 1 ? 'rifornimento' : 'rifornimenti'}`,
           color: 'text-amber-300'
         }
       ];
@@ -3825,8 +3872,9 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         return;
       }
 
+      const idNuovo = Date.now();
       HUD_REFUELS.unshift({
-        id: Date.now(),
+        id: idNuovo,
         type: hudRefuelSelectedType,
         date: getLocalDateIso(),
         eur: +eur.toFixed(2),
@@ -3841,6 +3889,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       saveHudPersistentState();
       closeHudSheet();
       showHudToast(`Salvato ${hudRefuelSelectedType} (${hudRefuelFullTank ? 'Pieno' : 'Rabbocco'}): ${eur.toFixed(2)} € · ${lit.toFixed(2)} L ✓`);
+      const tr = computeFullToFullGplMetrics([...HUD_REFUELS].sort((a, b) => a.odo - b.odo)).tratti.find(t => t.id === idNuovo);
+      if (tr && tr.stato === 'dubbio' && window.pvTrattoApri) setTimeout(() => window.pvTrattoApri(idNuovo), 900);
     }
 
     function openHudRefuelSheet(initialType = 'GPL', autoVoice = false) {
@@ -4029,6 +4079,26 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return out.join(' ');
     }
 
+    // Riepilogo del mese a voce: «5.100 km, 68 euro con la carta, 10 in contanti» in qualunque ordine
+    function pvLeggiMese(rawText) {
+      let t = ' ' + paroleInCifre(String(rawText || '').toLowerCase().replace(/[éè]/g, 'e').replace(/€/g, ' euro ').replace(/[;:!?]/g, ' ').replace(/,(?!\d)/g, ' ').replace(/\s+/g, ' ').trim()) + ' ';
+      t = t.replace(/(\d+)\s*virgola\s*(\d{1,2})\b/g, '$1.$2').replace(/(\d),(\d)/g, '$1.$2').replace(/\b(\d{1,3})\.(\d{3})\b/g, '$1$2').replace(/\.(?!\d)/g, ' ');
+      const KM = '(?:km|kilometri|chilometri|chilometro|chilometraggio|contachilometri|cruscotto|odometro)';
+      t = t.replace(new RegExp('\\b(\\d{1,3}) (\\d{3})(?=\\s*' + KM + '\\b)', 'g'), '$1$2').replace(/(\d+)\s*euro\s*e\s*(\d{1,2})\b(?!\s*(?:euro|in\b|contant))/g, (x, a, b) => `${a}.${b.length === 1 ? b + '0' : b} euro`);
+      const o = { km: null, carta: null, contanti: null };
+      // un numero prima e uno dopo «km»: il cruscotto e' sempre il piu' grande
+      const prima = t.match(new RegExp('(?<![\\d.])(\\d{1,6})\\s*' + KM + '\\b')), dopo = t.match(new RegExp('\\b' + KM + '\\D{0,16}?(?<![\\d.])(\\d{1,6})\\b(?![.]\\d)'));
+      const m = prima && dopo ? (Number(dopo[1]) > Number(prima[1]) ? dopo : prima) : prima || dopo || t.match(/(?<![\d.])(\d{4,6})(?![\d.])/);
+      if (m) { o.km = parseInt(m[1], 10); t = t.replace(m[0], ' '); }
+      const T = t.match(/\d+(?:\.\d{1,2})?|contant\w*|carta|carte|bancomat/g) || [], chi = x => /^cont/.test(x) ? 'contanti' : /^\d/.test(x) ? '' : 'carta';
+      const primaEtichetta = T.length > 0 && chi(T[0]) !== ''; let att = primaEtichetta ? chi(T[0]) : '', num = null;
+      T.slice(primaEtichetta ? 1 : 0).forEach(x => { const k = chi(x);
+        if (primaEtichetta) { if (k) att = k; else if (o[att] === null) o[att] = Number(x); }
+        else if (k) { if (num !== null) { o[k] = num; num = null; } } else { if (num !== null && o.carta === null) o.carta = num; num = Number(x); } });
+      if (num !== null) { if (o.carta === null) o.carta = num; else if (o.contanti === null) o.contanti = num; }
+      return o;
+    }
+
     function parseHudRefuelVoice(rawText) {
       let text = ' ' + String(rawText || '').toLowerCase().replace(/[éè]/g, 'e').replace(/€/g, ' euro ').replace(/\s+/g, ' ') + ' ';
       let type = null;
@@ -4052,7 +4122,9 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       // separatore delle migliaia: "11.950", "11 950"
       text = text.replace(/\b(\d{2,3})\.(\d{3})\b(?!\.\d)/g, '$1$2');
       const KMPAR = '(?:km|kilometri|chilometri|chilometro|chilometraggio|contachilometri|contakm|odometro)';
-      text = text.replace(new RegExp('\\b([1-9])\\.(\\d{3})\\b(?=\\s*' + KMPAR + '\\b)(?!\\s*' + KMPAR + '\\s*\\d)', 'g'), '$1$2');
+      text = text.replace(new RegExp('\\b([1-9])\\.(\\d{3})\\b(?=\\s*' + KMPAR + '\\b)(?!\\s*' + KMPAR + '\\s*(?!0\\.)\\d+(?:\\.\\d+)?\\b(?!\\s*(?:euro|litri|litro|lt)\\b(?!\\s*\\d)))', 'g'), '$1$2');
+      text = text.replace(new RegExp('(?<!(?<!(?<!\\d\\s)euro\\s)(?<![\\d.])\\d+\\s)\\b(' + KMPAR + '\\s*)([1-9])\\.(\\d{3})\\b', 'g'), '$1$2$3');   // «chilometri 1.810»
+      text = text.replace(new RegExp('\\b([3-9])\\.(\\d{3})\\b(?=\\s*' + KMPAR + '\\b)', 'g'), '$1$2');   // sopra i 3 euro non e' mai un prezzo al litro
       text = text.replace(new RegExp('(?<![\\d.])([1-9]\\d{1,2})\\s(\\d{3})\\b(?=\\s*' + KMPAR + ')', 'g'), '$1$2');
       text = text.replace(new RegExp('(\\b' + KMPAR + '\\s*)([1-9]\\d{1,2})\\s(\\d{3})\\b', 'g'), '$1$2$3');
 
@@ -4086,8 +4158,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       // Uno solo -> lo scrivo; due o piu' diversi -> non scelgo io, chiedo con un tocco.
       const kmTrovati = [];
       let mk;
-      while ((mk = consuma(/(?<![\d.])(\d{1,6}) ?(?:km|kilometri|chilometri|chilometro)\b/))) kmTrovati.push(parseInt(mk[1], 10));
-      while ((mk = consuma(/\b(?:km|kilometri|chilometri|chilometraggio|contachilometri|contakm|odometro)\D{0,14}?(?<![\d.])(\d{1,6})\b(?![.,]\d)/))) kmTrovati.push(parseInt(mk[1], 10));
+      while ((mk = consuma(/(?<![\d.])(?<!(?<!\d\s)euro\s)(\d{1,6}) ?(?:km|kilometri|chilometri|chilometro)\b/))) kmTrovati.push(parseInt(mk[1], 10));
+      while ((mk = consuma(/\b(?:km|kilometri|chilometri|chilometraggio|contachilometri|contakm|odometro)\D{0,14}?(?<![\d.])(\d{1,6})\b(?![.,]\d)(?!\s*(?:euro|litri|litro|lt)\b(?!\s*\d))/))) kmTrovati.push(parseInt(mk[1], 10));
       if (!kmTrovati.length) {
         mk = consuma(/\b(?:totali|percorsi)\D{0,14}?(?<![\d.])(\d{3,6})\b(?![.,]\d)/);
         if (mk) kmTrovati.push(parseInt(mk[1], 10));
@@ -4359,7 +4431,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         try { activeSpeechRec.stop(); } catch (e) {}
         activeSpeechRec = null;
       }
-      const btn = document.getElementById('rfMicInsideBtn') || document.getElementById('rtMicInsideBtn') || document.getElementById('rtHomeMicBtn');
+      const btn = document.getElementById('pvMmic') || document.getElementById('rfMicInsideBtn') || document.getElementById('rtMicInsideBtn') || document.getElementById('rtHomeMicBtn');
       if (btn) {
         btn.classList.remove('mic-pulse-ring', 'bg-rose-600', 'text-white');
         btn.classList.add('bg-teal-900/70', 'text-teal-300');
@@ -4405,7 +4477,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     }
 
     function avviaDettaturaTastiera(targetMode) {
-      const inp = document.getElementById(targetMode === 'home' ? 'rtInHome' : targetMode === 'route' ? 'rtDettaInput' : 'rfDettaInput');
+      const inp = document.getElementById(targetMode === 'mese' ? 'pvMdetta' : targetMode === 'home' ? 'rtInHome' : targetMode === 'route' ? 'rtDettaInput' : 'rfDettaInput');
       if (!inp) return;
       inp.classList.remove('hidden');
       inp.value = '';
@@ -4437,6 +4509,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     function applicaTestoVoce(targetMode, testo) {
       const combined = String(testo || '').replace(/\s+/g, ' ').trim();
       if (!combined) return;
+      if (targetMode === 'mese') { if (window.pvMeseVoce) window.pvMeseVoce(combined); return; }
       if (targetMode === 'refuel') {
         const box = document.getElementById('rfVoiceTranscript');
         if (box) box.innerHTML = `«<span class="text-white font-semibold">${escapeHtmlAttr(combined)}</span>»`;
@@ -4511,7 +4584,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       let chiuso = false;
 
       const setMicListeningUi = (active) => {
-        const micBtn = document.getElementById(targetMode === 'home' ? 'rtHomeMicBtn' : targetMode === 'route' ? 'rtMicInsideBtn' : 'rfMicInsideBtn');
+        const micBtn = document.getElementById(targetMode === 'mese' ? 'pvMmic' : targetMode === 'home' ? 'rtHomeMicBtn' : targetMode === 'route' ? 'rtMicInsideBtn' : 'rfMicInsideBtn');
         if (!micBtn) return;
         if (active) {
           micBtn.classList.add('mic-pulse-ring', 'bg-rose-600', 'text-white');
@@ -4532,7 +4605,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         if (activeSpeechRec === rec) activeSpeechRec = null;
         setMicListeningUi(false);
         const finale = testoCompleto();
-        const schedaAperta = document.getElementById(targetMode === 'home' ? 'rtInHome' : targetMode === 'route' ? 'rtInFrom' : 'rfInEur');
+        const schedaAperta = document.getElementById(targetMode === 'mese' ? 'pvMa' : targetMode === 'home' ? 'rtInHome' : targetMode === 'route' ? 'rtInFrom' : 'rfInEur');
         if (finale && schedaAperta) {
           applicaTestoVoce(targetMode, finale);
           if (targetMode === 'home') { confermaCasaEVaiAllaMappa(); return; }
@@ -5016,8 +5089,12 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     }
 
     function openHudHistorySheet() {
+      const stati = {}; computeFullToFullGplMetrics([...HUD_REFUELS].sort((a, b) => a.odo - b.odo)).tratti.forEach(t => { if (t.stato !== 'ok') stati[t.id] = t.stato; });
       const html = `
         <div class="space-y-2 text-xs tnum">
+          <button type="button" onclick="pvSpesaApri()" class="w-full p-3 rounded-2xl border border-amber-400/50 bg-amber-500/15 text-left flex items-center justify-between gap-2" style="min-height:56px">
+            <span><b class="text-white text-[15px]">Spesa del mese e dell'anno</b><br><span class="text-slate-300 text-[12px]">Riepiloghi mensili e copia di riserva</span></span><span class="text-amber-300 text-xl font-bold">›</span>
+          </button>
           ${HUD_REFUELS.length === 0 ? `
             <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 text-center text-slate-400">
               Nessun rifornimento registrato. Usa <b>+ GPL</b>, <b>+ Benzina</b> o <b>VOCE</b> per inserire i tuoi rifornimenti reali.
@@ -5032,6 +5109,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
                   <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${r.fullTank !== false ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${r.fullTank !== false ? 'PIENO' : 'RABBOCCO'}</span>
                 </div>
                 <div class="text-[10px] text-slate-400 mt-1">${r.date} · ${Number(r.ppl).toFixed(3).replace('.', ',')} €/L · ${Number(r.odo).toLocaleString('it-IT')} km · ECO ${r.ecoMode ? 'ON' : 'OFF'}</div>
+                ${stati[r.id] ? `<button type="button" onclick="pvTrattoApri('${String(r.id).replace(/[^\w.-]/g, '')}')" class="mt-1.5 px-2.5 rounded-lg border border-amber-400/60 bg-amber-500/15 text-amber-200 font-bold text-[12px]" style="min-height:36px">${stati[r.id] === 'dubbio' ? 'Troppi km: rispondi ›' : stati[r.id] === 'salto' ? 'Rifornimenti saltati ›' : 'Anche a benzina ›'}</button>` : ''}
               </div>
               <button type="button" onclick="deleteHudRefuel('${String(r.id).replace(/[^\w.-]/g, '')}')" class="pv-cestino" aria-label="Elimina rifornimento">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>
@@ -5347,6 +5425,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
           contracts: hudContracts,
           documenti: (window.pvDocEsporta ? window.pvDocEsporta() : []),
           gomme: (window.pvDocGomEsporta ? window.pvDocGomEsporta() : null),
+          mesi: { v: 1, chiusi: pvMesi.chiusi },
           route: activeRoute,
           home: hudHome,
           hubIdx: hudHubIdx,
@@ -5363,9 +5442,12 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+        pvMesi.copia = new Date().toISOString(); pvMesiSalva();
         showHudToast('Backup JSON esportato ✓');
+        return true;
       } catch (e) {
         showHudToast('Errore durante esportazione JSON');
+        return false;
       }
     }
 
@@ -5381,6 +5463,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
             return;
           }
           HUD_REFUELS = data.refuels;
+          if (data.mesi) { pvMesi = Object.assign(pvMesiPulisci(data.mesi), { copia: pvMesi.copia }); pvMesiSalva(); }   // le copie della v2.6 non hanno i mesi: restano quelli presenti
           if (data.parking) hudParking = data.parking;
           if (typeof data.ecoMode === 'boolean') hudEcoMode = data.ecoMode;
           if (typeof data.gplNetTankLiters === 'number') gplNetTankLiters = data.gplNetTankLiters;
@@ -5420,7 +5503,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     // Guida rapida: testi separati dal codice dell'interfaccia, per sezioni e con versione.
     // Sono la base da cui si potra' ricavare un manuale completo.
     const HUD_GUIDA = {
-      versione: '2.6.0',
+      versione: '2.7.0',
       sezioni: [
         { titolo: 'Le cinque sfere', voci: [
           'DOCUMENTI (Contratti): i fascicoli e le scadenze di polizza, bollo, garanzia e revisione. Accanto, il numero di fascicoli.',
@@ -5429,7 +5512,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
           'SERV (Tagliandi): la sfera grande fuori dall\'arco. La corona mostra i tre tagliandi (verde, ocra, rosso). Il puntino bianco e il simbolo girano man mano che passano km o mesi; vale la scadenza che arriva prima.',
           'STORICO: tutti i rifornimenti. Il cestino cancella; per 5 secondi compare «Annulla» per ripristinare.' ] },
         { titolo: 'L\'hub al centro', voci: [
-          'Toccalo per scorrere cinque indicatori: costo reale ogni 100 km, resa GPL, autonomia GPL, effetto Modo Eco, totale speso.',
+          'Toccalo per scorrere quattro indicatori: costo reale ogni 100 km, resa GPL, autonomia GPL, totale speso.',
           'I primi tre servono almeno due rifornimenti (due pieni di GPL per la resa).' ] },
         { titolo: 'Rifornimenti', voci: [
           'Trascina il microfono della barra a sinistra (GPL) o a destra (Benzina): al rilascio si apre la scheda e l\'app ascolta. Anche un tocco su GPL o BENZ fa lo stesso.',
@@ -5460,6 +5543,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         { d: 'Perché la mappa non mostra il traffico?', r: 'La cartografia usata non ha dati sul traffico. Per il traffico usa Google Maps insieme all\'app.' },
         { d: 'Come carico i documenti dell\'auto?', r: 'Tocca uno slot dei documenti in sosta, poi Carica documenti: puoi scegliere piu\' foto e PDF insieme. L\'app li legge sul telefono e per ognuno ti mostra subito l\'anteprima con i dati trovati. Conferma, correggi o scarta: il file viene salvato solo se confermi. Le copie e i documenti personali (carta d\'identita\', passaporto, tessera sanitaria) non vengono aggiunti.' },
         { d: 'Posso caricare anche altre polizze oltre alla RCA?', r: 'Si\'. Furto e incendio, kasko, cristalli, infortuni del conducente, tutela legale, GAP, protezione del credito e soccorso hanno ognuna il proprio fascicolo con la sua scadenza. Se le garanzie sono nella stessa polizza della RCA resta un fascicolo solo, con l\'elenco delle garanzie comprese: controllalo nell\'anteprima.' },
+        { d: 'E se smetto di segnare i rifornimenti?', r: 'Dal primo giorno del mese, in sosta, compare la scheda Riepilogo: scrivi i km del cruscotto e quanto hai speso il mese prima. Il mese chiuso resta salvato come totale. Se ne salti uno, l\'app li chiude insieme. Il costo di un singolo mese e\' approssimato, perche\' il serbatoio non e\' mai allo stesso livello: su piu\' mesi la differenza si compensa.' },
+        { d: 'Perche\' mi chiede se ho saltato un rifornimento?', r: 'Perche\' tra due pieni di GPL ci sono troppi km per i litri immessi. Finche\' non rispondi quel tratto resta fuori dalla resa e dal costo reale. Puoi rispondere anche dopo, dallo Storico.' },
         { d: 'Come funziona il finanziamento?', r: 'Carica il contratto o il piano di ammortamento: l\'app propone il piano delle rate e tu lo approvi. Le rate gia\' scadute sono considerate pagate (presunte): toccale per correggerle. In sosta la rata compare solo negli ultimi 7 giorni.' },
         { d: 'Come controllo le gomme?', r: 'Nella voce Pneumatici registri i millimetri misurati con uno strumento, con le foto se vuoi. Dalla seconda misura, dopo almeno 1.000 km, l\'app stima i km residui. Al cambio gomme carichi la fattura e si apre un nuovo treno.' },
         { d: 'Perche\' alcuni campi hanno il bordo giallo o rosso?', r: 'Giallo: dato trovato ma incerto. Rosso: dato non trovato. Controllalo sul documento (tasto Vedi) e correggilo prima di confermare.' },
@@ -7296,11 +7381,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   // --- costo reale al km: stesso calcolo della sfera COSTO REALE
   function costoAlKm() {
     try {
-      const r = [...HUD_REFUELS].sort((a, b) => a.odo - b.odo);
-      if (r.length < 2) return null;
-      const span = r[r.length - 1].odo - r[0].odo;
-      if (!(span >= (typeof PV_COSTO_KM_MIN === 'number' ? PV_COSTO_KM_MIN : 300))) return null;
-      return r.slice(1).reduce((s, x) => s + Number(x.eur || 0), 0) / span;
+      const c = pvCostoReale();
+      return c.eur > 0 && c.km >= (typeof PV_COSTO_KM_MIN === 'number' ? PV_COSTO_KM_MIN : 300) ? c.eur / c.km : null;
     } catch (e) { return null; }
   }
   const it = (x, d) => x.toFixed(d).replace('.', ',');
@@ -7350,6 +7432,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
           n: gg < 0 ? 'scaduto' : String(gg), u: gg < 0 ? '' : (gg === 1 ? 'giorno' : 'giorni'), p: Math.max(2, Math.min(100, 100 - gg / 3.65)), g, i, fn: 'openHudContractsSheet', ord: gg });
       });
     } catch (e) {}
+    try { const m = window.pvMeseSosta && window.pvMeseSosta(); if (m) S.push(m); } catch (e) {}   // riepilogo del mese: dal primo giorno del mese dopo
     try { const r = window.pvRataSosta && window.pvRataSosta(); if (r) S.push(r); } catch (e) {}   // la rata compare solo negli ultimi 7 giorni
     S.sort((a, b) => a.ord - b.ord);
     if (!S.length) S.push({ t: 'Nessuna scadenza', d: 'tocca per aggiungere bollo, assicurazione, revisione', n: '+', u: '', p: 0, g: 'linear-gradient(140deg,#334155,#0f172a)', i: ICO.cal, fn: 'openHudContractsSheet' });
@@ -7873,7 +7956,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     ' ' + (v.d && v.d.analisi ? Object.values(v.d.analisi.campi || {}).map(x => x ? x.v : '').join(' ') : '')).toLowerCase();
 
   // ---------- struttura del pannello (creata una volta) ----------
-  let R = null;
+  let R = null, soloDet = false;   // soloDet: pagina aperta da sola, senza l'elenco dietro
   function costruisciPannello() {
     if (R) return R;
     R = document.createElement('div'); R.id = 'pvd'; R.setAttribute('aria-hidden', 'true');
@@ -7999,12 +8082,12 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     if (gi == null || gi < 0) { gi = GRUPPI.findIndex((g, i) => { const r = riepilogo(i); return r.ko || r.nu; }); if (gi < 0) gi = 1; }
     attivo = gi; aperti = new Set([gi]); filtro = ''; $('pvdCerca').value = '';
     disegnaGruppi(); disegnaLetture(); completaImpronte().then(disegnaPulizia); molla.y = 0; molla.v = 0;
-    const H = $('pvdHalo'); H.classList.remove('largo', 'chiude'); $('pvdDet').classList.remove('su');
+    soloDet = false; const H = $('pvdHalo'); H.classList.remove('largo', 'chiude'); $('pvdDet').classList.remove('su');
     if (!apertoP()) { R.classList.add('aperto'); R.setAttribute('aria-hidden', 'false'); history.pushState({ pvd: 'pannello' }, ''); setTimeout(espandi, 120); }
     else espandi();
   }
   function chiudiDavvero() {
-    if (!R) return; fermaChiedi();
+    if (!R) return; fermaChiedi(); soloDet = false; try { if (keepVoiceListening) stopHudSpeechRecognition(); } catch (e) {}
     const H = $('pvdHalo'); H.classList.add('chiude'); $('pvdDet').classList.remove('su'); H.classList.remove('largo');
     setTimeout(() => { R.classList.remove('aperto'); R.setAttribute('aria-hidden', 'true'); try { window.pvSlot26 && window.pvSlot26(); } catch (e) {} H.classList.remove('chiude'); }, 200);
     try { syncAllHudBadgesFromState(); } catch (e) {}
@@ -8013,7 +8096,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   addEventListener('popstate', () => {
     if (!R) return;
     const Z = $('pvdZoom'); if (Z && Z.classList.contains('su')) { Z.classList.remove('su'); if (Z._via) { setTimeout(Z._via, 300); Z._via = null; } return; }
-    if ($('pvdDet').classList.contains('su')) { $('pvdDet').classList.remove('su'); return; }
+    if ($('pvdDet').classList.contains('su') && !soloDet) { $('pvdDet').classList.remove('su'); return; }
     if (apertoP()) chiudiDavvero();
   });
   function avviso(t, annulla) {
@@ -8703,6 +8786,163 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   // proposte lasciate in sospeso dalla versione precedente: le rileggo con le regole nuove (se non le hai corrette a mano)
   (() => { let n = 0; docs.forEach(d => { if (d.stato !== 'proposta' || !d.testo || d.regole === 28 || d.zotac) return; const a = d.analisi; d.regole = 28; n++;
     if (a && (a.catConf === 'utente' || Object.values(a.campi || {}).some(x => x && x.c === 'utente'))) return; d.analisi = analizza(d.testo, d.nome); }); if (n) salvaDocs(); })();
+  // ============================================================================
+  // 9. MESI — riepilogo mensile, spesa dell'anno, rifornimenti saltati (v2.7)
+  // ============================================================================
+  const MESI_N = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  let meseVoce = null; window.pvMeseVoce = (t) => { if (meseVoce) meseVoce(t); };
+  const C_MES = '#14b8a6', C_SPE = '#f59e0b';
+  const ymPiu = (ym, k) => { const [a, m] = ym.split('-').map(Number), d = new Date(a, m - 1 + k, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
+  const ymTra = (da, a) => { const L = []; for (let x = da; x <= a && L.length < 240; x = ymPiu(x, 1)) L.push(x); return L; };
+  const nomeM = (ym) => MESI_N[+ym.slice(5) - 1], maiu = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const nomeP = (da, a) => { const y = da.slice(0, 4) !== a.slice(0, 4) ? ' ' + da.slice(0, 4) : ''; return da === a ? nomeM(da) : ymPiu(da, 1) === a ? `${nomeM(da)}${y} e ${nomeM(a)}` : `da ${nomeM(da)}${y} ${/^[aeiou]/.test(nomeM(a)) ? 'ad' : 'a'} ${nomeM(a)}`; };
+  const diP = (da, a) => da === a ? 'di ' + nomeM(da) : ymPiu(da, 1) === a ? 'di ' + nomeP(da, a) : nomeP(da, a);
+  const soloKm = (s) => parseInt(String(s == null ? '' : s).replace(/\D/g, ''), 10) || 0;
+  const soldiIn = (s) => { s = String(s == null ? '' : s).trim(); if (!s) return null; const v = numIt(s); return isFinite(v) ? v : null; };
+  const costoM = (m) => { const k = m.kmFin - m.kmIni, e = m.eur - m.escl; return k > 0 && e > 0 ? e / k * 100 : null; };
+  const duec = (v) => v.toFixed(2).replace('.', ',');
+  const dataEstesa = (iso) => new Date(iso.slice(0, 10) + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  // quello che resta da chiudere: dal mese dopo l'ultimo chiuso (o dal primo rifornimento) fino al mese scorso
+  function periodo() {
+    const u = pvMesi.chiusi[pvMesi.chiusi.length - 1], ora = oggiIso().slice(0, 7), fine = ymPiu(ora, -1);
+    const R = HUD_REFUELS.filter(r => /^\d{4}-\d\d/.test(r.date || '')).slice().sort((a, b) => a.odo - b.odo);
+    if (!u && !R.length) return null;
+    const date = R.map(r => r.date.slice(0, 7)).sort(), da = u ? ymPiu(u.a, 1) : date[0];
+    const kmIni = u ? u.kmFin : Number(R[0].odo) || 0;
+    const miei = R.filter(r => { const m = r.date.slice(0, 7); return m >= da && m <= fine; });
+    return { da, a: fine, kmIni, pronto: da <= fine, primo: !u, escl: u ? 0 : Number(R[0].eur) || 0, rif: miei.length, rifEur: miei.reduce((s, r) => s + Number(r.eur || 0), 0), kmRif: Math.max(0, ...miei.map(r => Number(r.odo) || 0)) };
+  }
+  const testaM = (t, sub, c) => `<div class="tt" style="--c:${c}"><button type="button" class="tondo" id="pvdDetInd" aria-label="Indietro">‹</button><span class="barra"></span><div style="min-width:0"><h2>${esc(t)}</h2><div class="sub">${esc(sub)}</div></div></div>`;
+  // apre una pagina da sola, senza l'elenco dei documenti dietro: Indietro torna alla sosta
+  function apriSolo(html) {
+    costruisciPannello();
+    if (!apertoP()) { soloDet = true; const H = $('pvdHalo'); H.classList.remove('chiude'); H.classList.add('largo'); R.classList.add('aperto'); R.setAttribute('aria-hidden', 'false'); $('pvdDet').classList.remove('su'); }
+    const D = apriDet(html); $('pvdDetInd').onclick = indietro; const c = D.querySelector('.corpo'); if (c) c.scrollTop = 0; return D;
+  }
+  const campoM = (id, et, v, ph, modo) => `<div class="campo" id="${id}b"><label for="${id}">${et}</label><input id="${id}" type="text" inputmode="${modo || 'decimal'}" autocomplete="off" placeholder="${esc(ph || '')}" value="${esc(v || '')}"></div>`;
+
+  // --- riepilogo: chiude un periodo nuovo oppure corregge un mese gia' chiuso
+  function paginaRiepilogo(id) {
+    const vecchio = id ? pvMesi.chiusi.find(m => m.id === id) : null, ult = !!vecchio && vecchio === pvMesi.chiusi[pvMesi.chiusi.length - 1];
+    const P = vecchio ? Object.assign({}, vecchio, { pronto: true, kmRif: 0 }) : periodo();
+    if (!P) { apriSolo(testaM('Riepilogo del mese', 'Non c’è ancora nulla da chiudere', C_MES) + `<div class="corpo" style="--c:${C_MES}"><div class="nota-det">Registra il primo rifornimento con i km del cruscotto: da lì parte il conto.</div></div>`); return; }
+    if (!P.pronto) {
+      const ora = oggiIso().slice(0, 7);
+      const D = apriSolo(testaM('Riepilogo del mese', maiu(nomeM(ora)) + ' è ancora in corso', C_MES) + `<div class="corpo" style="--c:${C_MES}"><div class="scad fin"><small>SI CHIUDE DAL</small><b class="gr">1 <span>${nomeM(ymPiu(ora, 1))}</span></b><div class="q" style="margin:0">In sosta comparirà una scheda tra le Scadenze.</div></div>
+        <div class="nota-det">Ti serviranno due numeri: i km del cruscotto e quanto hai speso di carburante nel mese.</div></div><div class="azioni"><button type="button" class="si" id="pvM1">Vedi la spesa</button></div>`);
+      $('pvM1').onclick = () => paginaSpesa(); return;
+    }
+    const n = ymTra(P.da, P.a).length, dop = nomeP(P.da, P.a), stima = vecchio ? 0 : kmOra(), bloccaKm = vecchio && !ult;
+    const D = apriSolo(testaM(maiu('riepilogo ' + diP(P.da, P.a)), vecchio ? 'Mese chiuso: puoi correggerlo' : n > 1 ? n + ' mesi in un solo riepilogo' : 'Due numeri, una volta al mese', C_MES) + `<div class="corpo" style="--c:${C_MES}">
+      <div class="scad fin"><small>${n > 1 ? 'COSTO REALE DEL PERIODO' : 'COSTO REALE DEL MESE'}</small><b class="gr" id="pvMc"></b><div class="q" id="pvMq" style="margin:0"></div></div>
+      <div class="detta"><span id="pvMt">Puoi dettare: «5.100 km, 68 euro con la carta, 10 in contanti»</span><button type="button" id="pvMmic" class="bg-teal-900/70 text-teal-300" aria-label="Detta i numeri del mese"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+      <input type="text" id="pvMdetta" class="hidden dettata" autocomplete="off" placeholder="Tocca il microfono della tastiera e parla" aria-label="Testo dettato">
+      <div class="tit-m">1 · I chilometri</div>
+      <div class="griglia due">${bloccaKm ? `<div class="campo"><label>FINE</label><strong>${kmPunti(P.kmFin)} km</strong></div>` : campoM('pvMk', vecchio ? 'KM ALLA CHIUSURA' : 'CRUSCOTTO OGGI', vecchio ? kmPunti(P.kmFin) : '', stima > P.kmIni ? 'circa ' + kmPunti(stima) : 'km totali', 'numeric')}<div class="campo"><label>INIZIO</label><strong class="spento">${kmPunti(P.kmIni)} km</strong></div></div>
+      <div class="tit-m">2 · La spesa ${diP(P.da, P.a)}</div>
+      <div class="griglia due">${campoM('pvMa', 'CON LA CARTA €', vecchio ? soldi(P.carta) : '', '0,00')}${campoM('pvMn', 'IN CONTANTI €', vecchio ? soldi(P.contanti) : '', '0,00')}</div>
+      <div class="nota-det" id="pvMav"></div>
+      <div class="riga-d" style="margin-top:14px"><span>Già segnati nell’app<small>compresi nel totale, non sommati</small></span><b>${P.rif} ${P.rif === 1 ? 'rifornimento' : 'rifornimenti'}<br>${euro(P.rifEur)}</b></div>
+      ${!vecchio && P.rif ? `<button type="button" class="elimina segnati" id="pvMs">Li ho segnati tutti: usa ${euro(P.rifEur)}</button>` : ''}
+      ${P.escl ? `<div class="nota-det">Il costo non conta il primo rifornimento (${euro(P.escl)}): non si sa quanti km fossero già stati fatti. Nella spesa invece c’è.</div>` : ''}
+      ${ult ? '<button type="button" class="elimina" id="pvMr">Riapri questo mese</button>' : ''}</div>
+      <div class="azioni"><button type="button" class="no neutro" id="pvM0">${vecchio ? 'Annulla' : 'Più tardi'}</button><button type="button" class="si" id="pvM1">${vecchio ? 'Salva' : n > 1 ? 'Chiudi i mesi' : 'Chiudi ' + dop}</button></div>`);
+    const leggi = () => { const kmFin = bloccaKm ? P.kmFin : soloKm($('pvMk').value), a = soldiIn($('pvMa').value), c = soldiIn($('pvMn').value); return { kmFin, km: kmFin - P.kmIni, vuoto: a == null && c == null, carta: a || 0, contanti: c || 0, eur: +((a || 0) + (c || 0)).toFixed(2) }; };
+    const vedi = () => {
+      const x = leggi(), kmOk = x.kmFin > P.kmIni && x.kmFin >= P.kmRif, spOk = !x.vuoto && x.eur >= P.rifEur - 0.005, e = x.eur - P.escl;
+      $('pvMc').innerHTML = kmOk && spOk && e > 0 ? `${duec(e / x.km * 100)} € <span>ogni 100 km</span>` : '—';
+      $('pvMq').textContent = [kmOk ? kmPunti(x.km) + ' km' : 'mancano i km', !x.vuoto ? euro(x.eur) + ' di carburante' : 'manca la spesa'].join(' · ');
+      let av = '', at = true;
+      if (x.kmFin && x.kmFin <= P.kmIni) av = `I km devono essere più di ${kmPunti(P.kmIni)}, quelli di inizio periodo.`;
+      else if (x.kmFin && x.kmFin < P.kmRif) av = `All’ultimo rifornimento avevi già segnato ${kmPunti(P.kmRif)} km.`;
+      else if (!x.vuoto && !spOk) av = `Nell’app hai già segnato ${euro(P.rifEur)}: il totale non può essere meno.`;
+      else if (kmOk && x.km > 6000 * n) av = `Sono ${kmPunti(x.km)} km: controlla di aver scritto bene il cruscotto.`;
+      else { at = false; av = 'La cifra della carta è la somma dei pagamenti ai distributori: la leggi nell’app della banca.'; }
+      $('pvMav').textContent = av; $('pvMav').classList.toggle('at', at); $('pvM1').disabled = !(kmOk && spOk); return x;
+    };
+    ['pvMk', 'pvMa', 'pvMn'].forEach(i => $(i) && $(i).addEventListener('input', vedi)); vedi();
+    // la voce riempie solo i campi che hai detto; poi controlli tu e chiudi
+    meseVoce = (t) => { if (!$('pvMa') || !$('pvMt')) return; const v = pvLeggiMese(t), sc = x => String(x).replace('.', ','); $('pvMt').textContent = '«' + t + '»';
+      if (v.km !== null && $('pvMk')) $('pvMk').value = kmPunti(v.km); if (v.carta !== null) $('pvMa').value = sc(v.carta); if (v.contanti !== null) $('pvMn').value = sc(v.contanti); vedi(); };
+    $('pvMmic').onclick = () => { try { toggleHudSpeechRecognition('mese'); } catch (e) {} }; $('pvMdetta').oninput = () => meseVoce($('pvMdetta').value);
+    if ($('pvMs')) $('pvMs').onclick = () => { $('pvMa').value = soldi(P.rifEur); $('pvMn').value = ''; vedi(); };
+    $('pvM0').onclick = () => { if (vecchio) { paginaSpesa(P.a.slice(0, 4)); return; } pvMesi.rimanda = getIso(new Date(Date.now() + 7 * 864e5)); pvMesiSalva(); indietro(); setTimeout(() => { try { showHudToast('Te lo ricordo tra una settimana'); } catch (e) {} }, 350); };
+    $('pvM1').onclick = () => {
+      if ($('pvM1').disabled) return; const x = vedi(), prima = JSON.stringify(pvMesi);
+      if (vecchio) Object.assign(vecchio, { kmFin: x.kmFin, carta: x.carta, contanti: x.contanti, eur: x.eur, corretto: new Date().toISOString() });
+      else pvMesi.chiusi.push({ id: 'm_' + Date.now(), da: P.da, a: P.a, kmIni: P.kmIni, kmFin: x.kmFin, carta: x.carta, contanti: x.contanti, eur: x.eur, rif: P.rif, rifEur: +P.rifEur.toFixed(2), escl: P.escl, chiuso: new Date().toISOString() });
+      pvMesi.rimanda = ''; if (!pvMesiSalva()) { pvMesi = pvMesiPulisci(JSON.parse(prima)); avviso('Memoria piena: mese non salvato'); return; }
+      salva(); if (vecchio) { avviso('Mese corretto ✓'); paginaSpesa(P.a.slice(0, 4)); } else paginaChiuso(pvMesi.chiusi[pvMesi.chiusi.length - 1]);
+    };
+    if ($('pvMr')) $('pvMr').onclick = () => { const k = pvMesi.chiusi.indexOf(vecchio), copia = vecchio; pvMesi.chiusi.splice(k, 1); pvMesiSalva(); salva(); paginaSpesa(P.a.slice(0, 4));
+      avviso('Mese riaperto', () => { if (pvMesi.chiusi.some(m => m.da <= copia.a && m.a >= copia.da)) return; pvMesi.chiusi.push(copia); pvMesiSalva(); salva(); paginaSpesa(P.a.slice(0, 4)); avviso('Mese richiuso ✓'); }); };
+  }
+  // --- mese chiuso: subito la proposta della copia di riserva
+  const salvaCopia = async () => { if ((await exportHudBackupJson()) === false) avviso('Copia non riuscita'); else avviso('Copia salvata nei Download ✓'); };
+  function paginaChiuso(m) {
+    const c = costoM(m), D = apriSolo(testaM(maiu(nomeP(m.da, m.a)) + (m.da === m.a ? ' è chiuso' : ' sono chiusi'), 'Il totale resta salvato anche se cancelli i rifornimenti', C_MES) + `<div class="corpo" style="--c:${C_MES}">
+      <div class="scad fin"><small>COSTO REALE</small><b class="gr">${c ? duec(c) + ' € <span>ogni 100 km</span>' : '—'}</b><div class="q" style="margin:0">${kmPunti(m.kmFin - m.kmIni)} km · ${euro(m.eur)} di carburante</div></div>
+      <div class="tit-m">Ultimo passo: la copia di riserva</div>
+      <div class="nota-det" style="color:#c3cfdd">I dati stanno solo in questo telefono. La copia è un file nei Download con rifornimenti, mesi chiusi, scadenze e gomme. Spostala anche fuori dal telefono.<br><br>Le foto e i PDF dei documenti non sono compresi: conserva gli originali.</div></div>
+      <div class="azioni"><button type="button" class="no neutro" id="pvM0">Non ora</button><button type="button" class="si" id="pvM1">Salva la copia</button></div>`);
+    $('pvM0').onclick = () => paginaSpesa(m.a.slice(0, 4)); $('pvM1').onclick = async () => { await salvaCopia(); paginaSpesa(m.a.slice(0, 4)); };
+  }
+  // --- spesa: mese per mese, anno per anno
+  function paginaSpesa(anno) {
+    const P = periodo(), ora = oggiIso().slice(0, 7), fuori = HUD_REFUELS.filter(r => /^\d{4}-\d\d/.test(r.date || '') && !pvMeseChiuso(r.date));
+    const Q = {}, q = (ym) => Q[ym] = Q[ym] || { eur: 0, tipo: '' };   // quota di ogni mese
+    pvMesi.chiusi.forEach(m => { const L = ymTra(m.da, m.a); L.forEach(ym => { const x = q(ym); x.eur += m.eur / L.length; x.tipo = L.length > 1 ? 'unito' : 'chiuso'; }); });
+    fuori.forEach(r => { const x = q(r.date.slice(0, 7)); x.eur += Number(r.eur || 0); x.tipo = 'aperto'; });
+    const anni = [...new Set(Object.keys(Q).map(k => k.slice(0, 4)).concat(ora.slice(0, 4)))].sort(), sel = anni.includes(anno) ? anno : anni[anni.length - 1];
+    const mesi = Array.from({ length: 12 }, (_, i) => `${sel}-${String(i + 1).padStart(2, '0')}`), pieni = mesi.filter(k => Q[k]), max = Math.max(1, ...pieni.map(k => Q[k].eur)), tot = pieni.reduce((s, k) => s + Q[k].eur, 0);
+    let kC = 0, eC = 0, eM = 0, nM = 0; pvMesi.chiusi.forEach(m => { const L = ymTra(m.da, m.a), k = L.filter(x => x.startsWith(sel)).length / L.length; kC += (m.kmFin - m.kmIni) * k; eC += (m.eur - m.escl) * k; eM += m.eur * k; nM += L.length * k; });
+    const righe = pvMesi.chiusi.filter(m => m.a.startsWith(sel) || m.da.startsWith(sel)).map(m => { const c = costoM(m), n = ymTra(m.da, m.a).length; return { k: m.a, h: `<button type="button" class="rata" data-mese="${esc(m.id)}"><span>${maiu(nomeP(m.da, m.a))}<em>${kmPunti(m.kmFin - m.kmIni)} km${n > 1 ? ' · un solo riepilogo' : ''}</em></span><span>${euro(m.eur)}<em class="ok">${c ? duec(c) + ' €/100 km' : 'chiuso'}</em></span></button>` }; });
+    pieni.filter(k => Q[k].tipo === 'aperto').forEach(k => { const n = fuori.filter(r => r.date.startsWith(k)).length; righe.push({ k, h: `<div class="rata ferma"><span>${maiu(nomeM(k))}<em>${n} ${n === 1 ? 'rifornimento segnato' : 'rifornimenti segnati'}</em></span><span>${euro(Q[k].eur)}<em class="aperto">${k === ora ? 'in corso' : 'da chiudere'}</em></span></div>` }); });
+    righe.sort((a, b) => a.k < b.k ? 1 : -1);
+    const uniti = pieni.some(k => Q[k].tipo === 'unito'), cop = pvMesi.copia;
+    const D = apriSolo(testaM('Spesa carburante', 'Mese per mese, anno per anno', C_SPE) + `<div class="corpo" style="--c:${C_SPE}">
+      <div class="scad fin"><small>${sel}${pieni.length ? ' · ' + nomeP(pieni[0], pieni[pieni.length - 1]).replace(/ e /, '-').toUpperCase() : ''}</small><b class="gr">${euro(tot)}</b>
+        <div class="q" style="margin:0">${kC > 0 && eC > 0 ? `Mesi chiusi: ${duec(eC / kC * 100)} € ogni 100 km${nM >= 2 ? `<br>In media ${euro(eM / nM)} al mese` : ''}` : pieni.length ? 'Somma dei rifornimenti segnati' : 'Nessuna spesa in questo anno'}</div></div>
+      ${segnalibri(anni, sel, 'data-anno')}
+      <div class="graf" role="img" aria-label="Spesa per mese">${mesi.map(k => { const x = Q[k]; return `<div class="cb ${x ? x.tipo : 'no'}"><u style="height:${x ? Math.max(4, Math.round(x.eur / max * 84)) : 3}px"></u><s>${nomeM(k).charAt(0).toUpperCase()}</s></div>`; }).join('')}</div>
+      ${righe.map(r => r.h).join('') || '<div class="nota-det">Qui compariranno i tuoi mesi.</div>'}
+      ${uniti ? '<div class="nota-det">Le colonne a righe sono mesi chiusi insieme: la spesa è divisa in parti uguali.</div>' : ''}
+      <div class="nota-det">${P && !P.pronto ? `${maiu(nomeM(ora))} si chiude dal 1° ${nomeM(ymPiu(ora, 1))}. ` : ''}${cop ? 'Ultima copia di riserva: ' + dataEstesa(cop) + '.' : 'Non hai ancora salvato una copia di riserva.'}</div></div>
+      <div class="azioni">${P && P.pronto ? `<button type="button" class="no neutro" id="pvM0">Copia</button><button type="button" class="si" id="pvM1">Chiudi ${esc(nomeP(P.da, P.a))}</button>` : '<button type="button" class="si" id="pvM0">Salva la copia di riserva</button>'}</div>`);
+    D.querySelectorAll('[data-anno]').forEach(b => b.onclick = () => paginaSpesa(b.dataset.anno));
+    D.querySelectorAll('[data-mese]').forEach(b => b.onclick = () => paginaRiepilogo(b.dataset.mese));
+    $('pvM0').onclick = async () => { await salvaCopia(); paginaSpesa(sel); }; if ($('pvM1')) $('pvM1').onclick = () => paginaRiepilogo();
+  }
+  // --- tratto con troppi km: chiedo, non invento
+  function paginaTratto(id) {
+    const s = [...HUD_REFUELS].sort((a, b) => a.odo - b.odo), f = computeFullToFullGplMetrics(s), t = f.tratti.find(x => String(x.id) === String(id)), r = HUD_REFUELS.find(x => String(x.id) === String(id));
+    if (!t || !r) return; const c = '#fbbf24', solito = f.kmPerLiter ? Math.round(gplNetTankLiters * f.kmPerLiter / 10) * 10 : 0;
+    const D = apriSolo(testaM('Un controllo', 'Prima di calcolare la resa', c) + `<div class="corpo" style="--c:${c}">
+      <div class="scad fin"><small>DALL’ULTIMO PIENO DI GPL</small><b class="gr">${kmPunti(t.km)} <span>km</span></b><div class="q" style="margin:0">${solito ? `Con un pieno di solito ne fai circa ${kmPunti(solito)}` : `Sono tanti per ${String(+t.litri.toFixed(1)).replace('.', ',')} litri di GPL`}</div></div>
+      <div class="dom">Hai saltato qualche rifornimento?</div>
+      <button type="button" class="scelta ${r.tratto === 'salto' ? 'su' : ''}" data-tr="salto"><b>Sì, non li ho segnati</b><span>Si riparte da questo pieno. Il tratto vecchio non entra né nella resa né nel costo.</span></button>
+      <button type="button" class="scelta ${r.tratto === 'benzina' ? 'su' : ''}" data-tr="benzina"><b>No, ho viaggiato anche a benzina</b><span>Il tratto non entra nella resa GPL. Nel costo entra solo se hai segnato anche la benzina.</span></button>
+      <button type="button" class="scelta" id="pvTk"><b>I km sono sbagliati</b><span>Correggi il numero del cruscotto.</span></button>
+      <div class="campo" id="pvTb" style="display:none"><label for="pvTi">KM DEL CRUSCOTTO</label><input id="pvTi" type="text" inputmode="numeric" value="${kmPunti(r.odo)}"></div>
+      <div class="riga-d" style="margin-top:14px"><span>Senza questa domanda<small>${kmPunti(t.km)} km ÷ ${String(+t.litri.toFixed(1)).replace('.', ',')} litri</small></span><b class="falso">${t.resa.toFixed(1).replace('.', ',')} km/l<small>valore falso</small></b></div>
+      <div class="nota-det" style="color:#c3cfdd">Finché non rispondi, questo tratto resta fuori dai conti.</div></div>
+      <div class="azioni"><button type="button" class="no neutro" id="pvM0">Più tardi</button><button type="button" class="si" id="pvM1" style="display:none">Salva i km</button></div>`);
+    $('pvM0').onclick = indietro;
+    D.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => { r.tratto = b.dataset.tr; salva(); indietro(); setTimeout(() => { try { showHudToast(r.tratto === 'salto' ? 'Si riparte da questo pieno ✓' : 'Tratto escluso dalla resa GPL ✓'); } catch (e) {} }, 350); });
+    $('pvTk').onclick = () => { $('pvTb').style.display = ''; $('pvM1').style.display = ''; $('pvTi').focus(); };
+    $('pvM1').onclick = () => { const k = soloKm($('pvTi').value); if (!k) return; if (k <= t.da) { avviso(`Devono essere più di ${kmPunti(t.da)} km`); return; } r.odo = k; delete r.tratto; salva();
+      const y = computeFullToFullGplMetrics([...HUD_REFUELS].sort((a, b) => a.odo - b.odo)).tratti.find(x => x.id === r.id); if (y && y.stato === 'dubbio') { paginaTratto(r.id); avviso('Km corretti, ma sono ancora tanti'); } else { indietro(); setTimeout(() => { try { showHudToast('Km corretti ✓'); } catch (e) {} }, 350); } };
+  }
+  // scheda in sosta: dal primo giorno del mese finche' non lo chiudi o lo rimandi
+  window.pvMeseSosta = () => {
+    const P = periodo(); if (!P || !P.pronto || (pvMesi.rimanda && oggiIso() < pvMesi.rimanda)) return null;
+    return { t: 'Riepilogo', d: nomeP(P.da, P.a) + ' · km e spesa', n: '2', u: 'numeri da scrivere', p: 0, g: 'linear-gradient(140deg,#0d9488,#134e4a)', fn: 'pvMeseApri', ord: -500,
+      i: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>' };
+  };
+  window.pvMeseApri = () => paginaRiepilogo();
+  window.pvSpesaApri = () => { try { closeHudSheet(); } catch (e) {} paginaSpesa(); };
+  window.pvTrattoApri = (id) => { try { closeHudSheet(); } catch (e) {} paginaTratto(id); };
   // ---------- comandi pubblici ----------
   window.pvDocApri = (gi) => apriPannello(typeof gi === 'number' ? gi : null);
   window.pvDocFin = () => { apriPannello(6); dettaglioFin(); };
