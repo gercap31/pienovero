@@ -1662,6 +1662,10 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 #pvd .scad .q input{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.25);border-radius:9px;color:#fff;font:inherit;font-size:15px;padding:5px 8px;color-scheme:dark}
 #pvd .halo{top:calc(12px + env(safe-area-inset-top));bottom:calc(12px + env(safe-area-inset-bottom))}
 
+#pvd .r-doc{display:block;width:100%;text-align:left;font:inherit;font-size:14.5px;line-height:1.4;color:#dbe3ee;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:10px 12px;margin:0 0 8px;cursor:pointer}
+#pvd .r-doc strong{color:#ccfbf1}
+#pvd .r-doc small{display:block;font-size:13px;color:#a9b6c8;overflow-wrap:anywhere}
+
 /* ---- slot della sosta: blocchi 3D compatti (v2.5) ---- */
 #pv24 .slots{top:234px!important;height:146px;gap:12px;padding:2px 16px 10px}
 #pv24 .slot{width:176px;height:134px;border-radius:22px;padding:11px 12px;isolation:isolate;background:var(--g)!important;
@@ -2497,7 +2501,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return `${y}-${m}-${day}`;
     }
 
-    const HUD_APP_VERSION = '2.5.0';
+    const HUD_APP_VERSION = '2.5.1';
 
     // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
     let hudGpsKmSince = 0;
@@ -5289,7 +5293,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     // Guida rapida: testi separati dal codice dell'interfaccia, per sezioni e con versione.
     // Sono la base da cui si potra' ricavare un manuale completo.
     const HUD_GUIDA = {
-      versione: '2.5.0',
+      versione: '2.5.1',
       sezioni: [
         { titolo: 'Le cinque sfere', voci: [
           'DOCUMENTI (Contratti): i fascicoli e le scadenze di polizza, bollo, garanzia e revisione. Accanto, il numero di fascicoli.',
@@ -8007,10 +8011,31 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     return { gi: c[1], v };
   }
   const datoDi = (c, re) => { const e = Object.values(c.dati || {}).find(x => re.test(x.etichetta || '') && x.v); return e ? e : null; };
+  // «quali documenti ho»: elenco di tutto ciò che è stato caricato, con quello che il telefono ha capito (senza IA)
+  const Q_ELENCO = /\b(elenc\w*|quali|quanti|mostra\w*|vedi|lista|fammi vedere|dimmi)\b.*\b(documenti|documento|file)\b|\b(documenti|file) (\w+ )?(caricat|lett|inserit|ingerit|present|salvat|hai|ho\b|ci sono)|\b(cosa|che cosa) (hai|ho) (letto|caricato|inserito|capito|ingerito)/;
+  const Q_NON_ELENCO = /scad|copr|franchig|quanto |massimal|clausol|cosa dice|prevede/;
+  function elencoDocumenti(q) {
+    const cat = CATS_Q.find(([re]) => re.test(q));
+    const L = docs.filter(d => !cat || gruppoCat((d.analisi && d.analisi.categoria) || 'altro') === cat[1]);
+    if (!L.length) return { vuota: true, tit: cat ? 'Nessun documento ' + GRUPPI[cat[1]].t : 'Nessun documento caricato', righe: ['Caricali con «Carica documenti»: li leggo sul telefono.'], fonte: '' };
+    const daConf = L.filter(d => d.stato !== 'confermato').length;
+    const righe = L.map(d => {
+      const k = (d.analisi && d.analisi.categoria) || 'altro', tipo = (CAT[k] || CAT.altro).titolo;
+      const campi = (d.analisi && d.analisi.campi) || {};
+      const v = (f) => d.stato === 'confermato' && d.dati ? (d.dati[f] || '') : (campi[f] ? String(campi[f].v) : '');
+      const capito = [v('ente') && esc(v('ente')), v('numero') && 'n. ' + esc(v('numero')), v('targa') && 'targa ' + esc(v('targa')),
+        v('scadenza') && 'scade il ' + esc(dataIt(v('scadenza'))), v('importo') && esc(v('importo')) + ' €'].filter(Boolean).join(' · ');
+      const stato = d.errore ? '<span style="color:var(--rosso)">non letto</span>' : d.stato === 'confermato' ? 'confermato' : '<span style="color:#fbbf24">da confermare</span>';
+      return `<button type="button" class="r-doc" data-doc="${esc(d.id)}"><strong>${esc(tipo)}</strong> · ${stato}<small>${esc(d.nome)}</small>${capito ? '<small>' + capito + '</small>' : ''}</button>`;
+    });
+    return { tit: L.length === 1 ? '1 documento caricato' : L.length + ' documenti caricati', righe, elenco: true,
+      fonte: daConf ? daConf + ' da confermare (dati ancora da controllare)' : 'tutti confermati' };
+  }
   function rispondi(qq) {
     const q = normQ(qq);
+    if (Q_ELENCO.test(q) && !Q_NON_ELENCO.test(q)) return elencoDocumenti(q);
     if (/copr|copertur|franchig|cristall|furto|incendi|atmosfer|kasko|massimal|rivalsa|clausol|condizion|cosa dice|prevede/.test(q)) return { contenuto: true };
-    if (/cosa scade|prossim|in scadenza|scadenze/.test(q)) {
+    if (/cosa scade|prossim|in scadenza|scadenze|(quali|che) (documenti|cose) .*scad|cosa sta scadendo/.test(q)) {
       const L = hudContracts.map(c => ({ c, d: gg(c.expiry) })).filter(o => o.d != null && o.d <= 400).sort((a, b) => a.d - b.d);
       if (!L.length) return { tit: 'Niente in scadenza nei prossimi mesi', righe: [], fonte: 'Tutti i fascicoli' };
       return { tit: L.some(o => o.d < 0) ? 'C\'è qualcosa di già scaduto' : 'Ecco cosa scade per primo',
@@ -8057,10 +8082,14 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     Ri.className = 'risposta' + (r.zotac ? ' zotac' : '') + (r.vuota ? ' vuota' : '');
     Ri.innerHTML = `<div class="r-dom"><q>${esc(q)}</q>${r.vuota ? '' : `<span class="r-chip">${r.zotac ? 'ZOTAC' : 'SUL TELEFONO'}</span>`}</div>
       <div class="r-testa"><h3 class="r-tit">${esc(r.tit)}</h3><button type="button" class="r-x" id="pvdRX" aria-label="Chiudi risposta">✕</button></div>
-      <div class="r-righe">${r.righe.map(p => '<p>' + p + '</p>').join('')}</div>${r.cit ? `<div class="r-cit">«${esc(r.cit)}»</div>` : ''}
-      ${r.fonte ? `<div class="r-piede"><span>Fonte: <b>${esc(r.fonte)}</b></span>${r.id ? '<button type="button" id="pvdRApri">Apri</button>' : ''}</div>` : ''}`;
+      <div class="r-righe">${r.righe.map(p => r.elenco ? p : '<p>' + p + '</p>').join('')}</div>${r.cit ? `<div class="r-cit">«${esc(r.cit)}»</div>` : ''}
+      ${r.fonte ? `<div class="r-piede"><span>${r.elenco ? '' : 'Fonte: '}<b>${esc(r.fonte)}</b></span>${r.id ? '<button type="button" id="pvdRApri">Apri</button>' : ''}</div>` : ''}`;
     requestAnimationFrame(() => Ri.classList.add('su'));
     $('pvdRX').onclick = () => Ri.classList.remove('su');
+    Ri.querySelectorAll('[data-doc]').forEach(b => b.onclick = () => {
+      const d = docs.find(x => x.id === b.dataset.doc); if (!d) return; Ri.classList.remove('su');
+      if (d.stato === 'confermato' && d.contratto) dettaglioFascicolo(d.contratto); else dettaglioProposta(d.id);
+    });
     if ($('pvdRApri')) $('pvdRApri').onclick = () => { Ri.classList.remove('su'); dettaglioFascicolo(r.id); };
   }
 
