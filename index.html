@@ -1872,6 +1872,19 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 #pv24.mappa #pvBordo{opacity:0}
 .pv-matita{color:#5eead4!important;background:rgba(45,212,191,.12)!important;border-color:rgba(45,212,191,.4)!important}
 </style>
+<style>/* v2.8.1: il quadro occupa tutta la larghezza. --g = quanto manca in altezza: si toglie cielo, non larghezza */
+#pv24{--g:0px;--k:1}
+#pv24 #scala,#pv24 .tel{height:calc(915px - var(--g))}
+#pv24 .cornice{height:calc(754px - var(--g))}
+#pv24 .sfondoV{inset:auto;left:0;top:calc(-1*var(--g));height:calc(100% + var(--g))}
+#pv24 .orizz,#pv24 .bordi{top:calc(-1*var(--g))}
+#pv24 .orizz{bottom:0}
+/* il paesaggio scende un poco (fino al 10%), cosi' l'isolotto resta visibile sotto la fascia gialla */
+#pv24 .sfondoV,#pv24 .orizz,#pv24 .bordi,#pv24 .asfalto3d,#pv24 .sosta .asfalto3d{transform:scaleY(var(--k));transform-origin:50% 100%}
+#pv24 .tastoMappa{top:calc(372px - var(--g)*.62)}
+#pv24 .sostaPan{top:calc(360px - max(0px,var(--g) - 12px));background:linear-gradient(180deg,rgba(9,14,21,0) 0,rgba(9,14,21,.3) 38px,rgba(9,14,21,.88) 74px,rgba(9,14,21,.94) 100%)}
+#pv24 .car2{top:calc(438px - max(0px,var(--g) - 12px))!important}
+</style>
 </head>
 <body>
   <div class="hud-shell" id="hudAppShell">
@@ -2674,7 +2687,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return `${y}-${m}-${day}`;
     }
 
-    const HUD_APP_VERSION = '2.8.0';
+    const HUD_APP_VERSION = '2.8.1';
 
     // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
     let hudGpsKmSince = 0;
@@ -5621,7 +5634,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     // Guida rapida: testi separati dal codice dell'interfaccia, per sezioni e con versione.
     // Sono la base da cui si potra' ricavare un manuale completo.
     const HUD_GUIDA = {
-      versione: '2.8.0',
+      versione: '2.8.1',
       sezioni: [
         { titolo: 'Le cinque sfere', voci: [
           'DOCUMENTI (Contratti): i fascicoli e le scadenze di polizza, bollo, garanzia e revisione. Accanto, il numero di fascicoli.',
@@ -7449,11 +7462,14 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   const tel = $('tel');
 
   // --- scala: il disegno e' 412 x 915 e si adatta allo schermo
+  const PV_LARGO = 404, PV_MAXG = 126;
   function adatta() {
     const vv = window.visualViewport;
     const W = Math.min(innerWidth, vv ? vv.width : innerWidth, screen.width || innerWidth);
     const H = Math.min(innerHeight, vv ? vv.height : innerHeight, screen.height || innerHeight);
-    const s = Math.min(W / 412, H / 915);
+    // prima la larghezza; quello che manca in altezza (barre di Android) si toglie dal cielo, fino a PV_MAXG
+    const g = Math.max(0, Math.min(PV_MAXG, 915 - H / (W / PV_LARGO))), s = Math.min(W / PV_LARGO, H / (915 - g));
+    root.style.setProperty('--g', g.toFixed(1) + 'px'); root.style.setProperty('--k', (1 - g * .0008).toFixed(4));
     $('scala').style.transform = `translate(-50%,-50%) scale(${s})`;
   }
   addEventListener('resize', adatta); if (window.visualViewport) visualViewport.addEventListener('resize', adatta); adatta();
