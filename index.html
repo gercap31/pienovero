@@ -1865,6 +1865,13 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 #pvd input.dettata.hidden{display:none}
 #hudToastBox{z-index:70}
 </style>
+<style>
+/* v2.8: il paesaggio, sfumato, arriva fino ai bordi dello schermo */
+#pvBordo{position:absolute;inset:-14px;pointer-events:none;background:linear-gradient(180deg,rgba(6,10,16,.86) 0%,rgba(6,10,16,.62) 34%,rgba(6,10,16,.42) 52%,rgba(6,10,16,.6) 78%,rgba(6,10,16,.88) 100%),url(data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAACQCQCdASowAFsAPpU+l0glo6IhMd5qALASiWcAwggt38cTnZ9KLpMNkgTajGL30LE+F+5Hbq+xUHWaQ+VHGF5fA4ORzT09b0sijAcVVbEzLfqOe/cgAP7wFvrvjVaKjxs9iL51xxjHUYIjL+0zKnD8lQtHEtE5XCMTm1muDFAWV+FDPs/JsmF9q85UcoKlllehNDXFEtE2ozfToHIjvYn8mApYW9DG2bPYx2TWGhPu9Ga+1XWOuwZDNGwntopsQNksbVxGuWacp3Ae32BE8yH+ps5k+hAfB5mQCZS6auhMWkAA) 50% 50%/cover no-repeat;transition:opacity .5s}
+#pv24:not(.mappa) .tel{background:none}
+#pv24.mappa #pvBordo{opacity:0}
+.pv-matita{color:#5eead4!important;background:rgba(45,212,191,.12)!important;border-color:rgba(45,212,191,.4)!important}
+</style>
 </head>
 <body>
   <div class="hud-shell" id="hudAppShell">
@@ -2222,7 +2229,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     <!-- DOCK INFERIORE (+ GPL | VOCE | + Benzina) -->
     
 <!-- ===== PienoVero v2.4: schermata guida/sosta ===== -->
-<div id="pv24"><div id="scala"><div class="tel guida" id="tel">
+<div id="pv24"><div id="pvBordo" aria-hidden="true"></div><div id="scala"><div class="tel guida" id="tel">
   <div class="perla">
     <div class="pill" id="pill" onclick="pv24Pill()"><i></i><span id="pillT">GUIDA</span><em class="gps off" id="gpsDot" title="GPS"></em></div><div class="btdot off" id="btDot" title="Bluetooth OBD"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg></div>
     <div class="mid tm"><span><small>TOP</small><b id="vTop">—</b></span><span class="sep"></span><span><small>MED</small><b id="vMed">—</b></span><u>km/h</u></div>
@@ -2667,7 +2674,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return `${y}-${m}-${day}`;
     }
 
-    const HUD_APP_VERSION = '2.7.0';
+    const HUD_APP_VERSION = '2.8.0';
 
     // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
     let hudGpsKmSince = 0;
@@ -2699,6 +2706,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     function coronaColore(sett, f) {
       return sett < 2 ? coronaMix(CORONA_COL[sett], CORONA_COL[sett + 1], Math.max(0, Math.min(1, f)) * 0.35) : CORONA_COL[2];
     }
+    // giorni di calendario: da mezzanotte a mezzanotte, uguali al mattino e alla sera
+    function pvGiorniA(d) { const a = new Date(d), b = new Date(); a.setHours(0, 0, 0, 0); b.setHours(0, 0, 0, 0); return Math.round((a - b) / 864e5); }
     function dataScadenzaServizio(sv) {
       if (!sv || !sv.fromDate) return null;
       const d = new Date(sv.fromDate + 'T12:00:00');
@@ -2722,7 +2731,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       let remGg = null, fT = null;
       if (dDue) {
         const mesi = Number(sv.intervalMonths) > 0 ? Number(sv.intervalMonths) : 12;
-        remGg = Math.ceil((dDue - Date.now()) / 86400000);
+        remGg = pvGiorniA(dDue);
         fT = 1 - remGg / (mesi * 30.44);
       }
       const usaTempo = fT != null && (fKm == null || fT > fKm);
@@ -2973,6 +2982,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return base;
     }
 
+    let pvMemAvviso = 0;
     function saveHudPersistentState() {
       try {
         horizontalLogoLayout = normalizeHorizontalLogoLayout(horizontalLogoLayout);
@@ -2995,7 +3005,12 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
           updatedAt: Date.now()
         };
         localStorage.setItem(STORAGE_KEY_HUD, JSON.stringify(payload));
-      } catch (e) {}
+        pvViaggioSalva(false);
+        return true;
+      } catch (e) {
+        if (Date.now() - pvMemAvviso > 30000) { pvMemAvviso = Date.now(); try { showHudToast('Memoria piena: modifiche NON salvate'); } catch (x) {} }
+        return false;
+      }
     }
 
     function loadHudPersistentState() {
@@ -3004,7 +3019,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         if (!raw) return;
         const data = JSON.parse(raw);
         if (Array.isArray(data.refuels)) {
-          HUD_REFUELS = data.refuels.map(r => Object.assign({ fullTank: true, ecoMode: true }, r));
+          HUD_REFUELS = data.refuels.map(r => Object.assign({ fullTank: true, ecoMode: true }, r)); pvOrdinaRif();
         }
         if (data.parking && data.parking.label) hudParking = data.parking;
         if (typeof data.ecoMode === 'boolean') hudEcoMode = data.ecoMode;
@@ -3745,66 +3760,118 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       rfOrdine.push(campo);
     }
 
+    /* ===== v2.8: controlli sui km, data e correzione dei rifornimenti ===== */
+    let rfModId = null, rfEco = true, rfOdoAttesa = '';
+    const PV_KM_SALTO = 2000;   // oltre questi km dall'ultimo rifornimento chiedo conferma
+    const pvKm = n => Number(n || 0).toLocaleString('it-IT', { useGrouping: 'always' });
+    const pvData = d => /^\d{4}-\d\d-\d\d$/.test(d || '') ? d.split('-').reverse().join('/') : '—';
+    // dal piu' recente al piu' vecchio: lo Storico e l'ultimo prezzo contano su questo ordine
+    function pvOrdinaRif() {
+      HUD_REFUELS.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (Number(b.odo) || 0) - (Number(a.odo) || 0) || (Number(b.id) || 0) - (Number(a.id) || 0));
+    }
+    const rfDataScelta = () => { const v = document.getElementById('rfInData')?.value || ''; return /^\d{4}-\d\d-\d\d$/.test(v) ? v : getLocalDateIso(); };
+    // tra quali km deve stare un rifornimento fatto in quella data
+    function pvLimitiKm(data, modId) {
+      const mio = modId != null ? HUD_REFUELS.find(r => String(r.id) === String(modId)) : null, m = data.slice(0, 7);
+      const R = HUD_REFUELS.filter(r => r !== mio), o = r => Number(r.odo) || 0, dopoStessoGiorno = r => !!mio && r.date === data && o(r) > o(mio);
+      const min = Math.max(0, ...R.filter(r => (r.date || '') <= data && !dopoStessoGiorno(r)).map(o), ...pvMesi.chiusi.filter(x => x.a < m).map(x => x.kmFin));
+      const su = [...R.filter(r => (r.date || '') > data || dopoStessoGiorno(r)).map(o), ...pvMesi.chiusi.filter(x => x.a >= m).map(x => x.da > m ? x.kmIni : x.kmFin)].filter(x => x > 0);
+      return { min, max: su.length ? Math.min(...su) : null };
+    }
+    function pvControllaKm(odo) {
+      if (!(odo > 0)) return null;
+      const d = rfDataScelta(), L = pvLimitiKm(d, rfModId), oggi = d === getLocalDateIso();
+      if (L.min > 0 && odo < L.min) return { t: 'basso', min: L.min, btn: 'Km inferiori',
+        h: `<b>KM INFERIORI</b> ${oggi ? 'all\'ultimo rifornimento' : 'al rifornimento precedente'}: <b>${pvKm(odo)} km</b> invece di almeno <b>${pvKm(L.min)} km</b> (−${pvKm(L.min - odo)}). Controlla il contachilometri.` };
+      if (L.max && odo > L.max) return { t: 'alto', min: L.min, btn: 'Km superiori',
+        h: `<b>KM TROPPO ALTI</b> per il ${pvData(d)}: <b>${pvKm(odo)} km</b>, ma dopo quella data ne risultano <b>${pvKm(L.max)}</b>. Controlla km e data.` };
+      if (!L.max && L.min > 0 && odo - L.min > PV_KM_SALTO) return { t: 'salto', min: L.min, btn: 'Sono tanti km',
+        h: `<b>+${pvKm(odo - L.min)} KM</b> dall'ultimo dato (${pvKm(L.min)} km). C'è una cifra in più?` };
+      if (rfModId == null && L.min > 0 && odo === L.min && (HUD_REFUELS.some(r => Number(r.odo) === odo && r.type === hudRefuelSelectedType) || !HUD_REFUELS.some(r => Number(r.odo) === odo && r.date === d))) return { t: 'uguale', min: L.min, btn: 'Km non cambiati',
+        h: `<b>KM NON AGGIORNATI</b>: sono ancora <b>${pvKm(odo)}</b>, come l'ultima volta. Guarda il cruscotto.` };
+      return null;
+    }
+    function pvMostraAvvisoKm(c, odo) {
+      const odoInp = document.getElementById('rfInOdo'), warnBox = document.getElementById('rfOdoWarning'), warnText = document.getElementById('rfOdoWarningText'), usa = document.getElementById('rfUsaKm');
+      if (!odoInp || !warnBox || !warnText) return;
+      odoInp.classList.remove('border-slate-700', 'text-white'); odoInp.classList.add('rf-odo-errore');
+      warnText.innerHTML = c.h;
+      if (usa) { usa.style.display = c.t === 'basso' ? '' : 'none'; usa.textContent = 'Usa ' + pvKm(c.min); }
+      const firma = c.t + odo, nuovo = warnBox.classList.contains('hidden') || rfOdoAvvisoVisto !== firma;
+      warnBox.classList.remove('hidden');
+      if (nuovo) {
+        rfOdoAvvisoVisto = firma;
+        warnBox.classList.remove('rf-allarme'); void warnBox.offsetWidth; warnBox.classList.add('rf-allarme');
+        try { if (navigator.vibrate) navigator.vibrate([160, 70, 160]); } catch (e) {}
+        if (c.t === 'basso') showHudToast(`⚠ ${pvKm(odo)} km: meno dell'ultimo (${pvKm(c.min)} km)`);
+      }
+    }
+    const rfTestoSalva = () => rfModId != null ? 'Salva le correzioni' : 'Registra Rifornimento';
+
+    // la conferma vale solo per i km e la data che hai visto: se li cambi, il pulsante torna normale
+    const pvFirmaKm = (odo) => [odo, rfDataScelta(), hudRefuelSelectedType].join('|');
+    function pvBottoneNormale(odo) {
+      const saveBtn = document.getElementById('rfSaveBtn');
+      if (!saveBtn || !saveBtn.dataset.forza || saveBtn.dataset.forza === pvFirmaKm(odo)) return;
+      saveBtn.dataset.forza = '';
+      saveBtn.textContent = rfTestoSalva();
+      saveBtn.className = 'w-full py-3 rounded-2xl bg-gradient-to-r from-[#00A8A8] to-[#25606E] text-white font-bold text-sm shadow-lg active:scale-95 transition';
+      saveBtn.onclick = () => saveHudRefuelEntry(false);
+    }
+
     function validateHudRefuelOdo(announceVoice = false, forza = false) {
-      const odoInp = document.getElementById('rfInOdo');
-      const warnBox = document.getElementById('rfOdoWarning');
-      const warnText = document.getElementById('rfOdoWarningText');
-      if (!odoInp || !warnBox || !warnText) return true;
-
-      const testo = String(odoInp.value || '');
-      const enteredOdo = parseInt(testo, 10);
-      const lastOdo = getLatestOdometerKm();
+      const odoInp = document.getElementById('rfInOdo'), warnBox = document.getElementById('rfOdoWarning');
+      if (!odoInp || !warnBox) return true;
+      const testo = String(odoInp.value || ''), odo = parseInt(testo, 10), c = pvControllaKm(odo);
+      pvBottoneNormale(odo);
       // mentre scrivi a mano aspetto tutte le cifre; dalla voce, dal campo lasciato o dal salvataggio l'allarme è immediato
-      const cifreComplete = testo.length >= String(lastOdo).length;
-
-      if (lastOdo > 0 && Number.isFinite(enteredOdo) && enteredOdo > 0 && enteredOdo < lastOdo && (forza || announceVoice || cifreComplete)) {
-        const diff = lastOdo - enteredOdo;
-        odoInp.classList.remove('border-slate-700', 'text-white');
-        odoInp.classList.add('rf-odo-errore');
-        warnText.innerHTML = `<b>KM INFERIORI</b> all'ultimo rifornimento: <b>${enteredOdo.toLocaleString('it-IT')} km</b> invece di almeno <b>${lastOdo.toLocaleString('it-IT')} km</b> (−${diff.toLocaleString('it-IT')}). Controlla il contachilometri.`;
-        const nuovo = warnBox.classList.contains('hidden') || rfOdoAvvisoVisto !== String(enteredOdo);
-        warnBox.classList.remove('hidden');
-        if (nuovo) {
-          rfOdoAvvisoVisto = String(enteredOdo);
-          warnBox.classList.remove('rf-allarme');
-          void warnBox.offsetWidth;
-          warnBox.classList.add('rf-allarme');
-          try { if (navigator.vibrate) navigator.vibrate([160, 70, 160]); } catch (e) {}
-          showHudToast(`⚠ ${enteredOdo.toLocaleString('it-IT')} km: meno dell'ultimo (${lastOdo.toLocaleString('it-IT')} km)`);
-        }
-
+      const subito = forza || announceVoice || (c && testo.length >= String(c.min || '').length);
+      if (c && c.t !== 'uguale' && subito) {
+        pvMostraAvvisoKm(c, odo);
         if (announceVoice && 'speechSynthesis' in window) {
           try {
             window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(`Attenzione, chilometraggio ${enteredOdo} inferiore all'ultimo registrato di ${lastOdo} chilometri`);
-            utter.lang = 'it-IT';
-            utter.rate = 1.05;
-            window.speechSynthesis.speak(utter);
+            const utter = new SpeechSynthesisUtterance(c.t === 'basso' ? `Attenzione, chilometraggio ${odo} inferiore all'ultimo registrato di ${c.min} chilometri` : `Attenzione, controlla il chilometraggio: ${odo}`);
+            utter.lang = 'it-IT'; utter.rate = 1.05; window.speechSynthesis.speak(utter);
           } catch (e) {}
         }
         return false;
       }
-
       odoInp.classList.remove('rf-odo-errore');
       if (!odoInp.classList.contains('text-white')) odoInp.classList.add('text-white');
       odoInp.classList.add('border-slate-700');
+      if (c && document.getElementById('rfSaveBtn')?.dataset.forza) return true;   // sto aspettando la tua conferma: l'avviso resta
       warnBox.classList.add('hidden');
       rfOdoAvvisoVisto = '';
-      // se prima era comparso «Conferma comunque», il pulsante torna normale
-      const saveBtn = document.getElementById('rfSaveBtn');
-      if (saveBtn && saveBtn.dataset.forza === '1') {
-        saveBtn.dataset.forza = '';
-        saveBtn.textContent = 'Registra Rifornimento';
-        saveBtn.className = 'w-full py-3 rounded-2xl bg-gradient-to-r from-[#00A8A8] to-[#25606E] text-white font-bold text-sm shadow-lg active:scale-95 transition';
-        saveBtn.onclick = () => saveHudRefuelEntry(false);
-      }
       return true;
+    }
+
+    function pvDataCambiata() {
+      const o = document.getElementById('rfInOdo'), n = document.getElementById('rfDataNota'), d = rfDataScelta();
+      // i km proposti valgono per oggi: con una data passata li scrivi tu
+      if (o && rfModId == null) { if (d !== getLocalDateIso()) { if (o.value === rfOdoAttesa) o.value = ''; } else if (!o.value) o.value = rfOdoAttesa; }
+      if (n) { n.textContent = pvMeseChiuso(d) ? 'Quel mese è già chiuso: il suo totale non cambia. Se serve, correggilo da «Spesa».' : ''; n.classList.toggle('hidden', !n.textContent); }
+      validateHudRefuelOdo(false);
+    }
+    function pvRfTipo(t) {
+      hudRefuelSelectedType = t;
+      document.querySelectorAll('[data-rftipo]').forEach(b => { const su = b.dataset.rftipo === t; b.className = 'py-2 rounded-xl border font-bold text-xs transition ' + (su ? (t === 'GPL' ? 'bg-teal-700/80 border-teal-300/60 text-white' : 'bg-amber-700/80 border-amber-300/60 text-white') : 'bg-slate-900 border-slate-700 text-slate-400'); b.setAttribute('aria-pressed', su); });
+    }
+    function pvRfEco() { rfEco = !rfEco; const b = document.getElementById('rfEcoBtn'); if (b) { b.textContent = rfEco ? 'ECO ON' : 'ECO OFF'; b.setAttribute('aria-pressed', rfEco); } }
+
+    // avviso in basso con «Annulla»
+    function pvConAnnulla(testo, fn, ms) {
+      const box = document.getElementById('pvAnnulla'), btn = document.getElementById('pvAnnullaBtn');
+      if (!box || !btn) { showHudToast(testo); return; }
+      document.getElementById('pvAnnullaTxt').textContent = testo; box.classList.add('on'); clearTimeout(pvAnnullaT);
+      pvAnnullaT = setTimeout(() => box.classList.remove('on'), ms || 6000);
+      btn.onclick = () => { clearTimeout(pvAnnullaT); box.classList.remove('on'); fn(); };
     }
 
     function fixHudRefuelOdoToLatest() {
       const odoInp = document.getElementById('rfInOdo');
       if (!odoInp) return;
-      odoInp.value = String(getLatestOdometerKm());
+      odoInp.value = String(pvLimitiKm(rfDataScelta(), rfModId).min);
       validateHudRefuelOdo(false, true);
       showHudToast('Odometro riallineato all’ultimo valore ✓');
     }
@@ -3838,11 +3905,11 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       validateHudRefuelOdo(false);
     }
 
-    function saveHudRefuelEntry(forceLowerOdo = false) {
+    function saveHudRefuelEntry(forzaKm = false) {
       let eur = rfNum('rfInEur');
       let lit = rfNum('rfInLit');
       let ppl = rfNum('rfInPpl');
-      const odo = parseInt(String(document.getElementById('rfInOdo')?.value || ''), 10);
+      const odo = parseInt(String(document.getElementById('rfInOdo')?.value || ''), 10), data = rfDataScelta();
 
       if ([eur, lit, ppl].filter(Boolean).length < 2) {
         showHudToast('Inserisci almeno due tra importo (€), litri e prezzo/L');
@@ -3856,49 +3923,53 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         showHudToast('Inserisci i km totali del contachilometri');
         return;
       }
+      if (data > getLocalDateIso()) { showHudToast('La data è nel futuro: controllala'); return; }
 
-      const lastOdo = getLatestOdometerKm();
-      if (!forceLowerOdo && lastOdo > 0 && odo < lastOdo) {
-        validateHudRefuelOdo(true, true);
+      const c = pvControllaKm(odo);
+      if (c && forzaKm !== pvFirmaKm(odo)) {
+        if (c.t === 'basso') validateHudRefuelOdo(true, true);
+        pvMostraAvvisoKm(c, odo);
         const warnBox = document.getElementById('rfOdoWarning');
-        if (warnBox) { warnBox.classList.remove('rf-allarme'); void warnBox.offsetWidth; warnBox.classList.add('rf-allarme'); }
+        if (warnBox) { warnBox.classList.remove('rf-allarme'); void warnBox.offsetWidth; warnBox.classList.add('rf-allarme'); warnBox.scrollIntoView({ block: 'nearest' }); }
         const saveBtn = document.getElementById('rfSaveBtn');
         if (saveBtn) {
-          saveBtn.dataset.forza = '1';
-          saveBtn.textContent = `Km inferiori: conferma comunque (${odo.toLocaleString('it-IT')} km)`;
+          const firma = pvFirmaKm(odo); saveBtn.dataset.forza = firma;
+          saveBtn.textContent = `${c.btn}: conferma comunque (${pvKm(odo)} km)`;
           saveBtn.className = 'w-full py-3 rounded-2xl pv-btn-rosso text-white font-bold text-sm shadow-lg active:scale-95 transition';
-          saveBtn.onclick = () => saveHudRefuelEntry(true);
+          saveBtn.onclick = () => saveHudRefuelEntry(firma);
         }
         return;
       }
 
-      const idNuovo = Date.now();
-      HUD_REFUELS.unshift({
-        id: idNuovo,
-        type: hudRefuelSelectedType,
-        date: getLocalDateIso(),
-        eur: +eur.toFixed(2),
-        ppl: +ppl.toFixed(3),
-        liters: +lit.toFixed(2),
-        odo,
-        fullTank: hudRefuelFullTank,
-        ecoMode: hudEcoMode
-      });
-
+      const val = { type: hudRefuelSelectedType, date: data, eur: +eur.toFixed(2), ppl: +ppl.toFixed(3), liters: +lit.toFixed(2), odo, fullTank: hudRefuelFullTank };
+      const vecchio = rfModId != null ? HUD_REFUELS.find(r => String(r.id) === String(rfModId)) : null;
+      const prima = vecchio ? Object.assign({}, vecchio) : null, idNuovo = vecchio ? vecchio.id : Date.now();
+      let rec = vecchio;
+      if (vecchio) {
+        if (['type', 'liters', 'odo', 'fullTank'].some(k => vecchio[k] !== val[k])) delete vecchio.tratto;   // la risposta di prima non vale piu'
+        Object.assign(vecchio, val, { ecoMode: rfEco });
+      } else { rec = Object.assign({ id: idNuovo }, val, { ecoMode: hudEcoMode }); HUD_REFUELS.unshift(rec); }
+      const rimetti = () => { if (vecchio) { Object.keys(rec).forEach(k => delete rec[k]); Object.assign(rec, prima); } else { const i = HUD_REFUELS.indexOf(rec); if (i >= 0) HUD_REFUELS.splice(i, 1); } pvOrdinaRif(); syncAllHudBadgesFromState(); };
+      pvOrdinaRif();
+      if (saveHudPersistentState() === false) { rimetti(); showHudToast('NON salvato: memoria del telefono piena'); return; }
       syncAllHudBadgesFromState();
-      saveHudPersistentState();
       closeHudSheet();
-      showHudToast(`Salvato ${hudRefuelSelectedType} (${hudRefuelFullTank ? 'Pieno' : 'Rabbocco'}): ${eur.toFixed(2)} € · ${lit.toFixed(2)} L ✓`);
+      if (vecchio) {
+        openHudHistorySheet();
+        pvConAnnulla('Rifornimento corretto ✓', () => { rimetti(); saveHudPersistentState(); const t = document.getElementById('hudModalTitle'), b = document.getElementById('hudModalBackdrop'); if (b && !b.classList.contains('hidden') && t && /storico/i.test(t.textContent)) openHudHistorySheet(); showHudToast('Correzione annullata'); });
+      } else showHudToast(`Salvato ${hudRefuelSelectedType} (${hudRefuelFullTank ? 'Pieno' : 'Rabbocco'}): ${eur.toFixed(2)} € · ${lit.toFixed(2)} L ✓`);
       const tr = computeFullToFullGplMetrics([...HUD_REFUELS].sort((a, b) => a.odo - b.odo)).tratti.find(t => t.id === idNuovo);
       if (tr && tr.stato === 'dubbio' && window.pvTrattoApri) setTimeout(() => window.pvTrattoApri(idNuovo), 900);
     }
 
-    function openHudRefuelSheet(initialType = 'GPL', autoVoice = false) {
+    function openHudRefuelSheet(initialType = 'GPL', autoVoice = false, modId = null) {
+      const M = modId != null ? HUD_REFUELS.find(r => String(r.id) === String(modId)) : null;
+      rfModId = M ? M.id : null; if (M) { initialType = M.type; rfEco = !!M.ecoMode; }
       hudRefuelSelectedType = initialType;
       hudRefuelFullTank = false;   // predefinito: rabbocco; il pieno va detto o toccato
       const latestPpl = getLatestFuelPrice(initialType);
-      const defaultPpl = latestPpl != null ? latestPpl.toFixed(3) : '';
-      const defaultOdo = getLatestOdometerKm() || '';
+      const defaultPpl = M ? Number(M.ppl).toFixed(3) : latestPpl != null ? latestPpl.toFixed(3) : '';
+      const defaultOdo = M ? M.odo : getLatestOdometerKm() || ''; rfOdoAttesa = String(defaultOdo);
       rfOrdine = [];
       rfOdoAvvisoVisto = '';
       const html = `
@@ -3908,18 +3979,22 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
               <span class="rf-allarme-icona" aria-hidden="true">!</span>
               <div id="rfOdoWarningText" class="text-[12px] text-white leading-snug"></div>
             </div>
-            <button type="button" onclick="fixHudRefuelOdoToLatest()"
+            <button type="button" id="rfUsaKm" onclick="fixHudRefuelOdoToLatest()"
                     class="px-2.5 py-1.5 rounded-lg pv-btn-chiaro font-bold text-[10px] shrink-0 active:scale-95 transition">
               Usa ${Number(defaultOdo || 0).toLocaleString('it-IT')}
             </button>
           </div>
-          <div class="flex items-center gap-3 px-3 py-2 rounded-xl" style="background:${initialType === 'GPL' ? 'rgba(37,99,235,.18)' : 'rgba(217,119,6,.18)'};border:1px solid ${initialType === 'GPL' ? 'rgba(96,165,250,.5)' : 'rgba(251,191,36,.5)'}">
+          ${M ? `<div class="grid grid-cols-2 gap-2">
+            <button type="button" data-rftipo="GPL" onclick="pvRfTipo('GPL')">GPL</button>
+            <button type="button" data-rftipo="Benzina" onclick="pvRfTipo('Benzina')">Benzina</button>
+          </div>` : ''}
+          <div class="${M ? 'hidden' : 'flex'} items-center gap-3 px-3 py-2 rounded-xl" style="background:${initialType === 'GPL' ? 'rgba(37,99,235,.18)' : 'rgba(217,119,6,.18)'};border:1px solid ${initialType === 'GPL' ? 'rgba(96,165,250,.5)' : 'rgba(251,191,36,.5)'}">
             <img src="${initialType === 'GPL' ? PV_ICONA_GPL : PV_ICONA_BENZ}" alt="" style="height:34px;width:auto">
             <div class="text-xs"><div class="font-bold" style="font-family:'Chakra Petch',sans-serif;font-size:16px;letter-spacing:.06em;color:${initialType === 'GPL' ? '#93c5fd' : '#fcd34d'}">${initialType === 'GPL' ? 'GPL' : 'BENZINA'}</div>
             <div class="text-slate-400">Carburante scelto dalla barra: detta solo i numeri</div></div>
           </div>
 
-          <div class="p-2.5 rounded-2xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-between gap-2">
+          <div class="${M ? 'hidden' : 'flex'} p-2.5 rounded-2xl bg-slate-900/90 border border-slate-700/80 items-center justify-between gap-2">
             <div id="rfVoiceTranscript" class="text-[11px] text-slate-300 leading-snug flex-1">
               Es: <span class="text-teal-300 font-semibold">"pieno, 18 litri, 25 euro, 11.950 chilometri"</span>
             </div>
@@ -3939,12 +4014,12 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
           <div class="grid grid-cols-3 gap-2 tnum">
             <div>
               <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Importo €</label>
-              <input id="rfInEur" type="number" step="0.01" inputmode="decimal" placeholder="25,00" oninput="updateHudRefuelLitersPreview('eur')"
+              <input id="rfInEur" type="number" step="0.01" inputmode="decimal" placeholder="25,00" value="${M ? Number(M.eur).toFixed(2) : ''}" oninput="updateHudRefuelLitersPreview('eur')"
                      class="w-full px-2.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white font-hud font-bold text-sm" />
             </div>
             <div>
               <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Litri</label>
-              <input id="rfInLit" type="number" step="0.01" inputmode="decimal" placeholder="34,77" oninput="updateHudRefuelLitersPreview('lit')"
+              <input id="rfInLit" type="number" step="0.01" inputmode="decimal" placeholder="34,77" value="${M ? Number(M.liters).toFixed(2) : ''}" oninput="updateHudRefuelLitersPreview('lit')"
                      class="w-full px-2.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-emerald-300 font-hud font-bold text-sm" />
             </div>
             <div>
@@ -3953,11 +4028,19 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
                      class="w-full px-2.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 font-hud font-bold text-sm" />
             </div>
           </div>
-          <div class="tnum">
-            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Km totali del contachilometri</label>
-            <input id="rfInOdo" type="number" step="1" inputmode="numeric" value="${defaultOdo}" placeholder="11950" oninput="validateHudRefuelOdo(false)" onchange="validateHudRefuelOdo(true, true)"
-                   class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-hud font-bold text-base" />
+          <div class="grid grid-cols-2 gap-2 tnum">
+          <div>
+            <label for="rfInData" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Data</label>
+            <input id="rfInData" type="date" value="${M && M.date ? M.date : getLocalDateIso()}" max="${getLocalDateIso()}" onchange="pvDataCambiata()"
+                   class="w-full px-2.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-hud font-bold text-sm" style="height:46px" />
           </div>
+          <div>
+            <label for="rfInOdo" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Km del cruscotto</label>
+            <input id="rfInOdo" type="number" step="1" inputmode="numeric" value="${defaultOdo}" placeholder="11950" oninput="validateHudRefuelOdo(false)" onchange="validateHudRefuelOdo(true, true)"
+                   class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-hud font-bold text-base" style="height:46px" />
+          </div>
+          </div>
+          <div id="rfDataNota" class="hidden text-[12px] text-amber-200 leading-snug"></div>
 
           <div class="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between text-xs">
             <span class="text-slate-300 font-semibold">Tipo erogazione (Pieno/Pieno)</span>
@@ -3970,6 +4053,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
                       class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 font-bold text-[10px] transition">
                 Rabbocco NO
               </button>
+              ${M ? `<button type="button" id="rfEcoBtn" onclick="pvRfEco()" aria-pressed="${rfEco}" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-teal-400/50 text-teal-200 font-bold text-[10px] transition">ECO ${rfEco ? 'ON' : 'OFF'}</button>` : ''}
             </div>
           </div>
 
@@ -3983,12 +4067,13 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 
           <button id="rfSaveBtn" type="button" onclick="saveHudRefuelEntry(false)"
                   class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#00A8A8] to-[#25606E] text-white font-bold text-sm shadow-lg active:scale-95 transition">
-            Registra Rifornimento
+            ${rfTestoSalva()}
           </button>
         </div>
       `;
-      openHudModal(initialType === 'GPL' ? 'Rifornimento GPL' : 'Rifornimento Benzina', 'Bastano due valori su tre: il terzo lo calcolo', html);
-      setHudRefuelFullTank(false);
+      openHudModal(M ? 'Correggi rifornimento' : initialType === 'GPL' ? 'Rifornimento GPL' : 'Rifornimento Benzina', M ? 'Cambia solo quello che è sbagliato' : 'Bastano due valori su tre: il terzo lo calcolo', html);
+      setHudRefuelFullTank(M ? M.fullTank !== false : false);
+      if (M) { pvRfTipo(M.type); updateHudRefuelLitersPreview(null, true); pvDataCambiata(); }
       if (autoVoice) setTimeout(() => startHudSpeechRecognition('refuel'), 180);
     }
 
@@ -4820,7 +4905,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 
     function pvOraSosta() {
       const p = hudParking || {}; if (!p.time || p.time === '—') return '—';
-      if (!p.ts) return String(p.time).replace(/^oggi,\s*/i, '');   // salvata prima della v2.6: il giorno non si conosce
+      if (!p.ts) return 'senza data';   // salvata prima della v2.6: il giorno non si conosce, l'ora da sola inganna
       const d = new Date(p.ts), o = new Date(), h = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
       return (d.toDateString() === o.toDateString() ? 'Oggi' : d.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' })) + ', ' + h + (p.acc || '');
     }
@@ -5108,9 +5193,12 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
                   <span class="text-slate-400">(${Number(r.liters).toFixed(2).replace('.', ',')} L)</span>
                   <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${r.fullTank !== false ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${r.fullTank !== false ? 'PIENO' : 'RABBOCCO'}</span>
                 </div>
-                <div class="text-[10px] text-slate-400 mt-1">${r.date} · ${Number(r.ppl).toFixed(3).replace('.', ',')} €/L · ${Number(r.odo).toLocaleString('it-IT')} km · ECO ${r.ecoMode ? 'ON' : 'OFF'}</div>
+                <div class="text-[11px] text-slate-400 mt-1">${pvData(r.date)} · ${Number(r.ppl).toFixed(3).replace('.', ',')} €/L · ${Number(r.odo).toLocaleString('it-IT')} km · ECO ${r.ecoMode ? 'ON' : 'OFF'}</div>
                 ${stati[r.id] ? `<button type="button" onclick="pvTrattoApri('${String(r.id).replace(/[^\w.-]/g, '')}')" class="mt-1.5 px-2.5 rounded-lg border border-amber-400/60 bg-amber-500/15 text-amber-200 font-bold text-[12px]" style="min-height:36px">${stati[r.id] === 'dubbio' ? 'Troppi km: rispondi ›' : stati[r.id] === 'salto' ? 'Rifornimenti saltati ›' : 'Anche a benzina ›'}</button>` : ''}
               </div>
+              <button type="button" onclick="openHudRefuelSheet('GPL', false, '${String(r.id).replace(/[^\w.-]/g, '')}')" class="pv-cestino pv-matita" aria-label="Correggi rifornimento">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>
+              </button>
               <button type="button" onclick="deleteHudRefuel('${String(r.id).replace(/[^\w.-]/g, '')}')" class="pv-cestino" aria-label="Elimina rifornimento">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>
               </button>
@@ -5403,6 +5491,107 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       showHudToast('3 file PNG scaricati (inseriscili accanto a manifest.webmanifest) ✓');
     }
 
+    /* ===== v2.8: la copia di riserva si ripristina solo dopo conferma, e si puo' annullare ===== */
+    function pvCopiaOggetto(logoData) {
+      return {
+        app: 'PienoVero HUD', version: 2, exportedAt: new Date().toISOString(),
+        refuels: HUD_REFUELS, parking: hudParking, ecoMode: hudEcoMode, gplNetTankLiters, preferredObdDeviceName,
+        services: hudServices, gpsKmSince: hudGpsKmSince, gpsKmBase: hudGpsKmBase, contracts: hudContracts,
+        documenti: (window.pvDocEsporta ? window.pvDocEsporta() : []),
+        gomme: (window.pvDocGomEsporta ? window.pvDocGomEsporta() : null),
+        mesi: { v: 1, chiusi: pvMesi.chiusi },
+        route: activeRoute, home: hudHome, hubIdx: hudHubIdx,
+        horizontalLogoLayout: normalizeHorizontalLogoLayout(horizontalLogoLayout), horizontalLogoDataUrl: logoData || '', videoLayerEnabled: hudVideoLayerEnabled
+      };
+    }
+    // un rifornimento letto da un file: se mancano km o importo non e' utilizzabile
+    function pvPulisciRif(r, i) {
+      if (!r || typeof r !== 'object') return null;
+      const odo = Math.round(Number(r.odo)), eur = Number(r.eur); if (!(odo > 0) || !(eur > 0)) return null;
+      let l = Number(r.liters), p = Number(r.ppl); if (!(l > 0) && p > 0) l = +(eur / p).toFixed(2); if (!(p > 0) && l > 0) p = +(eur / l).toFixed(3); if (!(l > 0) || !(p > 0)) return null;
+      const o = { id: /^[\w.-]+$/.test(String(r.id == null ? '' : r.id)) ? r.id : 'r_' + Date.now() + '_' + i, type: /gpl/i.test(r.type) ? 'GPL' : 'Benzina', date: /^\d{4}-\d\d-\d\d$/.test(r.date || '') ? r.date : '', eur, ppl: p, liters: l, odo, fullTank: r.fullTank !== false, ecoMode: r.ecoMode !== false };
+      if (r.tratto === 'salto' || r.tratto === 'benzina') o.tratto = r.tratto;
+      return o;
+    }
+    async function pvApplicaCopia(data) {
+      HUD_REFUELS = data.refuels; pvOrdinaRif();
+      if (data.mesi) { pvMesi = Object.assign(pvMesiPulisci(data.mesi), { copia: pvMesi.copia }); pvMesiSalva(); }   // le copie della v2.6 non hanno i mesi: restano quelli presenti
+      if (data.parking) hudParking = data.parking;
+      if (typeof data.ecoMode === 'boolean') hudEcoMode = data.ecoMode;
+      if (typeof data.gplNetTankLiters === 'number') gplNetTankLiters = data.gplNetTankLiters;
+      if (typeof data.preferredObdDeviceName === 'string') preferredObdDeviceName = data.preferredObdDeviceName;
+      if (Array.isArray(data.services)) hudServices = data.services;
+      if (typeof data.gpsKmSince === 'number' && data.gpsKmSince >= 0) hudGpsKmSince = data.gpsKmSince;
+      if (typeof data.gpsKmBase === 'number') hudGpsKmBase = data.gpsKmBase;
+      if (Array.isArray(data.contracts)) hudContracts = data.contracts;
+      if (window.pvDocImporta) window.pvDocImporta(data.documenti);
+      if (window.pvDocGomImporta) window.pvDocGomImporta(data.gomme);
+      if (data.route) activeRoute = Object.assign({ from: '', to: '', distKm: null, isAirLine: false }, data.route);
+      if (data.home && typeof data.home === 'object') hudHome = Object.assign({ address: '', lat: null, lon: null }, data.home);
+      if (typeof data.hubIdx === 'number') hudHubIdx = data.hubIdx;
+      if (typeof data.videoLayerEnabled === 'boolean') hudVideoLayerEnabled = data.videoLayerEnabled;
+      if (data.horizontalLogoLayout) { horizontalLogoLayout = normalizeHorizontalLogoLayout(data.horizontalLogoLayout); applyHorizontalLogoLayoutStyles(); }
+      if (typeof data.horizontalLogoDataUrl === 'string' && data.horizontalLogoDataUrl.startsWith('data:image/')) {
+        currentHorizontalLogoDataUrl = data.horizontalLogoDataUrl;
+        await saveMediaBlob('horizontal_logo', await dataUrlToBlob(data.horizontalLogoDataUrl));
+        await restoreHorizontalLogoFromDB();
+      }
+      syncVideoCamButtonIndicator();
+      syncAllHudBadgesFromState();
+      return saveHudPersistentState() !== false;
+    }
+    let pvCopiaLetta = null;
+    function pvChiediRipristino(data, scartati) {
+      pvCopiaLetta = data;
+      const n = data.refuels.length, ora = HUD_REFUELS.length, mesi = data.mesi ? pvMesiPulisci(data.mesi).chiusi : null, kmC = Math.max(0, ...data.refuels.map(r => r.odo), ...(mesi || []).map(m => m.kmFin)), kmO = getLatestOdometerKm();
+      const q = data.exportedAt ? new Date(data.exportedAt) : null, quando = q && !isNaN(q) ? q.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+      const avvisi = [];
+      if (!n && ora) avvisi.push('La copia non contiene rifornimenti: perderesti tutti quelli che hai adesso.');
+      else if (n < ora) avvisi.push(`La copia ha ${ora - n} ${ora - n === 1 ? 'rifornimento' : 'rifornimenti'} in meno di adesso.`);
+      if (n && kmC < kmO) avvisi.push('La copia è più vecchia dei dati che hai adesso.');
+      if (mesi && mesi.length < pvMesi.chiusi.length) avvisi.push('La copia ha meno mesi chiusi di adesso.');
+      if (scartati) avvisi.push(`${scartati} ${scartati === 1 ? 'rifornimento del file è illeggibile e verrà saltato' : 'rifornimenti del file sono illeggibili e verranno saltati'}.`);
+      const riga = (e, a, b) => `<div class="grid grid-cols-3 gap-2 py-1.5 border-t border-slate-800"><span class="text-slate-400">${e}</span><b class="text-white text-right">${a}</b><b class="text-cyan-300 text-right">${b}</b></div>`;
+      openHudModal('Ripristinare questa copia?', 'Sostituisce i dati che hai adesso', `
+        <div class="space-y-3 text-xs tnum" id="pvRipr">
+          <div class="p-3 rounded-2xl bg-slate-900 border border-slate-700">
+            <div class="text-white font-bold text-[13px] mb-1.5">${quando ? 'Copia del ' + quando : 'Copia senza data'}</div>
+            <div class="grid grid-cols-3 gap-2 pb-1 text-[11px] text-slate-400"><span></span><span class="text-right">Adesso</span><span class="text-right">Nella copia</span></div>
+            ${riga('Rifornimenti', ora, n)}${riga('Mesi chiusi', pvMesi.chiusi.length, mesi ? mesi.length : 'restano')}${riga('Km più alti', pvKm(kmO), pvKm(kmC))}
+          </div>
+          ${avvisi.length ? `<div class="px-3 py-2.5 rounded-xl rf-allarme-box flex items-start gap-2"><span class="rf-allarme-icona" aria-hidden="true">!</span><div class="text-[12px] text-white leading-snug">${avvisi.map(a => `<div>${a}</div>`).join('')}</div></div>` : ''}
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="pvRiprNo" onclick="pvCopiaLetta=null;closeHudSheet()" class="py-3 rounded-2xl bg-slate-800 border border-slate-600 text-slate-200 font-bold text-sm">Lascia tutto com'è</button>
+            <button type="button" id="pvRiprSi" onclick="pvRipristina()" class="py-3 rounded-2xl ${avvisi.length ? 'pv-btn-rosso' : 'bg-teal-700/80 border border-teal-300/60'} text-white font-bold text-sm">Sostituisci</button>
+          </div>
+        </div>`);
+    }
+    async function pvRipristina() {
+      const data = pvCopiaLetta; pvCopiaLetta = null; if (!data) return;
+      const prima = JSON.parse(JSON.stringify(pvCopiaOggetto(''))), docPrima = window.pvDocStato ? window.pvDocStato() : null;
+      let ok = false; try { ok = await pvApplicaCopia(data); } catch (e) {}
+      const torna = async () => { await pvApplicaCopia(prima); if (docPrima != null) window.pvDocRimetti(docPrima); };
+      closeHudSheet();
+      if (!ok) { await torna(); showHudToast('Ripristino non riuscito: i tuoi dati sono rimasti com\'erano'); return; }
+      pvConAnnulla(`Copia ripristinata: ${HUD_REFUELS.length} rif.`, async () => { await torna(); showHudToast('Dati di prima rimessi a posto ✓'); }, 20000);
+    }
+
+    function handleHudBackupImport(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || ''));
+          if (!data || !Array.isArray(data.refuels)) { showHudToast('Questo file non è una copia di PienoVero'); return; }
+          const tutti = data.refuels.length; data.refuels = data.refuels.map(pvPulisciRif).filter(Boolean);
+          pvChiediRipristino(data, tutti - data.refuels.length);
+        } catch (err) { showHudToast('Errore lettura file JSON'); }
+      };
+      reader.readAsText(file);
+      try { event.target.value = ''; } catch (e) {}
+    }
+
     async function exportHudBackupJson() {
       try {
         let logoData = currentHorizontalLogoDataUrl || '';
@@ -5410,29 +5599,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
           const blob = await loadMediaBlob('horizontal_logo');
           if (blob) logoData = await blobToDataUrl(blob);
         }
-        const backupObj = {
-          app: 'PienoVero HUD',
-          version: 2,
-          exportedAt: new Date().toISOString(),
-          refuels: HUD_REFUELS,
-          parking: hudParking,
-          ecoMode: hudEcoMode,
-          gplNetTankLiters,
-          preferredObdDeviceName,
-          services: hudServices,
-          gpsKmSince: hudGpsKmSince,
-          gpsKmBase: hudGpsKmBase,
-          contracts: hudContracts,
-          documenti: (window.pvDocEsporta ? window.pvDocEsporta() : []),
-          gomme: (window.pvDocGomEsporta ? window.pvDocGomEsporta() : null),
-          mesi: { v: 1, chiusi: pvMesi.chiusi },
-          route: activeRoute,
-          home: hudHome,
-          hubIdx: hudHubIdx,
-          horizontalLogoLayout: normalizeHorizontalLogoLayout(horizontalLogoLayout),
-          horizontalLogoDataUrl: logoData,
-          videoLayerEnabled: hudVideoLayerEnabled
-        };
+        const backupObj = pvCopiaOggetto(logoData);
         const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -5451,59 +5618,10 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       }
     }
 
-    function handleHudBackupImport(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        try {
-          const data = JSON.parse(String(reader.result || ''));
-          if (!data || !Array.isArray(data.refuels)) {
-            showHudToast('File JSON non valido');
-            return;
-          }
-          HUD_REFUELS = data.refuels;
-          if (data.mesi) { pvMesi = Object.assign(pvMesiPulisci(data.mesi), { copia: pvMesi.copia }); pvMesiSalva(); }   // le copie della v2.6 non hanno i mesi: restano quelli presenti
-          if (data.parking) hudParking = data.parking;
-          if (typeof data.ecoMode === 'boolean') hudEcoMode = data.ecoMode;
-          if (typeof data.gplNetTankLiters === 'number') gplNetTankLiters = data.gplNetTankLiters;
-          if (typeof data.preferredObdDeviceName === 'string') preferredObdDeviceName = data.preferredObdDeviceName;
-          if (Array.isArray(data.services)) hudServices = data.services;
-        if (typeof data.gpsKmSince === 'number' && data.gpsKmSince >= 0) hudGpsKmSince = data.gpsKmSince;
-        if (typeof data.gpsKmBase === 'number') hudGpsKmBase = data.gpsKmBase;
-          if (Array.isArray(data.contracts)) hudContracts = data.contracts;
-          if (window.pvDocImporta) window.pvDocImporta(data.documenti);
-          if (window.pvDocGomImporta) window.pvDocGomImporta(data.gomme);
-          if (data.route) activeRoute = Object.assign({ from: '', to: '', distKm: null, isAirLine: false }, data.route);
-          if (data.home && typeof data.home === 'object') hudHome = Object.assign({ address: '', lat: null, lon: null }, data.home);
-          if (typeof data.hubIdx === 'number') hudHubIdx = data.hubIdx;
-          if (typeof data.videoLayerEnabled === 'boolean') hudVideoLayerEnabled = data.videoLayerEnabled;
-          if (data.horizontalLogoLayout) {
-            horizontalLogoLayout = normalizeHorizontalLogoLayout(data.horizontalLogoLayout);
-            applyHorizontalLogoLayoutStyles();
-          }
-          if (typeof data.horizontalLogoDataUrl === 'string' && data.horizontalLogoDataUrl.startsWith('data:image/')) {
-            currentHorizontalLogoDataUrl = data.horizontalLogoDataUrl;
-            const logoBlob = await dataUrlToBlob(data.horizontalLogoDataUrl);
-            await saveMediaBlob('horizontal_logo', logoBlob);
-            await restoreHorizontalLogoFromDB();
-          }
-          syncVideoCamButtonIndicator();
-          syncAllHudBadgesFromState();
-          saveHudPersistentState();
-          closeHudSheet();
-          showHudToast('Backup ripristinato con successo ✓');
-        } catch (err) {
-          showHudToast('Errore lettura file JSON');
-        }
-      };
-      reader.readAsText(file);
-    }
-
     // Guida rapida: testi separati dal codice dell'interfaccia, per sezioni e con versione.
     // Sono la base da cui si potra' ricavare un manuale completo.
     const HUD_GUIDA = {
-      versione: '2.7.0',
+      versione: '2.8.0',
       sezioni: [
         { titolo: 'Le cinque sfere', voci: [
           'DOCUMENTI (Contratti): i fascicoli e le scadenze di polizza, bollo, garanzia e revisione. Accanto, il numero di fascicoli.',
@@ -5543,6 +5661,9 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         { d: 'Perché la mappa non mostra il traffico?', r: 'La cartografia usata non ha dati sul traffico. Per il traffico usa Google Maps insieme all\'app.' },
         { d: 'Come carico i documenti dell\'auto?', r: 'Tocca uno slot dei documenti in sosta, poi Carica documenti: puoi scegliere piu\' foto e PDF insieme. L\'app li legge sul telefono e per ognuno ti mostra subito l\'anteprima con i dati trovati. Conferma, correggi o scarta: il file viene salvato solo se confermi. Le copie e i documenti personali (carta d\'identita\', passaporto, tessera sanitaria) non vengono aggiunti.' },
         { d: 'Posso caricare anche altre polizze oltre alla RCA?', r: 'Si\'. Furto e incendio, kasko, cristalli, infortuni del conducente, tutela legale, GAP, protezione del credito e soccorso hanno ognuna il proprio fascicolo con la sua scadenza. Se le garanzie sono nella stessa polizza della RCA resta un fascicolo solo, con l\'elenco delle garanzie comprese: controllalo nell\'anteprima.' },
+        { d: 'Ho sbagliato un rifornimento, o l\'ho segnato il giorno dopo?', r: 'Dallo Storico tocca la matita: puoi cambiare data, km, importo, litri, pieno o rabbocco, carburante ed ECO. Anche un rifornimento nuovo puo\' avere una data passata. Dopo la correzione, per pochi secondi, puoi annullare.' },
+        { d: 'TOP, MED e km del viaggio quando ripartono da zero?', r: 'Quando li azzeri tu, oppure da soli se riparti dopo almeno 4 ore di sosta. Se chiudi l\'app e la riapri prima, il viaggio continua. MED e\' la media in movimento: le soste non contano.' },
+        { d: 'E se importo la copia sbagliata?', r: 'Prima di sostituire i dati l\'app ti fa vedere cosa contiene la copia e cosa hai adesso. Dopo il ripristino hai 20 secondi per annullare.' },
         { d: 'E se smetto di segnare i rifornimenti?', r: 'Dal primo giorno del mese, in sosta, compare la scheda Riepilogo: scrivi i km del cruscotto e quanto hai speso il mese prima. Il mese chiuso resta salvato come totale. Se ne salti uno, l\'app li chiude insieme. Il costo di un singolo mese e\' approssimato, perche\' il serbatoio non e\' mai allo stesso livello: su piu\' mesi la differenza si compensa.' },
         { d: 'Perche\' mi chiede se ho saltato un rifornimento?', r: 'Perche\' tra due pieni di GPL ci sono troppi km per i litri immessi. Finche\' non rispondi quel tratto resta fuori dalla resa e dal costo reale. Puoi rispondere anche dopo, dallo Storico.' },
         { d: 'Come funziona il finanziamento?', r: 'Carica il contratto o il piano di ammortamento: l\'app propone il piano delle rate e tu lo approvi. Le rate gia\' scadute sono considerate pagate (presunte): toccale per correggerle. In sosta la rata compare solo negli ultimi 7 giorni.' },
@@ -5735,6 +5856,28 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     let activeTripDistKm = 0;
     let activeTopSpeedKmh = 0;
     let tripSpeedSamples = [];
+    /* ===== v2.8: viaggio senza arrotondamenti, media vera, velocita' che non resta bloccata ===== */
+    const PV_KEY_VIAGGIO = 'pienovero_viaggio_v1', PV_VIAGGIO_NUOVO = 4 * 3600e3;   // fermo da 4 ore: alla ripartenza e' un viaggio nuovo
+    let tripKmhSec = 0, tripMotoSec = 0, tripUltimoMoto = 0, tripMediaTs = 0, tripSalvatoTs = 0;
+    let gpsKmh = 0, gpsKmhTs = 0;
+    const pvObdVivo = () => obdBleConnected && !obdSignalInvalid && lastObdSpeedSampleTs > 0 && Date.now() - lastObdSpeedSampleTs < 4000;
+    function pvViaggioSalva(forza) {
+      const ora = Date.now(); if (!forza && ora - tripSalvatoTs < 10000) return; tripSalvatoTs = ora;
+      try { localStorage.setItem(PV_KEY_VIAGGIO, JSON.stringify({ km: +activeTripDistKm.toFixed(3), top: activeTopSpeedKmh, ks: Math.round(tripKmhSec), s: Math.round(tripMotoSec), ult: tripUltimoMoto })); } catch (e) {}
+    }
+    function pvViaggioAzzera() { activeTripDistKm = 0; activeTopSpeedKmh = 0; tripKmhSec = 0; tripMotoSec = 0; tripMediaTs = 0; tripUltimoMoto = 0; }
+    (() => { try { const v = JSON.parse(localStorage.getItem(PV_KEY_VIAGGIO) || 'null'), n = x => Number(x) > 0 ? Number(x) : 0;
+      if (v && n(v.ult) && Date.now() - v.ult < PV_VIAGGIO_NUOVO) { activeTripDistKm = n(v.km); activeTopSpeedKmh = n(v.top); tripKmhSec = n(v.ks); tripMotoSec = n(v.s); tripUltimoMoto = n(v.ult); } } catch (e) {} })();
+    function pvViaggioMoto(ora) {   // chiamata a ogni lettura in movimento
+      if (tripUltimoMoto && ora - tripUltimoMoto > PV_VIAGGIO_NUOVO) pvViaggioAzzera();
+      tripUltimoMoto = ora; pvViaggioSalva(false);
+    }
+    // media in movimento: pesa il tempo, non il numero di letture (l'OBD ne manda molte di piu' del GPS)
+    function pvMedia(kmh, ora) {
+      const dt = tripMediaTs ? Math.min(3, Math.max(0, (ora - tripMediaTs) / 1000)) : 0; tripMediaTs = ora;
+      if (kmh > 0) { tripKmhSec += kmh * dt; tripMotoSec += dt; }
+    }
+
 
     let realGpsWatchId = null;
     let isHudRefreshing = false;
@@ -5744,10 +5887,10 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 
     function getEffectiveSpeedKmh() {
       if (speedGaugeManualOverride !== null) return speedGaugeManualOverride;
-      if (obdBleConnected) {
-        return obdSignalInvalid ? null : activeSpeedKmh;
-      }
-      if (realGpsWatchId !== null) return activeSpeedKmh;
+      if (pvObdVivo()) return activeSpeedKmh;
+      // l'OBD tace o non e' collegato: vale il GPS, finche' e' recente
+      if (realGpsWatchId !== null) return gpsKmhTs && gpsKmh > 3 && Date.now() - gpsKmhTs > 15000 ? null : gpsKmh;
+      if (obdBleConnected) return null;
       if (demoModeActive) return demoSpeedKmh;
       return 0;
     }
@@ -5796,8 +5939,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         }
       }
       if (tmEl) {
-        if (hasActiveTrip && samplesArr.length > 0) {
-          const med = Math.round(samplesArr.reduce((a, b) => a + b, 0) / samplesArr.length);
+        if (hasActiveTrip && (isUsingDemo ? samplesArr.length > 0 : tripMotoSec > 0)) {
+          const med = Math.round(isUsingDemo ? samplesArr.reduce((a, b) => a + b, 0) / samplesArr.length : tripKmhSec / tripMotoSec);
           tmEl.textContent = `${topVal}/${med}`;
         } else if (hasActiveTrip) {
           tmEl.textContent = '0/0';
@@ -5953,8 +6096,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     }
 
     function resetTrip() {
-      activeTripDistKm = 0;
-      activeTopSpeedKmh = 0;
+      pvViaggioAzzera(); pvViaggioSalva(true);
       tripSpeedSamples = [];
       resetDemoCounters();
       lastValidGpsCoords = null;
@@ -6043,6 +6185,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         realGpsWatchId = null;
         lastValidGpsCoords = null;
         gpsSpeedConsistentBuffer = [];
+        gpsKmh = 0; gpsKmhTs = 0;
         if (!obdBleConnected) activeSpeedKmh = 0;
         if (btn) btn.classList.remove('border-cyan-400', 'text-cyan-300');
         updateTelemetrySourceBadge();
@@ -6092,16 +6235,18 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
           let rawKmh = (speed != null && speed >= 0) ? (speed * 3.6) : (derivedKmh || 0);
           if (rawKmh < 3) rawKmh = 0;
 
-          if (!obdBleConnected) {
-            activeSpeedKmh = Math.round(rawKmh);
-          }
+          gpsKmh = Math.round(rawKmh); gpsKmhTs = Date.now();
+          const daObd = pvObdVivo();
+          if (!daObd) activeSpeedKmh = gpsKmh;
+          if ((daObd ? activeSpeedKmh : rawKmh) > 3) pvViaggioMoto(Date.now());
 
           if (deltaKm > 0) {
-            activeTripDistKm = +(activeTripDistKm + deltaKm).toFixed(2);
+            activeTripDistKm += deltaKm;   // niente arrotondamenti a ogni lettura: si arrotonda solo il numero mostrato
             accumulaKmGps(deltaKm);
           }
 
-          const currentSampleSpeed = obdBleConnected ? (obdSignalInvalid ? 0 : activeSpeedKmh) : Math.round(rawKmh);
+          const currentSampleSpeed = daObd ? activeSpeedKmh : gpsKmh;
+          if (!daObd) pvMedia(currentSampleSpeed, Date.now());   // con l'OBD vivo la media la fa lui
           if (currentSampleSpeed > 0) {
             gpsSpeedConsistentBuffer.push(currentSampleSpeed);
             if (gpsSpeedConsistentBuffer.length > 3) gpsSpeedConsistentBuffer.shift();
@@ -6112,8 +6257,6 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
                 activeTopSpeedKmh = minB;
               }
             }
-            tripSpeedSamples.push(currentSampleSpeed);
-            if (tripSpeedSamples.length > 300) tripSpeedSamples.shift();
           }
 
           updateTopBarTripDisplay();
@@ -6301,17 +6444,18 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
             if (wasInvalid) updateTelemetrySourceBadge();
 
             const nowTs = Date.now();
+            if (kmh > 3) pvViaggioMoto(nowTs);
+            pvMedia(kmh, nowTs);
             if (realGpsWatchId === null && lastObdSpeedSampleTs > 0 && kmh > 0) {
               const dtHours = Math.min(3, (nowTs - lastObdSpeedSampleTs) / 1000) / 3600;
-              activeTripDistKm = +(activeTripDistKm + kmh * dtHours).toFixed(2);
+              activeTripDistKm += kmh * dtHours;
+              accumulaKmGps(kmh * dtHours);   // anche senza GPS i km arrivano ai tagliandi
             }
             lastObdSpeedSampleTs = nowTs;
             activeSpeedKmh = kmh;
 
             if (kmh > 0) {
               if (kmh > activeTopSpeedKmh) activeTopSpeedKmh = kmh;
-              tripSpeedSamples.push(kmh);
-              if (tripSpeedSamples.length > 300) tripSpeedSamples.shift();
             }
             updateTopBarTripDisplay();
           }
@@ -6706,6 +6850,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       requestAnimationFrame(renderHudFrame);
       if (!canvas || !ctx || document.hidden) return;
       pvAggiornaSosta();
+      // la schermata nuova copre tutto: il vecchio sfondo non si disegna piu' e il suo video resta fermo
+      if (document.getElementById('pv24') && !demoModeActive) { const vv = document.getElementById('hudBgVideoEl'); if (vv && !vv.paused) vv.pause(); return; }
       if (ts && (ts - lastBgFrameTime) < (pvSosta ? PV_SOSTA_FRAME_MS : HUD_TARGET_FRAME_MS)) return;
       lastBgFrameTime = ts || performance.now();
 
@@ -6930,7 +7076,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 
     function renderHudSpeedGaugeFrame(ts) {
       requestAnimationFrame(renderHudSpeedGaugeFrame);
-      if (!gaugeCanvas || !gaugeCtx || document.hidden) return;
+      if (!gaugeCanvas || !gaugeCtx || document.hidden || document.getElementById('pv24')) return;
       if (ts && (ts - lastGaugeFrameTime) < HUD_TARGET_FRAME_MS) return;
       lastGaugeFrameTime = ts || performance.now();
 
@@ -7211,7 +7357,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     window.addEventListener('visibilitychange', () => {
       const vid = document.getElementById('hudBgVideoEl');
       if (document.visibilityState === 'hidden') {
-        saveHudPersistentState();
+        saveHudPersistentState(); pvViaggioSalva(true);
         if (vid) vid.pause();
         if (keepVoiceListening) stopHudSpeechRecognition();
         if (realGpsWatchId !== null) {
@@ -7223,7 +7369,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         if (!wakeLockUserDisabled) {
           requestHudWakeLock(true);
         }
-        if (vid && hasCustomBgVideo && hudVideoLayerEnabled) {
+        if (vid && hasCustomBgVideo && hudVideoLayerEnabled && !document.getElementById('pv24')) {
           vid.play().catch(() => {});
         }
         if (obdBleConnected) {
@@ -7235,7 +7381,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     });
 
     window.addEventListener('pagehide', () => {
-      saveHudPersistentState();
+      saveHudPersistentState(); pvViaggioSalva(true);
       revokeCurrentBgVideoUrl();
       if (currentHorizontalLogoObjectUrl) {
         try { URL.revokeObjectURL(currentHorizontalLogoObjectUrl); } catch (e) {}
@@ -7427,7 +7573,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       (hudContracts || []).forEach(c => {
         if (!c || !c.expiry) return;
         const d = new Date(c.expiry + 'T12:00:00'); if (isNaN(d)) return;
-        const gg = Math.ceil((d - Date.now()) / 86400000); const [g, i] = tema(c.title);
+        const gg = pvGiorniA(d); const [g, i] = tema(c.title);
         S.push({ t: c.title || 'Documento', d: d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }),
           n: gg < 0 ? 'scaduto' : String(gg), u: gg < 0 ? '' : (gg === 1 ? 'giorno' : 'giorni'), p: Math.max(2, Math.min(100, 100 - gg / 3.65)), g, i, fn: 'openHudContractsSheet', ord: gg });
       });
@@ -7513,7 +7659,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     $('vTop').textContent = tm.length === 2 ? tm[0] : '—'; $('vMed').textContent = tm.length === 2 ? tm[1] : '—';
     const g = (($('hudLiveGpl') || {}).textContent || '—').trim(); $('vGpl').textContent = g === '—' ? '—' : g + ' €/L';
     try { $('gpsDot').classList.toggle('off', realGpsWatchId === null); } catch (e) {}
-    try { $('btDot').classList.toggle('off', !obdBleConnected); } catch (e) {}
+    try { $('btDot').classList.toggle('off', !pvObdVivo()); } catch (e) {}
     const [pn, pu] = lettura('badgeParkingSub'); const pnt = pn == null ? null : pn.replace(/\s*\(.*?\)\s*/g, ' ').trim(); vPark(!pnt || /^[—–-]$/.test(pnt) ? '' : (pu && !/oggi/i.test(pu) && !sonoOggi(pu)) ? pu : pnt);
     const [en] = lettura('badgeEcoSub'); vEco(en);
     const [sn, su] = lettura('badgeServiceSub'); vServ(sn, su);
@@ -8955,6 +9101,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   window.pvDocDurata = durata;
   window.pvDocEsporta = () => docs.map(d => { const x = Object.assign({}, d); delete x.testo; return x; });
   window.pvDocImporta = (arr) => { if (!Array.isArray(arr)) return; arr.forEach(d => { if (d && d.id && !docs.some(x => x.id === d.id)) docs.push(d); }); salvaDocs(); };
+  window.pvDocStato = () => JSON.stringify(docs); window.pvDocRimetti = (s) => { docs = JSON.parse(s); salvaDocs(); };
   window.pvDocAnalizza = analizza; window.pvDocPiano = leggiPiano; window.pvDocPersonale = personale;
   window.openHudContractsSheet = () => apriPannello(null);
 })();
