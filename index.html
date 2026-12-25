@@ -1627,6 +1627,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 #pvd .r-x{width:40px;height:40px;flex:none;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);font-size:16px;cursor:pointer;margin:-4px -4px 0 0}
 #pvd .r-righe p{margin:0 0 6px;font-size:14.5px;line-height:1.42;color:#dbe3ee}
 #pvd .r-righe strong{color:#ccfbf1}
+#pvd .risposta{overflow-x:hidden}#pvd .r-righe p,#pvd .r-cit,#pvd .r-piede span{overflow-wrap:anywhere}
 #pvd .r-cit{margin:8px 0 4px;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.04);border-left:2px solid var(--f);font-size:13.5px;color:#c3cfdd;font-style:italic}
 #pvd .r-piede{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.09);display:flex;align-items:center;gap:10px;font-size:13px;color:#a3b1c6}
 #pvd .r-piede span{flex:1;min-width:0}
@@ -2687,7 +2688,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return `${y}-${m}-${day}`;
     }
 
-    const HUD_APP_VERSION = '2.8.1';
+    const HUD_APP_VERSION = '2.8.2';
 
     // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
     let hudGpsKmSince = 0;
@@ -5634,7 +5635,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     // Guida rapida: testi separati dal codice dell'interfaccia, per sezioni e con versione.
     // Sono la base da cui si potra' ricavare un manuale completo.
     const HUD_GUIDA = {
-      versione: '2.8.1',
+      versione: '2.8.2',
       sezioni: [
         { titolo: 'Le cinque sfere', voci: [
           'DOCUMENTI (Contratti): i fascicoli e le scadenze di polizza, bollo, garanzia e revisione. Accanto, il numero di fascicoli.',
@@ -7878,7 +7879,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       stato(pre + ': leggo il PDF');
       const lib = await pdfLib();
       const pdf = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
-      const n = Math.min(pdf.numPages, 40); let nOcr = 0;
+      const n = Math.min(pdf.numPages, 200); let nOcr = 0;
       let testo = '', ocrUsato = false, confs = [];
       for (let p = 1; p <= n; p++) {
         const pag = await pdf.getPage(p);
@@ -7891,10 +7892,10 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
           const o = await leggiOcr(c, `${pre}: leggo la scansione, pagina ${p} di ${n}`);
           t = o.testo; ocrUsato = true; confs.push(o.conf);
         }
-        testo += t + '\n';
+        testo += t.replace(/\f/g, ' ') + '\n\f';   // \f = fine pagina, serve a dire da che pagina viene la risposta
       }
       try { pdf.destroy(); } catch (e) {}
-      return { testo, metodo: ocrUsato ? 'ocr' : 'pdf', ocrConf: confs.length ? Math.round(confs.reduce((a, b) => a + b, 0) / confs.length) : null, pagine: pdf.numPages };
+      return { testo, metodo: ocrUsato ? 'ocr' : 'pdf', ocrConf: confs.length ? Math.round(confs.reduce((a, b) => a + b, 0) / confs.length) : null, pagine: pdf.numPages, monco: pdf.numPages > n || nOcr > MAX_PAGINE };
     }
     if (/^image\//i.test(file.type) || /\.(jpe?g|png|webp|heic)$/i.test(file.name)) {
       const c = await immagineSuCanvas(file);
@@ -8356,7 +8357,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       indietro(); setTimeout(() => lampo(cid), 300); };
     $('pvdScar').onclick = () => {
       const lista = inCoda ? coda : docs, pos = lista.indexOf(d); lista.splice(pos, 1); if (!inCoda) salvaDocs(); disegnaGruppi(); if (!prossimaInCoda()) indietro();
-      const el = $('pvdAvv'); el._fine = () => { dimenticaFoglio(d.id); if (!inCoda) deleteMediaBlob('doc_' + d.id).catch(() => {}); };   // il file si cancella solo quando l'«Annulla» scade
+      const el = $('pvdAvv'); el._fine = () => { dimenticaFoglio(d.id); if (!inCoda) togliFile(d.id); };   // il file si cancella solo quando l'«Annulla» scade
       avviso('Documento scartato', () => { el._fine = null; lista.splice(pos, 0, d); if (!inCoda) salvaDocs(); disegnaGruppi(); dettaglioProposta(d.id); }); };
   }
   // conferma: SOLO ora il file entra nel telefono e i dati nel fascicolo, sotto l'anno giusto
@@ -8365,6 +8366,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     if (d._file) { await saveMediaBlob('doc_' + d.id, d._file); if (!await loadMediaBlob('doc_' + d.id)) throw new Error('non salvato'); }
     d.dati = { categoria: a.categoria, scadenza: (ET_CAT[cat.k] || {}).scadenza === null ? '' : v('scadenza'), decorrenza: v('decorrenza'), importo: v('importo'), ente: v('ente'), numero: v('numero'), targa: v('targa'), garanzie: cat.k === 'rca' || cat.k === 'polizza' ? v('garanzie') : '' };
     const piano = a.piano; delete a.piano; delete d._file; delete d._testo; delete d._copia; d.stato = 'confermato';
+    if (d._intero) { const tx = d._intero; delete d._intero; try { await saveMediaBlob('testo_' + d.id, new Blob([tx], { type: 'text/plain' })); } catch (e) {} }
     const q = coda.indexOf(d); if (q >= 0) coda.splice(q, 1); if (!docs.includes(d)) docs.push(d);
     if (cat.k === 'pneumatici') { d.contratto = 'gomme'; const t = trenoOra(); t.docs = t.docs || []; if (!t.docs.includes(d.id)) t.docs.push(d.id); salvaGom(); salvaDocs(); salva(); return 'gomme'; }
     let c = hudContracts.find(x => x.title === cat.titolo);
@@ -8501,7 +8503,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       if (d.impronta) { if (viste.has(d.impronta)) { const a = viste.get(d.impronta), via = a.stato !== 'confermato' && d.stato === 'confermato' ? a : d; L.push({ d: via, m: 'copia di ' + (via === d ? a : d).nome }); if (via === a) viste.set(d.impronta, d); } else viste.set(d.impronta, d); } });
     return L;
   }
-  function eliminaDoc(id) { togliDoc(id); const p = docs.findIndex(x => x.id === id); if (p >= 0) docs.splice(p, 1); salvaDocs(); dimenticaFoglio(id); deleteMediaBlob('doc_' + id).catch(() => {}); }
+  function eliminaDoc(id) { togliDoc(id); const p = docs.findIndex(x => x.id === id); if (p >= 0) docs.splice(p, 1); salvaDocs(); dimenticaFoglio(id); togliFile(id); }
   function paginaPulizia() {
     const L = daRipulire(); disegnaPulizia(); if (!L.length) { indietro(); setTimeout(disegnaGruppi, 260); return; }
     const D = apriDet(`<div class="tt"><button type="button" class="tondo" id="pvdDetInd" aria-label="Indietro">‹</button><div style="min-width:0"><h2>Da ripulire</h2><div class="sub">copie e documenti personali già caricati</div></div></div>
@@ -8532,7 +8534,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       const gemello = d.impronta && docs.concat(coda).find(x => x.impronta === d.impronta); if (gemello) { rifiuta('già presente come «' + gemello.nome + '»'); continue; }
       try {
         const r = await leggiFile(f, i + 1, files.length);
-        d.testo = r.testo.slice(0, 12000); d._testo = r.testo; d.regole = 28; d.metodo = r.metodo; d.ocrConf = r.ocrConf; d.pagine = r.pagine; d.analisi = analizza(r.testo, f.name);
+        const T = r.testo.split('\f').slice(0, 40).join(''); d.testo = T.slice(0, 12000); d._testo = T; d._intero = r.testo; d.monco = !!r.monco; d.regole = 28; d.metodo = r.metodo; d.ocrConf = r.ocrConf; d.pagine = r.pagine; d.analisi = analizza(T, f.name);
       } catch (e) { d.errore = (e && e.message) || 'lettura non riuscita'; d.testo = ''; d.analisi = analizza('', f.name); }
       const pers = personale(d.testo, d.nome, d.analisi); if (pers) { rifiuta(pers + ': documento personale, non salvato'); continue; }
       if (!d.errore && zotacUrl() && incerto(d.analisi)) { stato(`Documento ${i + 1} di ${files.length}: lo faccio rileggere alla Zotac`); await rileggiZotac(d); }
@@ -8675,18 +8677,35 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     return { tit: d < 0 ? `Scaduto da ${-d} giorni` : `Scade il ${dataIt(c.expiry)}`, righe: [d < 0 ? `<strong>${esc(c.title)}</strong>: ${t.gi === 5 ? 'il termine di pagamento è passato' : 'va rinnovato'}.` : `<strong>${esc(c.title)}</strong> · mancano ${durata(d)}${d > 60 ? ' (' + d + ' giorni)' : ''}.`],
       id: c.id, fonte: c.title };
   }
+  const togliFile = (id) => ['doc_', 'testo_'].forEach(p => deleteMediaBlob(p + id).catch(() => {}));
+  // il testo intero sta accanto al file; ai documenti caricati prima della 2.8.2 lo si ricava una volta sola dal file
+  async function testoIntero(d) {
+    const s = await loadMediaBlob('testo_' + d.id).catch(() => null); if (s) return { t: await s.text(), intero: !d.monco };
+    const corto = String(d.testo || ''); if (corto.length < 12000) return { t: corto, intero: d.metodo !== 'ocr' || !(d.pagine > MAX_PAGINE) };
+    const f = await loadMediaBlob('doc_' + d.id).catch(() => null); if (!f || lavoro) return { t: corto, intero: false };
+    try {
+      avviso('La prima volta rileggo il documento per intero…');
+      const r = await leggiFile(new File([f], d.nome || 'documento', { type: f.type || d.tipo || '' }), 1, 1); await chiudiOcr();
+      if (r.testo.length < corto.length) return { t: corto, intero: false };
+      d.monco = !!r.monco; salvaDocs(); await saveMediaBlob('testo_' + d.id, new Blob([r.testo], { type: 'text/plain' })).catch(() => {});
+      return { t: r.testo, intero: !d.monco };
+    } catch (e) { return { t: corto, intero: false }; }
+  }
   // domande sul contenuto: le legge il modello locale sulla Zotac, sul testo dei documenti confermati
   async function chiediZotac(q, r0) {
     const base = zotacUrl();
     if (!base) return { vuota: true, tit: 'Serve la Zotac per questa domanda', righe: ['Per capire cosa dice il testo di un documento serve il modello locale sulla Zotac. Le domande su scadenze, importi e numeri invece le risolvo qui.', 'Attivala dall\'ingranaggio in basso, quando il servizio sarà installato.'], fonte: '' };
-    const t = trovaFascicolo(normQ(q)); const docsQ = docs.filter(d => d.stato === 'confermato' && d.testo && (!t || !t.v || d.contratto === t.v.c.id)).slice(0, 6);
+    const t = trovaFascicolo(normQ(q)); const letti = docs.filter(d => d.stato === 'confermato' && d.testo), nelG = t ? letti.filter(d => gruppoCat((d.dati && d.dati.categoria) || 'altro') === t.gi) : [];
+    // tutto lo scaffale, con in testa il fascicolo piu' probabile: la clausola puo' stare in un documento vicino
+    const suo = (d) => t && t.v && d.contratto === t.v.c.id ? 0 : 1, docsQ = (nelG.length ? nelG : letti).slice().sort((a, b) => suo(a) - suo(b)).slice(0, 6);
+    const attesa = docs.concat(coda).filter(d => d.stato !== 'confermato').length, testi = []; for (const d of docsQ) testi.push(await testoIntero(d));
     const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 60000);
     try {
       const res = await fetch(base + '/chiedi', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ domanda: q, documenti: docsQ.map(d => ({ id: d.id, nome: d.nome, testo: String(d.testo).slice(0, 12000) })) }) });
+        body: JSON.stringify({ domanda: q, documenti: docsQ.map((d, i) => ({ id: d.id, nome: d.nome, testo: testi[i].t.slice(0, 900000), completo: testi[i].intero && testi[i].t.length <= 900000 })) }) });
       if (!res.ok) throw new Error('http ' + res.status);
       const j = await res.json(); const fonteDoc = docs.find(d => d.id === j.fonte_id);
-      return { zotac: true, tit: j.titolo || 'Risposta', righe: [esc(j.risposta || '')], cit: j.citazione || '', fonte: fonteDoc ? fonteDoc.nome : (j.fonte || 'documenti confermati'),
+      return { zotac: true, tit: j.titolo || 'Risposta', righe: [esc(j.risposta || '')].concat(j.non_trovato && attesa ? [attesa === 1 ? 'Hai un documento <strong>da confermare</strong>: quello non l’ho letto.' : 'Hai ' + attesa + ' documenti <strong>da confermare</strong>: quelli non li ho letti.'] : []), cit: j.citazione || '', fonte: fonteDoc ? (j.pagina ? 'pag. ' + j.pagina + ' di ' : '') + fonteDoc.nome : (j.fonte || 'documenti confermati'),
         id: fonteDoc ? fonteDoc.contratto : null, nonTrovato: !!j.non_trovato };
     } catch (e) { return { vuota: true, tit: 'La Zotac non risponde', righe: ['Spenta, fuori dalla rete Tailscale o servizio fermo. Le domande su scadenze e importi funzionano lo stesso.'], fonte: '' }; }
     finally { clearTimeout(tm); }
