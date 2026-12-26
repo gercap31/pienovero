@@ -1826,6 +1826,25 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 #pvd .nota-det{color:var(--grigio)}
 #pvd .nota-det.at{color:var(--ambra)}
 #pvd .nota-det b{color:#e8eef7}
+/* v2.8.3: la scheda delle regole */
+#pvd .sk{margin-top:12px;display:flex;flex-direction:column;gap:12px;font-size:14.5px;line-height:1.42;color:#dbe4f0}
+#pvd .sk-letto{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+#pvd .sk-letto svg{width:24px;height:24px;flex:none;color:#b8c4d6}#pvd .sk-letto b,#pvd .sk-letto small{display:block}#pvd .sk-letto small{font-size:13px;color:#b8c4d6}#pvd .sk-letto em{font-style:normal;color:var(--ambra)}
+#pvd .sk-scopo{display:flex;gap:10px;align-items:flex-start;font-size:15px}#pvd .sk-scopo span{flex:1}
+#pvd .sk-soldi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+#pvd .sk-soldi>div{display:flex;flex-direction:column;align-items:flex-start;padding:11px 12px 2px;border-radius:14px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.45);min-width:0}
+#pvd .sk-soldi b{font-size:22px;line-height:1.25;color:#ccfbf1}#pvd .sk-soldi span{font-size:13px;color:#c3cfdd;overflow-wrap:anywhere}#pvd .sk-soldi .sk-pag{margin:auto 0 0 -6px}
+#pvd .sk-s{border-top:1px solid rgba(255,255,255,.1);padding-top:11px}#pvd .sk-s h3{margin:0 0 2px;font-size:15.5px;font-weight:700}
+#pvd .sk-copre h3{color:#4ade80}#pvd .sk-esclude h3{color:var(--rosso)}#pvd .sk-obblighi h3{color:var(--ambra)}#pvd .sk-durata h3{color:var(--nuovo)}#pvd .sk-limiti h3{color:#ccfbf1}
+#pvd .sk ul{list-style:none;margin:0;padding:0}#pvd .sk li{display:flex;gap:10px;align-items:flex-start}#pvd .sk li>span{flex:1;min-width:0;padding:6px 0;overflow-wrap:anywhere}#pvd .sk li b{color:#fff}
+#pvd .sk-pag{flex:none;min-width:56px;min-height:36px;padding:0 6px;border:0;background:none;color:#5eead4;font:700 13px 'Chakra Petch';white-space:nowrap;cursor:pointer;text-align:right}
+#pvd .sk-c{display:block;font-style:normal;font-size:12.5px;color:var(--ambra)}
+#pvd .sk-copia{display:block;font-size:12.5px;color:#b8c4d6}#pvd .sk-pratica h3{color:#c4b5fd}
+#pvd .sk-altre{min-height:44px;padding:0;border:0;background:none;color:#5eead4;font:700 14px 'Chakra Petch';cursor:pointer}
+#pvd .sk-tasto{width:100%;min-height:46px;margin-top:10px;border-radius:13px;border:1px solid rgba(94,234,212,.5);background:none;color:#99f6e4;font:700 15px 'Chakra Petch';cursor:pointer}
+#pvd .sk-lav{padding:13px;border-radius:14px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.4)}#pvd .sk-lav b,#pvd .sk-lav span,#pvd .sk-lav small{display:block}#pvd .sk-lav small{margin-top:8px;font-size:13px;color:#b8c4d6}
+#pvd .sk-lav .bar{height:5px;margin-top:9px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}#pvd .sk-lav .bar i{display:block;height:100%;background:var(--nuovo);transform-origin:0 50%;transition:transform .4s}
+#pvd .sk-manca{margin-top:12px;padding:13px;border-radius:14px;border:1px dashed rgba(251,191,36,.7);background:rgba(251,191,36,.06);font-size:14px;line-height:1.45;color:#dbe4f0}#pvd .sk-manca b{color:var(--ambra);font-size:15.5px}#pvd .sk-manca p{margin:4px 0 0}#pvd .sk-manca strong{color:#fff}#pvd .sk-manca .sk-tasto{border-color:rgba(251,191,36,.6);color:#fde68a}
 #pvd .campo label{letter-spacing:.04em}
 #pv24 .slot .dur{line-height:1.3;margin-top:6px}
 #pvd .anteprima.riga span{text-align:left}
@@ -2688,7 +2707,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return `${y}-${m}-${day}`;
     }
 
-    const HUD_APP_VERSION = '2.8.2';
+    const HUD_APP_VERSION = '2.8.3';
 
     // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
     let hudGpsKmSince = 0;
@@ -5635,7 +5654,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     // Guida rapida: testi separati dal codice dell'interfaccia, per sezioni e con versione.
     // Sono la base da cui si potra' ricavare un manuale completo.
     const HUD_GUIDA = {
-      versione: '2.8.2',
+      versione: '2.8.3',
       sezioni: [
         { titolo: 'Le cinque sfere', voci: [
           'DOCUMENTI (Contratti): i fascicoli e le scadenze di polizza, bollo, garanzia e revisione. Accanto, il numero di fascicoli.',
@@ -5683,7 +5702,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         { d: 'Come funziona il finanziamento?', r: 'Carica il contratto o il piano di ammortamento: l\'app propone il piano delle rate e tu lo approvi. Le rate gia\' scadute sono considerate pagate (presunte): toccale per correggerle. In sosta la rata compare solo negli ultimi 7 giorni.' },
         { d: 'Come controllo le gomme?', r: 'Nella voce Pneumatici registri i millimetri misurati con uno strumento, con le foto se vuoi. Dalla seconda misura, dopo almeno 1.000 km, l\'app stima i km residui. Al cambio gomme carichi la fattura e si apre un nuovo treno.' },
         { d: 'Perche\' alcuni campi hanno il bordo giallo o rosso?', r: 'Giallo: dato trovato ma incerto. Rosso: dato non trovato. Controllalo sul documento (tasto Vedi) e correggilo prima di confermare.' },
-        { d: 'I miei documenti escono dal telefono?', r: 'No. La lettura avviene sul telefono. Solo se attivi la Rilettura con la Zotac, il testo dei documenti incerti va alla Zotac di casa attraverso la tua rete Tailscale. Il backup JSON contiene l\'elenco e i dati dei documenti, non i file.' },
+        { d: 'I miei documenti escono dal telefono?', r: 'No. La lettura avviene sul telefono. Solo se attivi la Rilettura con la Zotac, il testo dei documenti va alla Zotac di casa attraverso la tua rete Tailscale. Il backup JSON contiene l\'elenco e i dati dei documenti, non i file.' },
         { d: 'Cosa cambia con la v2.4?', r: 'In guida lo sfondo e\' la strada: velocita\', km e costo del viaggio sono dipinti sull\'asfalto, la linea a sinistra e\' il percorso verso la meta e scorrono i nomi di vie e paesi. Il costo del viaggio usa il costo reale al km (GPL + benzina) e compare dopo 2 rifornimenti.' },
         { d: 'Come passo dalla strada alla mappa?', r: 'Tocca il tasto tondo dorato a destra, sopra la strada. Ritoccalo per tornare al video.' },
         { d: 'Quando compaiono scadenze e documenti?', r: 'In sosta (fermo da 20 secondi): il video si ferma e compaiono Bluetooth, impostazioni, le scadenze e i documenti. Puoi anche toccare GUIDA nella barra in alto per vederli subito; ripartendo si torna alla guida.' },
@@ -7797,7 +7816,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   const POLIZZE = [
     ['cpi', 'Protezione del credito', /protezione\s+(?:del\s+)?(?:credito|prestito|finanziament\w*)|credit\s+protection|\bC\.?P\.?I\.?\b|creditor\s+protection/i],
     ['gap', 'GAP', /\bG\.?A\.?P\.?\b|perdit[ae]\s+pecuniari[ae]|valore\s+a\s+nuovo/i],
-    ['kasko', 'Kasko', /\b(?:mini\s*|maxi\s*)?kasko\b|\bcollisione\b/i],
+    ['kasko', 'Kasko', /\b(?:mini\s*|maxi\s*)?kasko\b|\b(?:mini\s*)?collisione\b/i],
     ['furto', 'Furto e incendio', /furto(?:\s+(?:e|ed|\/)\s*|\s*[,&+\/]\s*)incendio|incendio\s*(?:e|ed|,|\/|&|\+)\s*furto|\bfurto\b/i],
     ['cristalli', 'Cristalli ed eventi naturali', /\bcristalli\b|eventi\s+(?:naturali|atmosferici|sociopolitici)|\bgrandine\b|atti\s+vandalici/i],
     ['infortuni', 'Infortuni del conducente', /infortuni\s+(?:del\s+|al\s+)?conducente|infortuni\s+(?:in\s+)?circolazione/i],
@@ -7923,10 +7942,24 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     while ((m = re2.exec(t))) { const iso = isoDa(m[1], MESI[m[2].toLowerCase()], m[3]); if (iso) out.push({ iso, i: m.index, f: m.index + m[0].length }); }
     return out.sort((a, b) => a.i - b.i);
   }
+  // subito prima di una data o di un importo, queste parole dicono che non riguarda il cliente (legge, bilancio, rimborso massimo...)
+  const DATA_ESTRANEA = /\bd\.?\s?l(?:gs)?\b|\bd\.?\s?m\b|legge|decreto|direttiva|regolamento|gazzetta|bilancio|esercizio|solvency|solvibilit|edizione|aggiornamento/i;
+  const IMPORTO_ESTRANEO = /fino\s+a|massim|limite|indennizz|risarcim|rimbors|capitale|patrimonio|franchigia|scoperto/i, DATO_PROPRIO = /premio|totale|da\s+pagare|pagat|\brata\b|scaden|decorr/i;
+  const estraneo = (t, i, re) => { const p = t.slice(Math.max(0, i - 60), i); return re.test(p) && !DATO_PROPRIO.test(p.slice(-25)); };
+  // documento di sole regole (uguale per tutti), con i dati del cliente, oppure misto
+  const RE_REGOLE = /set\s+informativo|documento\s+informativo\s+precontrattuale|condizioni\s+(?:generali\s+)?di\s+(?:assicurazione|garanzia|contratto)|\bDIP\b|libretto\s+(?:di\s+|della\s+)?garanzia|nota\s+informativa/i;
+  const SENZA_REGOLE = ['patente', 'libretto', 'bollo', 'multa', 'revisione', 'tagliando', 'pneumatici', 'gpl'];
+  function naturaDi(t, nome, a, pagine) {
+    if (SENZA_REGOLE.includes(a.categoria)) return 'dati';
+    const regole = RE_REGOLE.test(String(nome || '').replace(/[_\-]+/g, ' ') + '\n' + t.slice(0, 9000)), lungo = t.length > 15000 || pagine > 6;
+    if (!a.campi.targa && regole && lungo) return 'regole'; return lungo && (regole || t.length > 30000) ? 'misto' : 'dati';
+  }
+  const TUOI = ['scadenza', 'decorrenza', 'importo', 'targa', 'numero', 'garanzie'];
+  function applicaNaturaDoc(d, n) { d.natura = n; if (n === 'regole') { TUOI.forEach(f => { const x = d.analisi.campi[f]; if (!x || x.c !== 'utente') d.analisi.campi[f] = null; }); d.analisi.nota = ''; } }
   const prima = (t, d, n = 70) => t.slice(Math.max(0, d.i - n), d.i).toLowerCase();
   function scegliData(t, date, regole) {
     let best = null, bs = 0;
-    date.forEach(d => { const ctx = prima(t, d); let s = 0; regole.forEach(([re, w]) => { if (re.test(ctx)) s += w; }); if (s > bs) { bs = s; best = d; } });
+    date.forEach(d => { if (estraneo(t, d.i, DATA_ESTRANEA)) return; const ctx = prima(t, d); let s = 0; regole.forEach(([re, w]) => { if (re.test(ctx)) s += w; }); if (s > bs) { bs = s; best = d; } });
     return best ? { v: best.iso, c: bs >= 3 ? 'alta' : 'media' } : null;
   }
   const R_SCAD = [[/scad/, 4], [/valid[ao]? fino/, 4], [/fino al/, 3], [/termine/, 2], [/entro (il )?$/, 3], [/entro/, 2], [/prossima revisione/, 5], [/rinnov/, 2], [/\bal\s*:?\s*$/, 2], [/4b\.?\s*$/, 5], [/ore 24 del/, 3]];
@@ -7935,7 +7968,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   function trovaImporto(t) {
     const re = /(?:€|\beur(?:o)?\b)\s*([\d.]{1,7},\d{2})|([\d.]{1,7},\d{2})\s*(?:€|\beur(?:o)?\b)/gi; let m, best = null, bs = -1, max = null;
     while ((m = re.exec(t))) {
-      const v = parseFloat((m[1] || m[2]).replace(/\./g, '').replace(',', '.')); if (!(v > 0)) continue;
+      const v = parseFloat((m[1] || m[2]).replace(/\./g, '').replace(',', '.')); if (!(v > 0) || estraneo(t, m.index, IMPORTO_ESTRANEO)) continue;
       const ctx = t.slice(Math.max(0, m.index - 60), m.index).toLowerCase();
       let s = 0; if (/premio|totale|importo|da pagare|pagat|tassa|sanzione|ridott/.test(ctx)) s += 3; if (/totale|complessiv|lordo/.test(ctx)) s += 2;
       if (s > bs) { bs = s; best = v; } if (max == null || v > max) max = v;
@@ -7998,7 +8031,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     if (dalAl) { const a = trovaDate(dalAl[1])[0], b = trovaDate(dalAl[2])[0]; if (a) dec = { v: a.iso, c: 'alta' }; if (b) scad = { v: b.iso, c: 'alta' }; }
     if (scad && dec && scad.v === dec.v) dec = null;
     if (!scad && date.length && ['bollo', 'garanzia', 'garanzia_gpl'].concat(ASS).includes(k)) {
-      const fut = date.map(d => d.iso).sort().pop(); scad = { v: fut, c: 'bassa' };
+      const fut = date.filter(d => !estraneo(t, d.i, DATA_ESTRANEA)).map(d => d.iso).sort().pop(); if (fut) scad = { v: fut, c: 'bassa' };
     }
     let nota = '';
     if (k === 'revisione' && !scad && dec) { scad = { v: piuMesi(dec.v, 24), c: 'bassa' }; nota = 'Scadenza calcolata: 2 anni dalla revisione (fine mese). Verificala.'; }
@@ -8010,24 +8043,110 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   // ============================================================================
   // 3. RILETTURA SULLA ZOTAC (facoltativa, solo per i documenti incerti)
   // ============================================================================
-  function incerto(a) {
-    const c = a.campi || {};
-    return a.catConf !== 'alta' || !c.scadenza || c.scadenza.c === 'bassa' || (a.categoria === 'rca' && (!c.ente || !c.numero));
+  const pausa = (ms) => new Promise(r => setTimeout(r, ms));
+  // una richiesta alla Zotac: se sta caricando il modello o lavora per un'altra domanda, aspetto e riprovo
+  async function mandaZotac(percorso, dati, attesa, dillo) {
+    const base = zotacUrl(); if (!base) throw new Error('spenta');
+    for (let g = 0; ; g++) {
+      const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), attesa); let r;
+      try { r = await fetch(base + percorso, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dati) }); if (r.ok) return await r.json(); }
+      catch (e) { if (e && e.name === 'AbortError') throw new Error('lenta'); if (g >= 2) throw new Error('irraggiungibile'); r = null; } finally { clearTimeout(tm); }
+      if (!r) {   // collegamento caduto, per esempio perche' hai cambiato app: aspetto che torni in primo piano e rifaccio solo questa parte
+        if (dillo) dillo('Collegamento interrotto: riprovo'); while (document.hidden) await pausa(500); await pausa(2500); continue; }
+      if (r.status === 404) throw new Error('vecchia');
+      const j = await r.json().catch(() => null);
+      if (r.status !== 503 || !j || !j.riprova || g >= 7) throw new Error(j && j.titolo && !j.riprova ? 'occupata' : 'errore');
+      if (dillo) dillo(j.titolo); await pausa(12000);
+    }
   }
-  async function rileggiZotac(d) {
-    const base = zotacUrl(); if (!base) return false;
-    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 45000);
+  async function zotacViva() {   // risposta in pochi secondi, altrimenti si va avanti senza
+    const base = zotacUrl(); if (!base) return false; const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 7000);
+    try { return (await fetch(base + '/salute', { cache: 'no-store', signal: ctl.signal })).ok; } catch (e) { return false; } finally { clearTimeout(tm); }
+  }
+  async function rileggiZotac(d, dillo) {
     try {
-      const r = await fetch(base + '/analizza', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ testo: String(d.testo || '').slice(0, 12000), nome_file: d.nome, categorie: CATEGORIE.map(c => c.k) }) });
-      if (!r.ok) return false;
-      const j = await r.json(); if (!j || typeof j !== 'object') return false;
-      if (j.categoria && CAT[j.categoria]) { d.analisi.categoria = j.categoria; d.analisi.catConf = 'alta'; }
-      const jc = j.campi || {};
-      ['scadenza', 'decorrenza', 'importo', 'targa', 'numero', 'ente'].forEach(f => { if (jc[f]) d.analisi.campi[f] = { v: String(jc[f]), c: 'zotac' }; });
+      const j = await mandaZotac('/analizza', { testo: String(d._intero || d.testo || '').slice(0, 900000), nome_file: d.nome, categorie: CATEGORIE.map(c => c.k) }, 90000, dillo);
+      if (!j || typeof j !== 'object') return false; const a = d.analisi, jc = j.campi || {};
+      if (j.categoria && CAT[j.categoria] && !(a.catConf === 'alta' && ASS.includes(a.categoria))) { a.categoria = j.categoria; a.catConf = 'alta'; }
+      ['scadenza', 'decorrenza', 'importo', 'targa', 'numero', 'ente'].forEach(f => { const x = a.campi[f], z = jc[f] ? String(jc[f]) : '';
+        if (z) a.campi[f] = { v: z, c: x && f !== 'ente' && f !== 'numero' && String(x.v) !== z ? 'media' : 'zotac' };   // telefono e Zotac non concordano: lo controlli tu
+        else if (x && x.c === 'alta' && f !== 'ente') x.c = 'media'; });
+      if (j.natura && !SENZA_REGOLE.includes(a.categoria)) d._naturaZ = j.natura;
       d.zotac = true; return true;
-    } catch (e) { return false; } finally { clearTimeout(tm); }
+    } catch (e) { return false; }
   }
+
+  // ---------- la scheda delle regole: che cosa copre, limiti, esclusioni, obblighi, durata ----------
+  const ORDINE_S = ['limiti', 'copre', 'esclude', 'obblighi', 'pratica', 'durata'];
+  function titoliScheda(k) {
+    const T = { copre: 'Che cosa copre', limiti: 'Limiti e importi', esclude: 'Che cosa non copre', obblighi: 'Che cosa devi fare', pratica: 'Dopo la denuncia', durata: 'Durata e disdetta' };
+    if (k === 'garanzia' || k === 'garanzia_gpl') Object.assign(T, { esclude: 'Esclusioni e decadenza', obblighi: 'Che cosa devi fare', pratica: 'Come funziona l’intervento', durata: 'Durata' });
+    if (k === 'finanziamento') Object.assign(T, { copre: 'Che cosa prevede', limiti: 'Costi e condizioni', esclude: 'Attenzione a', obblighi: 'Che cosa devi fare', pratica: 'Come funziona', durata: 'Durata, recesso, estinzione' });
+    return T;
+  }
+  const NOMI_REGOLE = { garanzia: 'Libretto di garanzia', garanzia_gpl: 'Garanzia impianto', finanziamento: 'Condizioni del finanziamento' };
+  const nomeRegole = (k) => ASS.includes(k) ? 'Set informativo' : NOMI_REGOLE[k] || 'Documento con regole';
+  const lavScheda = new Map();   // id documento -> { msg, p } mentre la Zotac legge
+  const PERCHE = { spenta: 'La rilettura con la Zotac è spenta: attivala dall’ingranaggio.', irraggiungibile: 'La Zotac non risponde: spenta, fuori rete o servizio fermo.', lenta: 'La Zotac ci sta mettendo troppo.',
+    vecchia: 'Il servizio sulla Zotac è una versione vecchia: serve la 1.3.3.', occupata: 'La scheda grafica della Zotac è occupata da un altro programma.', errore: 'La Zotac ha risposto con un errore.' };
+  let filaScheda = Promise.resolve();
+  function faiScheda(d) {   // una alla volta, senza bloccare l'app
+    if (lavScheda.has(d.id)) return filaScheda; lavScheda.set(d.id, { msg: 'In attesa della Zotac', p: 0 }); mostraScheda(d);
+    filaScheda = filaScheda.then(() => leggiScheda(d)).catch(() => {}); return filaScheda;
+  }
+  async function leggiScheda(d) { let sveglia = null; try { sveglia = await navigator.wakeLock.request('screen'); } catch (e) {} try { await leggiScheda0(d); } finally { try { sveglia && sveglia.release(); } catch (e) {} } }
+  async function leggiScheda0(d) {
+    const di = (msg, p) => { const l = lavScheda.get(d.id) || {}; lavScheda.set(d.id, { msg, p: p == null ? l.p || 0 : p }); mostraScheda(d); };
+    d.schedaErr = '';
+    try {
+      const testo = d._intero || d._testo || (await testoIntero(d)).t, k = d.dati ? d.dati.categoria : d.analisi.categoria;
+      let parti = 1, voci = [], nome = '', saltate = 0, tagliato = false;
+      for (let n = 0; n < parti; n++) {
+        di(parti > 1 ? `Leggo la parte ${n + 1} di ${parti}` : 'Comincio a leggere', n / (parti + 1));
+        const j = await mandaZotac('/scheda', { testo: testo.slice(0, 900000), nome_file: d.nome, categoria: k, parte: n }, 120000, (t) => di(t));
+        parti = Math.max(1, j.parti || 1); voci = voci.concat(j.voci || []); nome = nome || j.nome || ''; saltate = j.saltate || 0; tagliato = tagliato || !!j.tagliato;
+      }
+      di('Tolgo i doppioni', parti / (parti + 1));
+      const j = voci.length ? await mandaZotac('/scheda', { voci }, 120000, (t) => di(t)) : { voci: [] };
+      d.scheda = { v: 1, nome, voci: (j.voci || []).map(x => ({ s: x.s, t: x.t, v: x.v || '', c: String(x.c || '').slice(0, 220), p: x.p, q: x.q ? 1 : 0, a: x.a || '', l: x.l ? 1 : 0, k: x.k || (x.s === 'limiti' && /€|euro/i.test(x.v || '')) ? 1 : 0 })), pagine: d.pagine || 0, saltate, tagliato: tagliato || !!d.monco };
+    } catch (e) { d.schedaErr = PERCHE[e && e.message] ? e.message : 'errore'; }
+    lavScheda.delete(d.id); if (docs.includes(d)) salvaDocs(); mostraScheda(d, true);
+  }
+  function mostraScheda(d, finita) {
+    document.querySelectorAll('#pvdDet [data-scheda="' + CSS.escape(d.id) + '"]').forEach(el => { el.innerHTML = corpoScheda(d); agganciaScheda(el, d); });
+    const h = document.querySelector('#pvdDet h2[data-nome="' + CSS.escape(d.id) + '"]'); if (h && d.scheda && d.scheda.nome) h.textContent = d.scheda.nome;
+    if (finita && apertoP() && !document.querySelector('#pvdDet.su [data-scheda="' + CSS.escape(d.id) + '"]')) avviso(d.scheda ? 'Scheda pronta: ' + (d.scheda.nome || d.nome) : 'Scheda non completata: puoi riprovare dal documento');
+  }
+  const haScheda = (d) => d.natura === 'regole' || d.natura === 'misto' || !!d.scheda;
+  function corpoScheda(d) {
+    const l = lavScheda.get(d.id), S = d.scheda, k = d.dati ? d.dati.categoria : d.analisi ? d.analisi.categoria : 'altro';
+    if (l) return `<div class="sk-lav"><b>La Zotac sta leggendo</b><span>${esc(l.msg)}</span><div class="bar"><i style="transform:scaleX(${Math.max(.04, l.p).toFixed(3)})"></i></div><small>Puoi confermare anche adesso: la scheda si completa da sola, se l’app resta aperta.</small></div>`;
+    if (!S) return `<div class="sk-lav"><b>Scheda non ancora preparata</b><span>${esc(PERCHE[d.schedaErr] || 'La Zotac può leggere il documento e ricavarne le regole principali.')}</span><button type="button" class="sk-tasto" data-fai>Prepara la scheda</button></div>`;
+    const T = titoliScheda(k), pag = (v) => v.p ? `<button type="button" class="sk-pag" data-voce="${S.voci.indexOf(v)}" aria-label="Apri pagina ${v.p}">pag. ${v.p}</button>` : '';
+    const cond = (v) => v.q ? '<em class="sk-c">C’è una condizione: leggi la pagina</em>' : v.a ? '<em class="sk-c">Il testo aggiunge: «' + esc(v.a) + '»</em>' : '';
+    const scopo = S.voci.find(v => v.s === 'scopo' && v.k), soldiV = S.voci.filter(v => v.s === 'limiti' && v.k && /€|euro/i.test(v.v)).slice(0, 2);
+    let h = `<div class="sk-letto">${svg('pdf')}<span><b>Letto dalla Zotac</b><small>${S.pagine ? `${S.pagine} pagine` : ''}${S.saltate ? `, saltate ${S.saltate} di privacy` : ''}${S.tagliato ? ' · <em>non per intero</em>' : ''}</small></span></div>`;
+    if (!S.voci.length) return h + '<div class="nota-det at">Non ho trovato regole che superassero il controllo sul testo. Puoi comunque fare domande a voce sul documento.</div><button type="button" class="sk-tasto" data-fai>Riprova</button>';
+    if (scopo) h += `<div class="sk-scopo"><span>${esc(scopo.t)}.</span>${pag(scopo)}</div>`;
+    if (soldiV.length) h += `<div class="sk-soldi">${soldiV.map(v => `<div><b>${esc(v.v)}</b><span>${esc(v.t)}${cond(v)}</span>${pag(v)}</div>`).join('')}</div>`;
+    ORDINE_S.forEach(s => {
+      const V = S.voci.filter(v => v.s === s && !soldiV.includes(v)), su = V.filter(v => v.k), giu = V.filter(v => !v.k); if (!V.length) return;
+      const riga = (v) => `<li><span>${esc(v.t)}${v.v && !v.t.toLowerCase().includes(v.v.toLowerCase()) ? ` <b>${esc(v.v)}</b>` : ''}${cond(v)}${v.l && !V.every(x => x.l) ? '<small class="sk-copia">copiata dal documento</small>' : ''}</span>${pag(v)}</li>`;
+      h += `<section class="sk-s sk-${s}"><h3>${esc(T[s])}</h3>${V.every(v => v.l) ? '<small class="sk-copia">Elenco copiato dal documento, parola per parola</small>' : ''}<ul>${(su.length ? su : giu).map(riga).join('')}</ul>${su.length && giu.length ? `<ul hidden>${giu.map(riga).join('')}</ul><button type="button" class="sk-altre" data-altre>${giu.length === 1 ? 'Vedi un’altra voce' : 'Vedi altre ' + giu.length + ' voci'}</button>` : ''}</section>`; });
+    return h + '<div class="nota-det">Può mancare qualcosa: se una voce non c’è, controlla il documento. Fa fede la pagina originale: toccala per leggerla.</div>';
+  }
+  function agganciaScheda(el, d) {
+    el.querySelectorAll('[data-fai]').forEach(b => b.onclick = () => { if (!zotacUrl()) { d.schedaErr = 'spenta'; mostraScheda(d); return; } d.scheda = null; faiScheda(d); });
+    el.querySelectorAll('[data-altre]').forEach(b => b.onclick = () => { b.previousElementSibling.hidden = false; b.remove(); });
+    el.querySelectorAll('[data-voce]').forEach(b => b.onclick = () => vediPagina(d, d.scheda.voci[+b.dataset.voce]));
+  }
+  async function vediPagina(d, v) {
+    const b = await blobDi(d); if (!b) { avviso('Documento non trovato su questo telefono'); return; } if (!ePdf(d, b)) { vediQui(d.id); return; } avviso('Apro la pagina ' + v.p + '…');
+    try { const lib = await pdfLib(), pdf = await lib.getDocument({ data: new Uint8Array(await b.arrayBuffer()) }).promise, pg = await pdf.getPage(Math.min(v.p, pdf.numPages)), v0 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: 1200 / v0.width }), c = document.createElement('canvas');
+      c.width = Math.round(vp.width); c.height = Math.round(vp.height); await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise; const u = URL.createObjectURL(await new Promise(r => c.toBlob(r, 'image/jpeg', .85))), tot = pdf.numPages; try { pdf.destroy(); } catch (e) {}
+      apriZoom(d.nome, [[`Pagina ${v.p} di ${tot} · cerca: «${v.c}»`, u]]); } catch (e) { avviso('Non riesco ad aprire questa pagina'); }
+  }
+  const bloccoScheda = (d) => `<div class="sk" data-scheda="${esc(d.id)}">${corpoScheda(d)}</div>`;
   async function provaZotac() {
     const base = zotacUrl(); if (!base) { toast('Scrivi prima l\'indirizzo della Zotac'); return; }
     try { const r = await fetch(base + '/salute', { cache: 'no-store' }); toast(r.ok ? 'Zotac raggiungibile ✓' : 'La Zotac risponde con errore ' + r.status); }
@@ -8284,14 +8403,18 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     if (g != null && dal && !superato) { const tot = Math.max(1, g - gg(dal)); barra = `<div class="bb"><i class="${g <= 60 ? 'at' : ''}" style="transform:scaleX(${g < 0 ? 0 : Math.max(0, Math.min(1, g / tot)).toFixed(3)})"></i></div>`; }
     const grande = superato ? 'concluso' : g == null ? 'nessuna' : g < 0 ? `scaduto da ${-g} gg` : g === 0 ? 'oggi' : 'tra ' + durata(g);
     const campi = Object.entries(y.dati).map(([k, x]) => `<div class="campo${String(x.v).length > 14 ? ' lungo' : ''}"><label>${esc(String(x.etichetta || k).toUpperCase())}</label>${k === 'garanzie' ? `<textarea data-k="garanzie" rows="${1 + Math.floor(String(x.v).length / 34)}">${esc(x.v)}</textarea>` : `<input data-k="${esc(k)}" value="${esc(/^\d{4}-\d\d-\d\d$/.test(x.v) ? dataIt(x.v) : x.v)}">`}</div>`).join('');
-    const collegati = docs.filter(d => y.docs.includes(d.id));
+    const collegati = docs.filter(d => y.docs.includes(d.id)), delFasc = docs.filter(d => d.contratto === c.id && d.stato === 'confermato');
+    const altriAnni = delFasc.filter(d => d.natura === 'regole' && !y.docs.includes(d.id));   // le regole valgono per tutti gli anni
+    const conScheda = collegati.concat(altriAnni).filter(d => haScheda(d) || (d.pagine > 6 && !SENZA_REGOLE.includes((d.dati || {}).categoria)));
     const D = apriDet(`<div class="tt" style="--c:${GRUPPI[gi].c}"><button type="button" class="tondo" id="pvdDetInd" aria-label="Indietro">‹</button><span class="barra"></span>
         <div style="min-width:0"><h2>${esc(c.title)}</h2><div class="sub">${esc(GRUPPI[gi].t)}</div></div></div>
       <div class="corpo" style="--c:${GRUPPI[gi].c}">${K.length > 1 || (K[0] && K[0] !== 'altro') ? segnalibri(K, sel, 'data-anno') : ''}
         <div class="scad ${g != null && g < 0 && !superato ? 'ko' : ''}"><small>${multa ? 'TERMINE DI PAGAMENTO' : 'SCADENZA'}</small><b>${esc(grande)}</b>
         <div class="q"><input type="date" id="pvdScad" value="${esc(y.scad || '')}" aria-label="Data di scadenza"></div>${barra}</div>
         <div class="griglia">${campi}${ultimo ? `<div class="campo"><label>STATO</label><input id="pvdStatoF" value="${esc(c.status || '')}"></div>` : ''}</div>
+        ${conScheda.map(d => `<div class="lab-det">${esc((d.natura === 'misto' ? 'Regole del documento' : d.scheda && d.scheda.nome || nomeRegole(d.dati ? d.dati.categoria : '')).toUpperCase())}</div>${bloccoScheda(d)}`).join('')}
         ${elencoDocsDet(collegati, sel === 'altro' ? 'Documenti' : 'Documenti ' + sel)}
+        ${altriAnni.length ? elencoDocsDet(altriAnni, 'Regole, senza data') : ''}
         ${c.docName && ultimo ? `<button type="button" class="anteprima riga" id="pvdVecchio">${svg('pdf')} <span>${esc(c.docName)}</span></button>` : ''}
         <button type="button" class="elimina" id="pvdElimina">Elimina fascicolo${K.length > 1 ? ' (tutti gli anni)' : ''}</button></div>
       <div class="azioni"><button type="button" class="si" id="pvdSalva">Salva e chiudi</button></div>`);
@@ -8331,19 +8454,24 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return `<div class="campo ${cls}${x && String(x.v).length > 14 ? ' lungo' : ''}"><label>${esc(lab)}${nota ? ` · <em>${nota}</em>` : ''}</label>${facolt ? `<textarea data-f="${f}" rows="${x && String(x.v).length > 32 ? 1 + Math.ceil(String(x.v).length / 34) : 1}" placeholder="solo responsabilità civile">${esc(x ? x.v : '')}</textarea>` : `<input data-f="${f}" type="${tipo}" value="${esc(x ? x.v : '')}">`}</div>`; };
     const pp = cat.k === 'finanziamento' && a.piano, rp = pp ? [pp.k ? `rata ${pp.k} di ${pp.n}` : pp.n ? pp.n + ' rate' : '', pp.rata ? 'da ' + euro(pp.rata) : '', pp.prima && !pp.k ? 'la prima il ' + dataIt(pp.prima) : '', pp.maxi ? 'maxirata ' + euro(pp.maxi) : ''].filter(Boolean).join(', ') : '';
     const D = apriDet(`<div class="tt" style="--c:${GRUPPI[gi].c}"><button type="button" class="tondo" id="pvdDetInd" aria-label="Indietro">‹</button><span class="barra"></span>
-        <div style="min-width:0"><h2>${esc(cat.titolo)}</h2><div class="sub"><b style="color:var(--nuovo)">da confermare</b> · ${esc(metodo)}${d.zotac ? ' · riletto dalla Zotac' : ''}</div><div class="sub" id="pvdConta">${inCoda ? testoCoda() : ''}</div></div></div>
+        <div style="min-width:0"><h2${haScheda(d) ? ` data-nome="${esc(d.id)}"` : ''}>${esc(d.natura === 'regole' && d.scheda && d.scheda.nome || cat.titolo)}</h2><div class="sub"><b style="color:var(--nuovo)">da confermare</b> · ${d.natura === 'regole' ? esc(nomeRegole(cat.k)) : esc(metodo) + (d.zotac ? ' · controllato dalla Zotac' : '')}</div><div class="sub" id="pvdConta">${inCoda ? testoCoda() : ''}</div></div></div>
       <div class="corpo" style="--c:${GRUPPI[gi].c}">
         <button type="button" class="foglio" id="pvdVedi" aria-label="Ingrandisci il documento"><img id="pvdFoglio" alt=""><span>${esc(d.nome)}</span><i>ingrandisci</i></button>
         ${copia ? `<div class="copia"><b>Sembra già presente</b>Assomiglia a «${esc(copia.nome)}»${copia.stato === 'confermato' ? ', già nel fascicolo' : ', ancora da confermare'}. Se è lo stesso documento, scartalo.</div>` : ''}
         ${estranea ? `<div class="copia"><b>Non sembra una polizza dell'auto</b>Pare una polizza ${esc(({ casa: 'della casa', vita: 'vita', salute: 'sulla salute', viaggio: 'di viaggio', animali: 'per animali', professionale: 'professionale' })[estranea] || '')}: qui tengo solo i documenti della Duster.</div>` : ''}
         <div class="campo lungo ${a.catConf === 'media' || a.catConf === 'bassa' ? 'at' : ''}"><label>CHE DOCUMENTO È${a.catConf === 'media' || a.catConf === 'bassa' ? ' · <em>da verificare</em>' : ''}</label>
           <select id="pvdCat">${CATEGORIE.map(c => `<option value="${c.k}"${c.k === cat.k ? ' selected' : ''}>${esc(c.titolo)}</option>`).join('')}</select></div>
-        <div class="griglia" style="margin-top:8px">${CAMPI_P.map(campo).join('')}</div>
+        ${d.natura === 'regole' ? '' : `<div class="griglia" style="margin-top:8px">${CAMPI_P.map(campo).join('')}</div>`}
+        ${haScheda(d) && !d.errore ? bloccoScheda(d) : ''}
+        ${d.natura === 'regole' ? `<div class="sk-manca"><b>Mancano i dati tuoi</b><p>${ASS.includes(cat.k) ? 'Decorrenza, scadenza e targa stanno nella <strong>Dichiarazione di Adesione</strong> o nel certificato: il foglio firmato, non questo.' : 'Date, numero e importo stanno nel <strong>tuo contratto</strong> o nella fattura: qui ci sono solo le regole.'}</p><button type="button" class="sk-tasto" id="pvdAltro">Carica il foglio con i miei dati</button><button type="button" class="sk-altre" id="pvdHaDati">I miei dati sono qui dentro</button></div>` : ''}
         ${rp ? `<div class="nota-det"><b>Ho trovato:</b> ${esc(rp)}. Dopo la conferma ti propongo il piano da approvare.</div>` : ''}
-        ${a.nota ? `<div class="nota-det at">${esc(a.nota)}</div>` : ''}${inCoda ? '<div class="nota-det">Non è ancora salvato: entra nel telefono solo se confermi.</div>' : ''}</div>
+        ${a.nota ? `<div class="nota-det at">${esc(a.nota)}</div>` : ''}${inCoda ? `<div class="nota-det">Non è ancora salvato: entra nel telefono solo se confermi.${d.natura === 'regole' ? ' Non crea scadenze.' : ''}</div>` : ''}</div>
       <div class="azioni">${copia || estranea ? `<button type="button" class="si" id="pvdScar">${copia ? 'Scarta la copia' : 'Scarta'}</button><button type="button" class="no neutro" id="pvdConf">${copia ? 'È diverso' : 'È dell’auto'}</button>` : '<button type="button" class="si" id="pvdConf">Conferma</button><button type="button" class="no" id="pvdScar">Scarta</button>'}</div>`);
     foglioDi(d).then(u => { const i = $('pvdFoglio'); if (i && u && trovaDoc(id) === d) { i.src = u; i.parentElement.classList.add('c'); } });
     $('pvdDetInd').onclick = indietro; $('pvdVedi').onclick = () => vediQui(d.id);
+    D.querySelectorAll('[data-scheda]').forEach(el => agganciaScheda(el, d));
+    if ($('pvdAltro')) $('pvdAltro').onclick = () => { if (lavoro) avviso('Sto ancora leggendo: aspetta un momento'); else inputFile().click(); };
+    if ($('pvdHaDati')) $('pvdHaDati').onclick = () => { leggi(); d.natura = 'misto'; if (!inCoda) salvaDocs(); dettaglioProposta(id); };
     const leggi = () => { a.categoria = $('pvdCat').value; D.querySelectorAll('.corpo [data-f]').forEach(inp => { const v = inp.value.trim(), x = a.campi[inp.dataset.f]; if (!x || String(x.v) !== v) a.campi[inp.dataset.f] = v ? { v, c: 'utente' } : null; }); if (!inCoda) salvaDocs(); };
     D.querySelectorAll('.corpo [data-f]').forEach(el => el.addEventListener('change', leggi));
     $('pvdCat').addEventListener('change', () => { leggi(); a.catConf = 'utente'; a.nonAuto = ''; delete a.piano; dettaglioProposta(id); });
@@ -8365,8 +8493,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     const a = d.analisi, cat = CAT[a.categoria] || CAT.altro, v = (f) => a.campi[f] ? String(a.campi[f].v).trim() : '';
     if (d._file) { await saveMediaBlob('doc_' + d.id, d._file); if (!await loadMediaBlob('doc_' + d.id)) throw new Error('non salvato'); }
     d.dati = { categoria: a.categoria, scadenza: (ET_CAT[cat.k] || {}).scadenza === null ? '' : v('scadenza'), decorrenza: v('decorrenza'), importo: v('importo'), ente: v('ente'), numero: v('numero'), targa: v('targa'), garanzie: cat.k === 'rca' || cat.k === 'polizza' ? v('garanzie') : '' };
-    const piano = a.piano; delete a.piano; delete d._file; delete d._testo; delete d._copia; d.stato = 'confermato';
-    if (d._intero) { const tx = d._intero; delete d._intero; try { await saveMediaBlob('testo_' + d.id, new Blob([tx], { type: 'text/plain' })); } catch (e) {} }
+    const piano = a.piano; delete a.piano; const intero = d._intero; delete d._file; delete d._testo; delete d._copia; d.stato = 'confermato';
+    if (intero) { try { await saveMediaBlob('testo_' + d.id, new Blob([intero], { type: 'text/plain' })); } catch (e) {} delete d._intero; }
     const q = coda.indexOf(d); if (q >= 0) coda.splice(q, 1); if (!docs.includes(d)) docs.push(d);
     if (cat.k === 'pneumatici') { d.contratto = 'gomme'; const t = trenoOra(); t.docs = t.docs || []; if (!t.docs.includes(d.id)) t.docs.push(d.id); salvaGom(); salvaDocs(); salva(); return 'gomme'; }
     let c = hudContracts.find(x => x.title === cat.titolo);
@@ -8452,7 +8580,9 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     return `<div class="lab-det">${esc((et || 'Documenti').toUpperCase())} (${L.length})</div>` + (L.length ? L.map(d => `<div class="allegato"><button type="button" class="anteprima riga" data-vedi="${esc(d.id)}">${svg('pdf')} <span>${esc(d.nome)}</span></button><button type="button" class="tondo piccolo" data-togli="${esc(d.id)}" aria-label="Togli documento">✕</button></div>`).join('')
       : '<div class="vuoto-det">Nessun documento: caricalo dal pannello.</div>');
   }
+  const schedeFin = (c) => docs.filter(d => (c.docs || []).includes(d.id) && (haScheda(d) || d.pagine > 6)).map(d => '<div class="lab-det">CONDIZIONI DEL CONTRATTO</div>' + bloccoScheda(d)).join('');
   function agganciaDocsDet(D) {
+    D.querySelectorAll('[data-scheda]').forEach(el => { const d = trovaDoc(el.dataset.scheda); if (d) agganciaScheda(el, d); });
     D.querySelectorAll('[data-vedi]').forEach(b => b.onclick = () => vediQui(b.dataset.vedi));
     D.querySelectorAll('[data-togli]').forEach(b => b.onclick = () => { togliDoc(b.dataset.togli); indietro(); setTimeout(disegnaGruppi, 260); avviso('Documento tornato tra quelli da confermare'); });
   }
@@ -8537,11 +8667,15 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         const T = r.testo.split('\f').slice(0, 40).join(''); d.testo = T.slice(0, 12000); d._testo = T; d._intero = r.testo; d.monco = !!r.monco; d.regole = 28; d.metodo = r.metodo; d.ocrConf = r.ocrConf; d.pagine = r.pagine; d.analisi = analizza(T, f.name);
       } catch (e) { d.errore = (e && e.message) || 'lettura non riuscita'; d.testo = ''; d.analisi = analizza('', f.name); }
       const pers = personale(d.testo, d.nome, d.analisi); if (pers) { rifiuta(pers + ': documento personale, non salvato'); continue; }
-      if (!d.errore && zotacUrl() && incerto(d.analisi)) { stato(`Documento ${i + 1} di ${files.length}: lo faccio rileggere alla Zotac`); await rileggiZotac(d); }
+      const pre = `Documento ${i + 1} di ${files.length}: `;
+      if (!d.errore && await zotacViva()) { stato(pre + 'lo controlla la Zotac'); await rileggiZotac(d, (t) => stato(pre + t.toLowerCase())); }
+      if (!d.errore) { let n = naturaDi(String(d._intero || ''), d.nome, d.analisi, d.pagine); const z = d._naturaZ; delete d._naturaZ;
+        if (z === 'regole' && n !== 'regole' && !d.analisi.campi.targa && d.pagine > 2) n = 'regole'; else if (z === 'misto' && n === 'dati' && d.pagine > 3) n = 'misto';
+        applicaNaturaDoc(d, n); }
       const s = somigliante(d); if (s) d._copia = s.id;
-      d._file = f; coda.push(d); ok++; lavoro.fatto = i + 1;
+      d._file = f; coda.push(d); ok++; if (haScheda(d) && !d.errore) { if (zotacUrl()) faiScheda(d); else d.schedaErr = 'spenta'; } lavoro.fatto = i + 1;
       const gi = gruppoCat(d.analisi.categoria); attivo = gi; aperti.add(gi); disegnaGruppi(); disegnaLetture();
-      if (!$('pvdDet').classList.contains('su') || $('pvdDet').dataset.pagina === 'attesa') dettaglioProposta(d.id); else aggiornaContaCoda();
+      if (!$('pvdDet').classList.contains('su') || !$('pvdDet').querySelector('#pvdConf')) dettaglioProposta(d.id); else aggiornaContaCoda();
     }
     await chiudiOcr(); lavoro = null; disegnaLetture(); aggiornaContaCoda();
     if (!ok) avviso(no.length === 1 ? 'Non aggiunto: ' + no[0].m : no.length + ' file non aggiunti: guarda il motivo in alto');
@@ -8820,7 +8954,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     const testa = `<div class="tt" style="--c:${col}"><button type="button" class="tondo" id="pvdDetInd" aria-label="Indietro">‹</button><span class="barra"></span><div style="min-width:0"><h2>Finanziamento</h2><div class="sub">${S ? 'Piano rate approvato' : c && c.piano ? 'Piano da approvare' : 'Nessun piano ancora'}</div></div></div>`;
     if (!S) {
       const D = apriDet(testa + `<div class="corpo" style="--c:${col}"><div class="nota-det">${c && c.piano ? 'Ho preparato un piano dal contratto: controllalo e approvalo.' : 'Carica il contratto o il piano di ammortamento: leggo rate e scadenze e ti propongo il piano da approvare.'}</div>
-        ${c ? elencoDocsDet(docs.filter(d => (c.docs || []).includes(d.id))) : ''}</div>
+        ${c ? schedeFin(c) + elencoDocsDet(docs.filter(d => (c.docs || []).includes(d.id))) : ''}</div>
         <div class="azioni"><button type="button" class="si" id="pvdF1">${c && c.piano ? 'Controlla il piano' : 'Carica contratto'}</button><button type="button" class="no neutro" id="pvdF2">A mano</button></div>`);
       $('pvdDetInd').onclick = indietro; agganciaDocsDet(D);
       $('pvdF1').onclick = () => c && c.piano ? paginaPiano() : inputFile().click(); $('pvdF2').onclick = () => { creaFin(); salva(); paginaPiano(); };
@@ -8836,7 +8970,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       ${segnalibri(K, sel, 'data-anno')}
       ${S.L.filter(r => r.data.startsWith(sel)).map(r => `<button type="button" class="rata ${r.stato}" data-rata="${r.n}"><span>${esc(nomeRata(r))} · ${dataIt(r.data)}</span><span>${euro(r.importo)} <em>${ET_ST[r.stato]}</em></span></button>`).join('')}
       <div class="nota-det">Tocca una rata per cambiarne lo stato. «Presunta» vuol dire che la scadenza è passata e la considero pagata.${p.maxi > 0 ? '' : ' Nel piano non c’è una maxirata finale.'}</div>
-      ${elencoDocsDet(docs.filter(d => (c.docs || []).includes(d.id)))}
+      ${schedeFin(c)}${elencoDocsDet(docs.filter(d => (c.docs || []).includes(d.id)))}
       <button type="button" class="elimina" id="pvdElimina">Elimina finanziamento</button></div>
       <div class="azioni"><button type="button" class="si" id="pvdF1">Modifica piano</button></div>`);
     $('pvdDetInd').onclick = indietro; $('pvdF1').onclick = () => paginaPiano(); agganciaDocsDet(D);
