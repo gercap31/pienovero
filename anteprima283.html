@@ -1849,6 +1849,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 #pvd .sk ul{list-style:none;margin:0;padding:0}#pvd .sk li{display:flex;gap:10px;align-items:flex-start}#pvd .sk li>span{flex:1;min-width:0;padding:6px 0;overflow-wrap:anywhere}#pvd .sk li b{color:#fff}
 #pvd .sk-pag{flex:none;min-width:56px;min-height:36px;padding:0 6px;border:0;background:none;color:#5eead4;font:700 13px 'Chakra Petch';white-space:nowrap;cursor:pointer;text-align:right}
 #pvd .sk-c{display:block;font-style:normal;font-size:12.5px;color:var(--ambra)}
+#pvd .sk-copia{display:block;font-size:12.5px;color:#b8c4d6}#pvd .sk-pratica h3{color:#c4b5fd}
 #pvd .sk-altre{min-height:44px;padding:0;border:0;background:none;color:#5eead4;font:700 14px 'Chakra Petch';cursor:pointer}
 #pvd .sk-tasto{width:100%;min-height:46px;margin-top:10px;border-radius:13px;border:1px solid rgba(94,234,212,.5);background:none;color:#99f6e4;font:700 15px 'Chakra Petch';cursor:pointer}
 #pvd .sk-lav{padding:13px;border-radius:14px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.4)}#pvd .sk-lav b,#pvd .sk-lav span,#pvd .sk-lav small{display:block}#pvd .sk-lav small{margin-top:8px;font-size:13px;color:#b8c4d6}
@@ -8059,12 +8060,18 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     for (let g = 0; ; g++) {
       const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), attesa); let r;
       try { r = await fetch(base + percorso, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dati) }); if (r.ok) return await r.json(); }
-      catch (e) { throw new Error(e && e.name === 'AbortError' ? 'lenta' : 'irraggiungibile'); } finally { clearTimeout(tm); }
+      catch (e) { if (e && e.name === 'AbortError') throw new Error('lenta'); if (g >= 2) throw new Error('irraggiungibile'); r = null; } finally { clearTimeout(tm); }
+      if (!r) {   // collegamento caduto, per esempio perche' hai cambiato app: aspetto che torni in primo piano e rifaccio solo questa parte
+        if (dillo) dillo('Collegamento interrotto: riprovo'); while (document.hidden) await pausa(500); await pausa(2500); continue; }
       if (r.status === 404) throw new Error('vecchia');
       const j = await r.json().catch(() => null);
       if (r.status !== 503 || !j || !j.riprova || g >= 7) throw new Error(j && j.titolo && !j.riprova ? 'occupata' : 'errore');
       if (dillo) dillo(j.titolo); await pausa(12000);
     }
+  }
+  async function zotacViva() {   // risposta in pochi secondi, altrimenti si va avanti senza
+    const base = zotacUrl(); if (!base) return false; const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 7000);
+    try { return (await fetch(base + '/salute', { cache: 'no-store', signal: ctl.signal })).ok; } catch (e) { return false; } finally { clearTimeout(tm); }
   }
   async function rileggiZotac(d, dillo) {
     try {
@@ -8080,24 +8087,25 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   }
 
   // ---------- la scheda delle regole: che cosa copre, limiti, esclusioni, obblighi, durata ----------
-  const ORDINE_S = ['limiti', 'copre', 'esclude', 'obblighi', 'durata'];
+  const ORDINE_S = ['limiti', 'copre', 'esclude', 'obblighi', 'pratica', 'durata'];
   function titoliScheda(k) {
-    const T = { copre: 'Che cosa copre', limiti: 'Limiti e importi', esclude: 'Che cosa non copre', obblighi: 'Se succede', durata: 'Durata e disdetta' };
-    if (k === 'garanzia' || k === 'garanzia_gpl') Object.assign(T, { esclude: 'Esclusioni e decadenza', obblighi: 'Che cosa devi fare', durata: 'Durata' });
-    if (k === 'finanziamento') Object.assign(T, { copre: 'Che cosa prevede', limiti: 'Costi e condizioni', esclude: 'Attenzione a', obblighi: 'Che cosa devi fare', durata: 'Durata, recesso, estinzione' });
+    const T = { copre: 'Che cosa copre', limiti: 'Limiti e importi', esclude: 'Che cosa non copre', obblighi: 'Che cosa devi fare', pratica: 'Dopo la denuncia', durata: 'Durata e disdetta' };
+    if (k === 'garanzia' || k === 'garanzia_gpl') Object.assign(T, { esclude: 'Esclusioni e decadenza', obblighi: 'Che cosa devi fare', pratica: 'Come funziona l’intervento', durata: 'Durata' });
+    if (k === 'finanziamento') Object.assign(T, { copre: 'Che cosa prevede', limiti: 'Costi e condizioni', esclude: 'Attenzione a', obblighi: 'Che cosa devi fare', pratica: 'Come funziona', durata: 'Durata, recesso, estinzione' });
     return T;
   }
   const NOMI_REGOLE = { garanzia: 'Libretto di garanzia', garanzia_gpl: 'Garanzia impianto', finanziamento: 'Condizioni del finanziamento' };
   const nomeRegole = (k) => ASS.includes(k) ? 'Set informativo' : NOMI_REGOLE[k] || 'Documento con regole';
   const lavScheda = new Map();   // id documento -> { msg, p } mentre la Zotac legge
   const PERCHE = { spenta: 'La rilettura con la Zotac è spenta: attivala dall’ingranaggio.', irraggiungibile: 'La Zotac non risponde: spenta, fuori rete o servizio fermo.', lenta: 'La Zotac ci sta mettendo troppo.',
-    vecchia: 'Il servizio sulla Zotac è una versione vecchia: serve la 1.3.', occupata: 'La scheda grafica della Zotac è occupata da un altro programma.', errore: 'La Zotac ha risposto con un errore.' };
+    vecchia: 'Il servizio sulla Zotac è una versione vecchia: serve la 1.3.3.', occupata: 'La scheda grafica della Zotac è occupata da un altro programma.', errore: 'La Zotac ha risposto con un errore.' };
   let filaScheda = Promise.resolve();
   function faiScheda(d) {   // una alla volta, senza bloccare l'app
     if (lavScheda.has(d.id)) return filaScheda; lavScheda.set(d.id, { msg: 'In attesa della Zotac', p: 0 }); mostraScheda(d);
     filaScheda = filaScheda.then(() => leggiScheda(d)).catch(() => {}); return filaScheda;
   }
-  async function leggiScheda(d) {
+  async function leggiScheda(d) { let sveglia = null; try { sveglia = await navigator.wakeLock.request('screen'); } catch (e) {} try { await leggiScheda0(d); } finally { try { sveglia && sveglia.release(); } catch (e) {} } }
+  async function leggiScheda0(d) {
     const di = (msg, p) => { const l = lavScheda.get(d.id) || {}; lavScheda.set(d.id, { msg, p: p == null ? l.p || 0 : p }); mostraScheda(d); };
     d.schedaErr = '';
     try {
@@ -8110,7 +8118,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       }
       di('Tolgo i doppioni', parti / (parti + 1));
       const j = voci.length ? await mandaZotac('/scheda', { voci }, 120000, (t) => di(t)) : { voci: [] };
-      d.scheda = { v: 1, nome, voci: (j.voci || []).map(x => ({ s: x.s, t: x.t, v: x.v || '', c: String(x.c || '').slice(0, 220), p: x.p, q: x.q ? 1 : 0, k: x.k || (x.s === 'limiti' && /€|euro/i.test(x.v || '')) ? 1 : 0 })), pagine: d.pagine || 0, saltate, tagliato: tagliato || !!d.monco };
+      d.scheda = { v: 1, nome, voci: (j.voci || []).map(x => ({ s: x.s, t: x.t, v: x.v || '', c: String(x.c || '').slice(0, 220), p: x.p, q: x.q ? 1 : 0, a: x.a || '', l: x.l ? 1 : 0, k: x.k || (x.s === 'limiti' && /€|euro/i.test(x.v || '')) ? 1 : 0 })), pagine: d.pagine || 0, saltate, tagliato: tagliato || !!d.monco };
     } catch (e) { d.schedaErr = PERCHE[e && e.message] ? e.message : 'errore'; }
     lavScheda.delete(d.id); if (docs.includes(d)) salvaDocs(); mostraScheda(d, true);
   }
@@ -8125,7 +8133,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     if (l) return `<div class="sk-lav"><b>La Zotac sta leggendo</b><span>${esc(l.msg)}</span><div class="bar"><i style="transform:scaleX(${Math.max(.04, l.p).toFixed(3)})"></i></div><small>Puoi confermare anche adesso: la scheda si completa da sola, se l’app resta aperta.</small></div>`;
     if (!S) return `<div class="sk-lav"><b>Scheda non ancora preparata</b><span>${esc(PERCHE[d.schedaErr] || 'La Zotac può leggere il documento e ricavarne le regole principali.')}</span><button type="button" class="sk-tasto" data-fai>Prepara la scheda</button></div>`;
     const T = titoliScheda(k), pag = (v) => v.p ? `<button type="button" class="sk-pag" data-voce="${S.voci.indexOf(v)}" aria-label="Apri pagina ${v.p}">pag. ${v.p}</button>` : '';
-    const cond = (v) => v.q ? '<em class="sk-c">C’è una condizione: leggi la pagina</em>' : '';
+    const cond = (v) => v.q ? '<em class="sk-c">C’è una condizione: leggi la pagina</em>' : v.a ? '<em class="sk-c">Il testo aggiunge: «' + esc(v.a) + '»</em>' : '';
     const scopo = S.voci.find(v => v.s === 'scopo' && v.k), soldiV = S.voci.filter(v => v.s === 'limiti' && v.k && /€|euro/i.test(v.v)).slice(0, 2);
     let h = `<div class="sk-letto">${svg('pdf')}<span><b>Letto dalla Zotac</b><small>${S.pagine ? `${S.pagine} pagine` : ''}${S.saltate ? `, saltate ${S.saltate} di privacy` : ''}${S.tagliato ? ' · <em>non per intero</em>' : ''}</small></span></div>`;
     if (!S.voci.length) return h + '<div class="nota-det at">Non ho trovato regole che superassero il controllo sul testo. Puoi comunque fare domande a voce sul documento.</div><button type="button" class="sk-tasto" data-fai>Riprova</button>';
@@ -8134,7 +8142,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     ORDINE_S.forEach(s => {
       const V = S.voci.filter(v => v.s === s && !soldiV.includes(v)), su = V.filter(v => v.k), giu = V.filter(v => !v.k); if (!V.length) return;
       const riga = (v) => `<li><span>${esc(v.t)}${v.v && !v.t.toLowerCase().includes(v.v.toLowerCase()) ? ` <b>${esc(v.v)}</b>` : ''}${cond(v)}</span>${pag(v)}</li>`;
-      h += `<section class="sk-s sk-${s}"><h3>${esc(T[s])}</h3><ul>${(su.length ? su : giu).map(riga).join('')}</ul>${su.length && giu.length ? `<ul hidden>${giu.map(riga).join('')}</ul><button type="button" class="sk-altre" data-altre>${giu.length === 1 ? 'Vedi un’altra voce' : 'Vedi altre ' + giu.length + ' voci'}</button>` : ''}</section>`; });
+      h += `<section class="sk-s sk-${s}"><h3>${esc(T[s])}</h3>${V.some(v => v.l) ? '<small class="sk-copia">Elenco copiato dal documento, parola per parola</small>' : ''}<ul>${(su.length ? su : giu).map(riga).join('')}</ul>${su.length && giu.length ? `<ul hidden>${giu.map(riga).join('')}</ul><button type="button" class="sk-altre" data-altre>${giu.length === 1 ? 'Vedi un’altra voce' : 'Vedi altre ' + giu.length + ' voci'}</button>` : ''}</section>`; });
     return h + '<div class="nota-det">Può mancare qualcosa: se una voce non c’è, controlla il documento. Fa fede la pagina originale: toccala per leggerla.</div>';
   }
   function agganciaScheda(el, d) {
@@ -8670,14 +8678,14 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       } catch (e) { d.errore = (e && e.message) || 'lettura non riuscita'; d.testo = ''; d.analisi = analizza('', f.name); }
       const pers = personale(d.testo, d.nome, d.analisi); if (pers) { rifiuta(pers + ': documento personale, non salvato'); continue; }
       const pre = `Documento ${i + 1} di ${files.length}: `;
-      if (!d.errore && zotacUrl()) { stato(pre + 'lo controlla la Zotac'); await rileggiZotac(d, (t) => stato(pre + t.toLowerCase())); }
+      if (!d.errore && await zotacViva()) { stato(pre + 'lo controlla la Zotac'); await rileggiZotac(d, (t) => stato(pre + t.toLowerCase())); }
       if (!d.errore) { let n = naturaDi(String(d._intero || ''), d.nome, d.analisi, d.pagine); const z = d._naturaZ; delete d._naturaZ;
         if (z === 'regole' && n !== 'regole' && !d.analisi.campi.targa && d.pagine > 2) n = 'regole'; else if (z === 'misto' && n === 'dati' && d.pagine > 3) n = 'misto';
         applicaNaturaDoc(d, n); }
       const s = somigliante(d); if (s) d._copia = s.id;
       d._file = f; coda.push(d); ok++; if (haScheda(d) && !d.errore) { if (zotacUrl()) faiScheda(d); else d.schedaErr = 'spenta'; } lavoro.fatto = i + 1;
       const gi = gruppoCat(d.analisi.categoria); attivo = gi; aperti.add(gi); disegnaGruppi(); disegnaLetture();
-      if (!$('pvdDet').classList.contains('su') || $('pvdDet').dataset.pagina === 'attesa') dettaglioProposta(d.id); else aggiornaContaCoda();
+      if (!$('pvdDet').classList.contains('su') || !$('pvdDet').querySelector('#pvdConf')) dettaglioProposta(d.id); else aggiornaContaCoda();
     }
     await chiudiOcr(); lavoro = null; disegnaLetture(); aggiornaContaCoda();
     if (!ok) avviso(no.length === 1 ? 'Non aggiunto: ' + no[0].m : no.length + ' file non aggiunti: guarda il motivo in alto');
