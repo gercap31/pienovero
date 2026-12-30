@@ -8086,12 +8086,15 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return usaZotac(d, j);
     } catch (e) { return false; }
   }
-  function usaZotac(d, j) {
+  function usaZotac(d, j, daCartella) {
       if (!j || typeof j !== 'object') return false; const a = d.analisi, jc = j.campi || {};
-      if (j.categoria && CAT[j.categoria] && !(a.catConf === 'alta' && ASS.includes(a.categoria))) { a.categoria = j.categoria; a.catConf = 'alta'; }
+      if (j.categoria && CAT[j.categoria] && (j.certo || !(a.catConf === 'alta' && ASS.includes(a.categoria)))) { a.categoria = j.categoria; a.catConf = 'alta'; }
       ['scadenza', 'decorrenza', 'importo', 'targa', 'numero', 'ente'].forEach(f => { const x = a.campi[f], z = jc[f] ? String(jc[f]) : '';
         if (z) a.campi[f] = { v: z, c: x && f !== 'ente' && f !== 'numero' && String(x.v) !== z ? 'media' : 'zotac' };   // telefono e Zotac non concordano: lo controlli tu
         else if (x && x.c === 'alta' && f !== 'ente') x.c = 'media'; });
+      if (daCartella && !jc.importo && ASS.includes(a.categoria)) delete a.campi.importo;   // meglio vuoto che un importo qualsiasi
+      if (a.categoria === 'libretto' && a.campi.numero && !/^[A-HJ-NPR-Z0-9]{17}$/.test(String(a.campi.numero.v))) delete a.campi.numero;
+      if (a.campi.ente && /\sN[°.]\s/.test(String(a.campi.ente.v))) a.campi.ente.v = String(a.campi.ente.v).split(/\sN[°.]\s/)[0].trim();
       if (j.natura && !SENZA_REGOLE.includes(a.categoria)) d._naturaZ = j.natura;
       if (j.nota) { a.nota = String(j.nota).slice(0, 200); if (a.campi.scadenza) a.campi.scadenza.c = 'media'; }
       d.zotac = true; return true;
@@ -8109,7 +8112,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   const nomeRegole = (k) => ASS.includes(k) ? 'Set informativo' : NOMI_REGOLE[k] || 'Documento con regole';
   const lavScheda = new Map();   // id documento -> { msg, p } mentre la Zotac legge
   const PERCHE = { spenta: 'La rilettura con la Zotac è spenta: attivala dall’ingranaggio.', irraggiungibile: 'La Zotac non risponde: spenta, fuori rete o servizio fermo.', lenta: 'La Zotac ci sta mettendo troppo.',
-    vecchia: 'Il servizio sulla Zotac è una versione vecchia: serve la 1.4.0.', occupata: 'La scheda grafica della Zotac è occupata da un altro programma.', errore: 'La Zotac ha risposto con un errore.' };
+    vecchia: 'Il servizio sulla Zotac è una versione vecchia: serve la 1.4.3.', occupata: 'La scheda grafica della Zotac è occupata da un altro programma.', errore: 'La Zotac ha risposto con un errore.' };
   let filaScheda = Promise.resolve();
   function faiScheda(d) {   // una alla volta, senza bloccare l'app
     if (lavScheda.has(d.id)) return filaScheda; lavScheda.set(d.id, { msg: 'In attesa della Zotac', p: 0 }); mostraScheda(d);
@@ -8473,7 +8476,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   function dettaglioProposta(id) {
     const d = trovaDoc(id); if (!d) return; const a = d.analisi || (d.analisi = { categoria: 'altro', campi: {} }), cat = CAT[a.categoria] || CAT.altro, gi = gruppoCat(cat.k), inCoda = coda.includes(d);
     const metodo = d.errore ? 'non letto: ' + d.errore : d.metodo === 'pdf' ? 'PDF con testo' : `foto o scansione · letta al ${d.ocrConf != null ? d.ocrConf + '%' : '—'}`;
-    if (cat.k === 'finanziamento' && !a.piano) { a.piano = leggiPiano(d._testo || d.testo || ''); if (a.piano.rata) a.campi.importo = { v: soldi(a.piano.rata), c: 'alta' }; const L = rateDi(a.piano), fine = L.length && !a.piano.k ? L[L.length - 1].data : a.piano.ultima; a.campi.scadenza = fine ? { v: fine, c: 'alta' } : null; }
+    if (cat.k === 'finanziamento' && !a.piano) { a.piano = leggiPiano(d._testo || d.testo || ''); if (a.piano.rata) a.campi.importo = { v: soldi(a.piano.rata), c: 'alta' }; if (a.piano.incasso && !a.nota) a.nota = 'A ogni rata si aggiungono ' + soldi(a.piano.incasso) + ' € di spese d’incasso.'; const L = rateDi(a.piano), fine = L.length && !a.piano.k ? L[L.length - 1].data : a.piano.ultima; a.campi.scadenza = fine ? { v: fine, c: 'alta' } : null; }
     const copia = d._copia ? trovaDoc(d._copia) : null, estranea = !copia && a.nonAuto;
     const campo = ([f, et0, tipo]) => { const E = ET_CAT[cat.k] || {}; if (f in E && E[f] === null) return ''; const facolt = f === 'garanzie'; if (facolt && cat.k !== 'rca' && cat.k !== 'polizza') return ''; const et = E[f] || et0, x = a.campi[f], lab = et || (f === 'ente' ? cat.ente : cat.numero).toUpperCase();
       const cls = !x ? (facolt ? 'lungo' : 'ko') : x.c === 'media' || x.c === 'bassa' ? 'at' : ''; const nota = !x ? (facolt ? '' : 'mancante') : cls === 'at' ? 'da verificare' : x.c === 'zotac' ? 'dalla Zotac' : '';
@@ -8694,7 +8697,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       if (segno !== ultimo) { ultimo = segno;
         $('pvdCartSub').textContent = !r.esiste ? 'cartella non trovata' : !F.length ? 'è vuota' : `${F.length} ${F.length === 1 ? 'documento' : 'documenti'}${attesa ? ' · ne devo leggere ancora ' + attesa : ' · letti tutti'}`;
         const riga = (x) => { const a = x.analisi || {}, k = CAT[a.categoria], c = a.campi || {};
-          const che = x.stato === 'foto' ? 'foto o scansione: la legge il telefono' : x.stato === 'letto' ? [k ? k.titolo : 'Da riconoscere', a.natura === 'regole' ? 'solo regole' : c.scadenza ? 'scade il ' + dataIt(c.scadenza) : ''].filter(Boolean).join(' · ') : '';
+          const che = x.stato === 'foto' ? 'foto o scansione: la legge il telefono' : x.stato === 'letto' ? [k ? k.titolo : 'Da riconoscere', a.natura === 'regole' ? 'solo regole' + (x.edizione ? ' · ed. ' + x.edizione : '') : c.scadenza ? 'scade il ' + dataIt(c.scadenza) : ''].filter(Boolean).join(' · ') : '';
           const s = x.gia ? (x.gia.stato === 'confermato' ? ['ok', 'già in PienoVero'] : ['at', 'da confermare']) : x.no ? ['', 'scartato · riprendi'] : x.stato === 'leggo' ? ['nu', 'la sto leggendo'] : x.stato === 'attesa' ? ['', 'in attesa'] : x.stato === 'errore' ? ['ko', x.perche || 'non letto'] : ['nu', 'nuovo'];
           return `<button type="button" class="ct-r" data-h="${esc(x.h)}"${x.pronto && !(x.gia && x.gia.stato === 'confermato') ? '' : ' disabled'}>${svg('pdf')}<span><b>${esc(x.nome)}</b>${che ? `<small>${esc(che)}</small>` : ''}</span><em class="${s[0]}">${esc(s[1])}</em></button>`; };
         box.innerHTML = (r.fermo ? `<div class="nota-det at">Lettura in pausa: ${esc(r.fermo)}</div>` : '') + (!r.esiste ? '<div class="nota-det at">Sulla Zotac non trovo la cartella <b>D:\\PIENOVERO\\documenti</b>.</div>' : !F.length ? '<div class="nota-det">Copia i PDF in <b>D:\\PIENOVERO\\documenti</b>: compaiono qui da soli.</div>' : F.map(riga).join('')) +
@@ -8714,6 +8717,10 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   }
 
   // ---------- ingestione: leggo, controllo, mostro subito l'anteprima; salvo solo dopo «Conferma» ----------
+  async function testoPronto(x) {   // il testo gia' pulito dalla Zotac: piu' veloce, e senza il testo nascosto dei moduli
+    if (x.stato !== 'letto') return null;
+    try { const j = await mandaZotac('/cartella/testo', { h: x.h }, 20000); return j && j.testo ? { testo: j.testo + '\n\f', metodo: 'pdf', ocrConf: null, pagine: x.pagine || 1, monco: false } : null; } catch (e) { return null; }
+  }
   async function ingerisci(files) {
     if (lavoro) { avviso('Sto ancora leggendo i documenti precedenti'); return; }
     if (!apertoP()) apriPannello(null);
@@ -8728,12 +8735,12 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       try { d.impronta = await impronta(f); } catch (e) {}
       const gemello = d.impronta && docs.concat(coda).find(x => x.impronta === d.impronta); if (gemello) { rifiuta('già presente come «' + gemello.nome + '»'); continue; }
       try {
-        const r = await leggiFile(f, i + 1, files.length);
+        const r = (f._zotac && await testoPronto(f._zotac)) || await leggiFile(f, i + 1, files.length);
         const T = r.testo.split('\f').slice(0, 40).join(''); d.testo = T.slice(0, 12000); d._testo = T; d._intero = r.testo; d.monco = !!r.monco; d.regole = 28; d.metodo = r.metodo; d.ocrConf = r.ocrConf; d.pagine = r.pagine; d.analisi = analizza(T, f.name);
       } catch (e) { d.errore = (e && e.message) || 'lettura non riuscita'; d.testo = ''; d.analisi = analizza('', f.name); }
       const pers = personale(d.testo, d.nome, d.analisi); if (pers) { rifiuta(pers + ': documento personale, non salvato'); continue; }
       const pre = `Documento ${i + 1} di ${files.length}: `, Z = f._zotac || {};
-      if (!d.errore && Z.analisi) usaZotac(d, Z.analisi);
+      if (!d.errore && Z.analisi) usaZotac(d, Z.analisi, true);
       else if (!d.errore && await zotacViva()) { stato(pre + 'lo controlla la Zotac'); await rileggiZotac(d, (t) => stato(pre + t.toLowerCase())); }
       if (!d.errore) { let n = naturaDi(String(d._intero || ''), d.nome, d.analisi, d.pagine); const z = d._naturaZ; delete d._naturaZ;
         if (z === 'regole' && n !== 'regole' && !d.analisi.campi.targa && d.pagine > 2) n = 'regole'; else if (z === 'misto' && n === 'dati' && d.pagine > 3) n = 'misto';
@@ -8976,8 +8983,11 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     const num = (re) => { const m = t.match(re); return m ? numIt(m[1]) : null; };
     const dataDopo = (re) => { const m = t.match(re); if (!m) return null; const s = t.slice(m.index, m.index + m[0].length + 90), d = trovaDate(s)[0]; return d ? d.iso : null; };
     // piano di ammortamento riga per riga: «4  15/01/2027  245,00  ...»
-    const righe = []; let m; const re = /^\s*(\d{1,3})\s+(\d{1,2}\s?[\/.\-]\s?\d{1,2}\s?[\/.\-]\s?\d{2,4})\s+(.*)$/gm;
-    while ((m = re.exec(t))) { const d = trovaDate(m[2])[0], v = (m[3].match(/\d{1,3}(?:\.\d{3})*,\d{2}/) || [])[0]; if (d && v) righe.push({ n: +m[1], data: d.iso, importo: numIt(v) }); }
+    const righe = []; let m; const re = /^\s*(\d{1,3})\s+(\d{1,2}\s?[\/.\-]\s?\d{1,2}\s?[\/.\-]\s?\d{2,4})\s+(.*)$/gm, tr = t.replace(/(,\d{2})[ \t]+(?=\d{1,3}[ \t]+\d{1,2}\/\d{1,2}\/\d{4}[ \t])/g, '$1\n');
+    while ((m = re.exec(tr))) { const d = trovaDate(m[2])[0], v = (m[3].match(/\d{1,3}(?:\.\d{3})*,\d{2}/g) || []).map(numIt); if (d && v.length) righe.push({ n: +m[1], data: d.iso, importo: v[0], v }); }
+    // quale colonna e' la rata? quella che fa capitale + interessi nella maggior parte delle righe
+    if (righe.length >= 3 && righe.filter(r => r.v.length >= 3 && Math.abs(r.v[0] + r.v[1] - r.v[2]) < 0.02).length > righe.length / 2) righe.forEach(r => { if (r.v.length >= 3) r.importo = r.v[2]; });
+    righe.forEach(r => delete r.v); righe.sort((a, b) => a.n - b.n);
     const serie = righe.filter((r, i) => i === 0 || (r.n === righe[i - 1].n + 1 && r.data > righe[i - 1].data));
     if (serie.length >= 3 && serie.length === righe.length && serie[0].n === 1) p.righe = serie;
     const kn = t.match(/\brata\s*(?:n\.?|nr\.?|n°|numero)?\s*(\d{1,3})\s*(?:\/|di|su)\s*(\d{1,3})\b/i); if (kn && +kn[1] <= +kn[2]) { p.k = +kn[1]; p.n = +kn[2]; }
@@ -8992,7 +9002,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     if (p.k) { const s = dataDopo(/scaden|scade|entro\s+il/i); if (s) { p.prima = sommaMesi(s, -(p.k - 1)); p.dedotta = true; } }
     if (!p.prima && p.ultima && p.n) { p.prima = sommaMesi(p.ultima, -(p.n - 1)); p.dedotta = true; }
     if (!p.n && p.prima && p.ultima) p.n = mesiTra(p.prima, p.ultima) + 1;
-    if (p.righe) { p.n = p.righe.length; p.prima = p.righe[0].data; p.rata = p.righe[0].importo;
+    if (p.righe) { p.n = p.righe.length; p.prima = p.righe[0].data; const quante = {}; p.righe.forEach(r => quante[r.importo] = (quante[r.importo] || 0) + 1); p.rata = +Object.keys(quante).sort((a, b) => quante[b] - quante[a] || p.righe.findIndex(r => r.importo === +a) - p.righe.findIndex(r => r.importo === +b))[0];
+      const inc = t.match(/spese\s+(?:d.\s?)?incasso\D{0,20}(\d{1,2},\d{2})\s+per\s+rata/i); if (inc) p.incasso = numIt(inc[1]);
       const u = p.righe[p.righe.length - 1]; if (p.righe.length > 3 && u.importo > p.rata * 3) { p.maxi = u.importo; p.maxiData = u.data; p.righe.pop(); p.n--; } }
     p.pagata = !!p.k && /quietanz|ricevut|pagament[oi]\s+(?:effettuat|esegu|avvenut)|pagat[ao]\b/i.test(t);
     return p;
