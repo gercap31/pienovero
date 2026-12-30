@@ -1852,6 +1852,10 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 #pvd .sk-pag{flex:none;min-width:56px;min-height:36px;padding:0 6px;border:0;background:none;color:#5eead4;font:700 13px 'Chakra Petch';white-space:nowrap;cursor:pointer;text-align:right}
 #pvd .sk-c{display:block;font-style:normal;font-size:12.5px;color:var(--ambra)}
 #pvd .sk-copia{display:block;font-size:12.5px;color:#b8c4d6}#pvd .sk-pratica h3{color:#c4b5fd}
+#pvd .sk-g{display:block;margin-top:2px;font-size:12.5px;color:#93c5fd}#pvd .sk-n{padding:8px 0 2px;color:var(--ambra);font-size:14px}
+#pvd .sk-d{border:1px solid rgba(255,255,255,.1);border-radius:12px;margin-top:8px;padding:0 12px;background:rgba(255,255,255,.03)}#pvd .sk-d[open]{padding-bottom:8px}
+#pvd .sk-d summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none;font-weight:600;color:#e8eef7}#pvd .sk-d summary::-webkit-details-marker{display:none}#pvd .sk-d summary span{flex:1;min-width:0}#pvd .sk-d summary em{font-style:normal;font-size:13px;color:#b8c4d6}#pvd .sk-d summary::after{content:'›';font-size:20px;color:#5eead4;transition:transform .2s}#pvd .sk-d[open] summary::after{transform:rotate(90deg)}
+#pvd .sk-parte{margin-top:14px;color:var(--ambra);font-size:14px;line-height:1.4}
 #pvd .sk-altre{min-height:44px;padding:0;border:0;background:none;color:#5eead4;font:700 14px 'Chakra Petch';cursor:pointer}
 #pvd .sk-tasto{width:100%;min-height:46px;margin-top:10px;border-radius:13px;border:1px solid rgba(94,234,212,.5);background:none;color:#99f6e4;font:700 15px 'Chakra Petch';cursor:pointer}
 #pvd .sk-lav{padding:13px;border-radius:14px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.4)}#pvd .sk-lav b,#pvd .sk-lav span,#pvd .sk-lav small{display:block}#pvd .sk-lav small{margin-top:8px;font-size:13px;color:#b8c4d6}
@@ -2719,7 +2723,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return `${y}-${m}-${day}`;
     }
 
-    const HUD_APP_VERSION = '2.8.5';
+    const HUD_APP_VERSION = '2.8.6';
 
     // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
     let hudGpsKmSince = 0;
@@ -5666,7 +5670,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     // Guida rapida: testi separati dal codice dell'interfaccia, per sezioni e con versione.
     // Sono la base da cui si potra' ricavare un manuale completo.
     const HUD_GUIDA = {
-      versione: '2.8.5',
+      versione: '2.8.6',
       sezioni: [
         { titolo: 'Le cinque sfere', voci: [
           'DOCUMENTI (Contratti): i fascicoli e le scadenze di polizza, bollo, garanzia e revisione. Accanto, il numero di fascicoli.',
@@ -8132,7 +8136,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     lavScheda.delete(d.id); if (docs.includes(d)) salvaDocs(); mostraScheda(d, true);
   }
   function schedaDa(z, d) {
-      return { v: 1, nome: z.nome || '', voci: (z.voci || []).filter(x => !/^(?:limite|importo|indennizzo)?\s*(?:massimo)?\s*(?:di\s+)?(?:indennizzo\s*)?€?\s*[\d.,]+\s*(?:€|euro)?(?:\s+per\s+(?:ogni\s+)?sinistro)?$/i.test(String(x.t).trim())).map(x => ({ s: x.s, t: x.t, v: x.v || '', c: String(x.c || '').slice(0, 220), p: x.p, q: x.q ? 1 : 0, a: x.a || '', l: x.l ? 1 : 0, k: x.k || (x.s === 'limiti' && /€|euro/i.test(x.v || '')) ? 1 : 0 })), pagine: d.pagine || 0, saltate: z.saltate || 0, tagliato: !!z.tagliato };
+      return { v: 1, rev: z.rev || 0, nome: z.nome || '', voci: (z.voci || []).filter(x => !/^(?:limite|importo|indennizzo)?\s*(?:massimo)?\s*(?:di\s+)?(?:indennizzo\s*)?€?\s*[\d.,]+\s*(?:€|euro)?(?:\s+per\s+(?:ogni\s+)?sinistro)?$/i.test(String(x.t).trim())).map(x => ({ s: x.s, t: x.t, v: x.v || '', c: String(x.c || '').slice(0, 220), p: x.p, q: x.q ? 1 : 0, a: x.a || '', l: x.l ? 1 : 0, g: String(x.g || '').slice(0, 90), o: x.o ? 1 : 0, n: String(x.n || '').slice(0, 120), k: x.k || (x.s === 'limiti' && /€|euro/i.test(x.v || '')) ? 1 : 0 })), pagine: d.pagine || 0, saltate: z.saltate || 0, tagliato: !!z.tagliato };
   }
   function mostraScheda(d, finita) {
     document.querySelectorAll('#pvdDet [data-scheda="' + CSS.escape(d.id) + '"]').forEach(el => { el.innerHTML = corpoScheda(d); agganciaScheda(el, d); });
@@ -8153,7 +8157,11 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     if (soldiV.length) h += `<div class="sk-soldi">${soldiV.map(v => `<div><b>${esc(v.v)}</b><span>${esc(v.t)}${cond(v)}</span>${pag(v)}</div>`).join('')}</div>`;
     ORDINE_S.forEach(s => {
       const V = S.voci.filter(v => v.s === s && !soldiV.includes(v)), su = V.filter(v => v.k), giu = V.filter(v => !v.k); if (!V.length) return;
-      const riga = (v) => `<li><span>${esc(v.t)}${v.v && !v.t.toLowerCase().includes(v.v.toLowerCase()) ? ` <b>${esc(v.v)}</b>` : ''}${cond(v)}${v.l && !V.every(x => x.l) ? '<small class="sk-copia">copiata dal documento</small>' : ''}</span>${pag(v)}</li>`;
+      const riga = (v) => `<li><span>${esc(v.t)}${v.v && !v.t.toLowerCase().includes(v.v.toLowerCase()) ? ` <b>${esc(v.v)}</b>` : ''}${v.s !== 'esclude' && v.g ? `<small class="sk-g">${esc(v.g)}${v.o ? ' · garanzia a parte' : ''}</small>` : ''}${cond(v)}${v.l && !V.every(x => x.l) ? '<small class="sk-copia">copiata dal documento</small>' : ''}</span>${pag(v)}</li>`;
+      if (s === 'esclude' && V.some(v => v.g)) {   // ogni garanzia ha le sue esclusioni: insieme trarrebbero in inganno
+        const G = []; V.forEach(v => { const n = v.g || 'Altre'; let x = G.find(y => y.n === n); if (!x) G.push(x = { n, o: v.o, V: [] }); x.V.push(v); });
+        const blocco = (x) => `<details class="sk-d"><summary><span>${esc(x.n)}</span><em>${x.V.length}</em></summary>${x.V[0].n ? `<div class="sk-n">${esc(x.V[0].n)}</div>` : ''}<ul>${x.V.map(riga).join('')}</ul></details>`, A = G.filter(x => !x.o), B = G.filter(x => x.o);
+        h += `<section class="sk-s sk-esclude"><h3>${esc(T[s])}</h3><small class="sk-copia">Copiato dal documento. Tocca una garanzia per aprirla.</small>${A.map(blocco).join('')}${B.length ? `<div class="sk-parte">Garanzie a parte: valgono solo se sono scritte nel tuo modulo di adesione</div>${B.map(blocco).join('')}` : ''}</section>`; return; }
       h += `<section class="sk-s sk-${s}"><h3>${esc(T[s])}</h3>${V.every(v => v.l) ? '<small class="sk-copia">Elenco copiato dal documento, parola per parola</small>' : ''}<ul>${(su.length ? su : giu).map(riga).join('')}</ul>${su.length && giu.length ? `<ul hidden>${giu.map(riga).join('')}</ul><button type="button" class="sk-altre" data-altre>${giu.length === 1 ? 'Vedi un’altra voce' : 'Vedi altre ' + giu.length + ' voci'}</button>` : ''}</section>`; });
     return h + '<div class="nota-det">Può mancare qualcosa: se una voce non c’è, controlla il documento. Fa fede la pagina originale: toccala per leggerla.</div>';
   }
@@ -8437,7 +8445,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         <div class="q"><input type="date" id="pvdScad" value="${esc(y.scad || '')}" aria-label="Data di scadenza"></div>${barra}</div>
         <div class="griglia">${campi}${ultimo ? `<div class="campo"><label>STATO</label><input id="pvdStatoF" value="${esc(c.status || '')}"></div>` : ''}</div>
         ${conScheda.map(d => `<div class="lab-det">${esc((d.natura === 'misto' ? 'Regole del documento' : d.scheda && d.scheda.nome || nomeRegole(d.dati ? d.dati.categoria : '')).toUpperCase())}</div>${bloccoScheda(d)}`).join('')}
-        ${elencoDocsDet(collegati, sel === 'altro' ? 'Documenti' : 'Documenti ' + sel)}
+        ${elencoDocsDet(collegati, sel === 'altro' || !sel ? 'Documenti' : 'Documenti ' + sel)}
         ${altriAnni.length ? elencoDocsDet(altriAnni, 'Regole, senza data') : ''}
         ${c.docName && ultimo ? `<button type="button" class="anteprima riga" id="pvdVecchio">${svg('pdf')} <span>${esc(c.docName)}</span></button>` : ''}
         <button type="button" class="elimina" id="pvdElimina">Elimina fascicolo${K.length > 1 ? ' (tutti gli anni)' : ''}</button></div>
@@ -8689,6 +8697,8 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       if (!box.isConnected) return;
       const no = lasciati(), F = (r.file || []).map(x => { const gia = docs.concat(coda).find(d => d.impronta === x.h); return Object.assign({}, x, { gia, no: !gia && no.includes(x.h), pronto: x.stato === 'letto' || x.stato === 'foto' }); });
       const nuovi = F.filter(x => x.pronto && !x.gia && !x.no), attesa = F.filter(x => x.stato === 'leggo' || x.stato === 'attesa').length, segno = JSON.stringify(F.map(x => [x.h, x.stato, !!x.gia, x.no])) + r.fermo;
+      let agg = 0; F.forEach(x => { const d = x.gia; if (d && x.scheda && (x.scheda.rev || 0) > ((d.scheda || {}).rev || 0) && (d.scheda || haScheda(d))) { d.scheda = schedaDa(x.scheda, d); agg++; } });
+      if (agg) { salvaDocs(); avviso(agg === 1 ? 'Regole aggiornate in un documento ✓' : `Regole aggiornate in ${agg} documenti ✓`); }
       if (segno !== ultimo) { ultimo = segno;
         $('pvdCartSub').textContent = !r.esiste ? 'cartella non trovata' : !F.length ? 'è vuota' : `${F.length} ${F.length === 1 ? 'documento' : 'documenti'}${attesa ? ' · ne devo leggere ancora ' + attesa : ' · letti tutti'}`;
         const riga = (x) => { const a = x.analisi || {}, k = CAT[a.categoria], c = a.campi || {};
