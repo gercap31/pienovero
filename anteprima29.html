@@ -14,7 +14,7 @@ if (/[?&]esempio\b/.test(location.search)) (() => {
   const P = Storage.prototype;
   P.getItem = k => M.has(String(k)) ? M.get(String(k)) : null; P.setItem = (k, v) => { M.set(String(k), String(v)); }; P.removeItem = k => { M.delete(String(k)); }; P.clear = () => M.clear(); P.key = i => [...M.keys()][i] ?? null;
   const ap = IDBFactory.prototype.open; IDBFactory.prototype.open = function (n, v) { return v === undefined ? ap.call(this, 'esempio_' + n) : ap.call(this, 'esempio_' + n, v); };
-  addEventListener('DOMContentLoaded', () => { const e = document.createElement('div'); e.textContent = 'ESEMPIO · dati inventati · 2.9.0'; e.style.cssText = "position:fixed;left:50%;bottom:1px;transform:translateX(-50%);z-index:99999;white-space:nowrap;pointer-events:none;background:#fbbf24;color:#111827;font:700 11px/16px 'Chakra Petch',sans-serif;padding:0 10px;border-radius:7px 7px 0 0"; document.body.appendChild(e); });
+  addEventListener('DOMContentLoaded', () => { const e = document.createElement('div'); e.textContent = 'ESEMPIO · dati inventati · 2.9.1'; e.style.cssText = "position:fixed;left:50%;bottom:1px;transform:translateX(-50%);z-index:99999;white-space:nowrap;pointer-events:none;background:#fbbf24;color:#111827;font:700 11px/16px 'Chakra Petch',sans-serif;padding:0 10px;border-radius:7px 7px 0 0"; document.body.appendChild(e); });
 })();
 </script>
 
@@ -1801,6 +1801,11 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 #pvd button.rata,#pvd button.riga-d{cursor:pointer}
 #pvd .rata span:last-child{text-align:right}
 #pvd .rata em{display:block;font-style:normal;font-size:12.5px;color:var(--ambra)}
+#pvd .rata small.slit{display:block;font-size:12.5px;color:#b8c4d6}
+#pvd .auto-f{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;margin:10px 0;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#e8eef7;text-align:left}
+#pvd .auto-f i{flex:none;width:46px;height:26px;border-radius:13px;background:#475569;position:relative;transition:background .2s}#pvd .auto-f i::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}#pvd .auto-f.su i{background:#0d9488}#pvd .auto-f.su i::after{transform:translateX(20px)}
+#pvd .piano-n{margin:10px 0;padding:13px 14px;border-radius:14px;border:1px solid var(--ambra);background:rgba(251,191,36,.07)}#pvd .piano-n b,#pvd .piano-n span{display:block}#pvd .piano-n b{color:var(--ambra);margin-bottom:4px}#pvd .piano-n span{color:#d5deea;line-height:1.45}
+#pvd .piano-n div{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}#pvd .piano-n button{flex:1 1 130px;min-height:48px;padding:8px 10px;border-radius:12px;font-weight:700;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e8eef7}#pvd .piano-n button[data-usa]{background:#0f766e;border-color:#2dd4bf}
 #pvd .rata.pagata em{color:#4ade80}#pvd .rata.presunta em{color:#86d9a5}#pvd .rata.nonpagata em{color:var(--rosso)}
 #pvd .rata.ferma{min-height:42px}
 #pvd .riga-d{margin:6px 0 0}
@@ -1844,6 +1849,13 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 #pvd .nota-det{color:var(--grigio)}
 #pvd .nota-det.at{color:var(--ambra)}
 #pvd .nota-det b{color:#e8eef7}
+/* v2.8.4: la cartella sulla Zotac */
+#pvd .ct-apri{flex:none;width:calc(100% - 28px);margin:8px 14px 8px;min-height:46px;border-radius:14px;border:1px solid rgba(94,234,212,.5);background:none;color:#99f6e4;font:700 14.5px 'Chakra Petch';cursor:pointer}
+#pvd .halo:not(.largo) .ct-apri{display:none}
+#pvd .ct-r{display:flex;align-items:center;gap:11px;width:100%;margin-bottom:8px;padding:11px 12px;min-height:58px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#e8eef7;text-align:left;font:500 14px/1.35 'Chakra Petch';cursor:pointer}
+#pvd .ct-r[disabled]{cursor:default}#pvd .ct-r svg{width:22px;height:22px;flex:none;color:#b8c4d6}
+#pvd .ct-r span{flex:1;min-width:0}#pvd .ct-r b,#pvd .ct-r small{display:block;overflow-wrap:anywhere}#pvd .ct-r b{font-weight:600}#pvd .ct-r small{font-size:13px;color:#b8c4d6}
+#pvd .ct-r em{flex:none;max-width:34%;font-style:normal;font-size:12.5px;font-weight:700;text-align:right;color:#b8c4d6}#pvd .ct-r em.ok{color:#4ade80}#pvd .ct-r em.at{color:var(--ambra)}#pvd .ct-r em.ko{color:var(--rosso)}#pvd .ct-r em.nu{color:var(--nuovo)}
 /* v2.8.3: la scheda delle regole */
 #pvd .sk{margin-top:12px;display:flex;flex-direction:column;gap:12px;font-size:14.5px;line-height:1.42;color:#dbe4f0}
 #pvd .sk-letto{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
@@ -1858,6 +1870,10 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 #pvd .sk-pag{flex:none;min-width:56px;min-height:36px;padding:0 6px;border:0;background:none;color:#5eead4;font:700 13px 'Chakra Petch';white-space:nowrap;cursor:pointer;text-align:right}
 #pvd .sk-c{display:block;font-style:normal;font-size:12.5px;color:var(--ambra)}
 #pvd .sk-copia{display:block;font-size:12.5px;color:#b8c4d6}#pvd .sk-pratica h3{color:#c4b5fd}
+#pvd .sk-g{display:block;margin-top:2px;font-size:12.5px;color:#93c5fd}#pvd .sk-n{padding:8px 0 2px;color:var(--ambra);font-size:14px}
+#pvd .sk-d{border:1px solid rgba(255,255,255,.1);border-radius:12px;margin-top:8px;padding:0 12px;background:rgba(255,255,255,.03)}#pvd .sk-d[open]{padding-bottom:8px}
+#pvd .sk-d summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none;font-weight:600;color:#e8eef7}#pvd .sk-d summary::-webkit-details-marker{display:none}#pvd .sk-d summary span{flex:1;min-width:0}#pvd .sk-d summary em{font-style:normal;font-size:13px;color:#b8c4d6}#pvd .sk-d summary::after{content:'›';font-size:20px;color:#5eead4;transition:transform .2s}#pvd .sk-d[open] summary::after{transform:rotate(90deg)}
+#pvd .sk-parte{margin-top:14px;color:var(--ambra);font-size:14px;line-height:1.4}
 #pvd .sk-altre{min-height:44px;padding:0;border:0;background:none;color:#5eead4;font:700 14px 'Chakra Petch';cursor:pointer}
 #pvd .sk-tasto{width:100%;min-height:46px;margin-top:10px;border-radius:13px;border:1px solid rgba(94,234,212,.5);background:none;color:#99f6e4;font:700 15px 'Chakra Petch';cursor:pointer}
 #pvd .sk-lav{padding:13px;border-radius:14px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.4)}#pvd .sk-lav b,#pvd .sk-lav span,#pvd .sk-lav small{display:block}#pvd .sk-lav small{margin-top:8px;font-size:13px;color:#b8c4d6}
@@ -2051,6 +2067,73 @@ html.oriz .hud-shell{max-width:none;max-height:none}
 html.oriz .hud-map-layer{width:100%!important;-webkit-mask-image:none!important;mask-image:none!important}
 html.oriz .hud-map-tilt.top{height:26%}html.oriz .hud-map-tilt.bottom{display:none}
 html.oriz #pv24.mappa .cornice{background:none!important}
+/* v2.9.1: tutto piu' grande */
+html.oriz #pv24 .perla{height:74px;top:8px;gap:26px;padding:0 20px}
+html.oriz #pv24 .pill{font-size:25px;padding:12px 20px;min-width:166px}
+html.oriz #pv24 .perla .btdot{width:52px;height:52px}
+html.oriz #pv24 .perla .tm small,html.oriz #pv24 .perla .dx small,html.oriz #pv24 .perla .ozV small{font-size:18px;letter-spacing:.06em;font-weight:700}
+html.oriz #pv24 .perla .tm b,html.oriz #pv24 .perla .dx span,html.oriz #pv24 .perla .ozV b{font-size:34px}
+html.oriz #pv24 .perla .tm u{font-size:18px}
+html.oriz #pv24 .perla .ozOra{font-size:40px;cursor:pointer;padding:12px 0}
+html.oriz #pv24 .ozGps{margin-left:auto;flex-direction:column;align-items:center;justify-content:center;height:58px;min-width:132px;padding:0 14px;border-radius:15px;border:2px solid;color:#fff;cursor:pointer;line-height:1;white-space:nowrap;font-family:'Chakra Petch'}
+html.oriz #pv24 .ozGps small{font:700 17px/1 'Chakra Petch';letter-spacing:.1em;color:#fff!important;margin-bottom:4px}
+html.oriz #pv24 .ozGps b{font:700 23px/1 'Chakra Petch';color:#fff!important}
+#pv24 .ozGps[data-k=si]{background:#15803d;border-color:#86efac}#pv24 .ozGps[data-k=at]{background:#b45309;border-color:#fcd34d}#pv24 .ozGps[data-k=no]{background:#b91c1c;border-color:#fca5a5}
+html.oriz #pv24 .perla .ozGps~.dx{margin-left:0}
+html.oriz #pv24 .cornice{top:90px;height:calc(var(--lh)*1px - 186px)}
+html.oriz #pvD{left:8px;top:-60px;transform:scale(1.47)}
+html.oriz #pvD .ht{letter-spacing:.06em}
+html.oriz #pvD .hs{font-size:14px;line-height:1.1}
+html.oriz #pvD .labD text{font-size:15px;letter-spacing:1.2px}
+html.oriz #pv24 .ozTasti{left:28px;bottom:104px;width:584px;gap:10px}
+html.oriz #pv24 .ozTasti button{height:88px;font-size:18px;letter-spacing:0;gap:5px;color:#fff;border:2px solid rgba(255,255,255,.75)}
+html.oriz #pv24 .ozTasti button svg{width:38px;height:38px;color:#fff;stroke-width:2.3}
+html.oriz #pv24 .ozTasti [data-f=doc]{background:linear-gradient(160deg,#8b5cf6,#5b21b6)}
+html.oriz #pv24 .ozTasti [data-f=map]{background:linear-gradient(160deg,#10b981,#047857)}
+html.oriz #pv24 .ozTasti [data-f=rot]{background:linear-gradient(160deg,#3b82f6,#1d4ed8)}
+html.oriz #pv24 .ozTasti [data-f=imp]{background:linear-gradient(160deg,#64748b,#334155)}
+html.oriz #pv24 .sostaPan{width:calc((var(--lw) - 32 - 620)*1px/1.42);height:calc((var(--lh) - 190)*1px/1.42)}
+html.oriz #pv24 .car2{width:calc((var(--lw) - 32 - 620)*1px/1.42)}
+html.oriz #pv24 .sostaPan .etich{font-size:17px;letter-spacing:.1em}html.oriz #pv24 .sostaPan .etich i{font-size:16px;letter-spacing:.06em}
+html.oriz #pv24 .sostaPan .ozE1{top:11px!important}html.oriz #pv24 .sostaPan .ozE2{top:190px!important}
+html.oriz #pv24 .slots{top:216px!important}
+html.oriz #pv24 .car2 .scheda{width:274px}
+html.oriz #pv24 .car2 .scheda .tit{font-size:22px;line-height:1.15;margin-left:50px}
+html.oriz #pv24 .car2 .scheda .data{font-size:15.5px;margin-left:50px;color:#fff;white-space:nowrap}
+html.oriz #pv24 .car2 .scheda .fra{font-size:34px;bottom:21px}html.oriz #pv24 .car2 .scheda .fra u{font-size:17px;opacity:1}
+html.oriz #pv24 .slot{width:190px}
+html.oriz #pv24 .slot b{font-size:15px;padding:5px 8px}
+html.oriz #pv24 .slot .dur{font-size:23px;margin-top:7px}
+html.oriz #pv24 .slot small{font-size:15px;opacity:1;bottom:5px}
+html.oriz .pv-slot b{font-size:34px}
+/* di giorno: fondo chiaro sfumato, colori pieni */
+html.oriz.chiaro #pv24:not(.mappa) .tel{background:linear-gradient(155deg,#f3f8fd 0%,#cfe0ef 50%,#9fbdd8 100%)}
+html.oriz.chiaro #pv24:not(.mappa) .cornice .dentro{background:linear-gradient(120deg,#fbfdff 0%,#dbe8f4 38%,#b3cce2 100%)}
+html.oriz.chiaro #pv24 .perla{background:linear-gradient(180deg,#fff,#dce8f3);border-color:#fff;color:#0b2239;box-shadow:0 5px 14px rgba(30,64,100,.3)}
+html.oriz.chiaro #pv24 .perla :is(.tm small,.dx small,.ozV small){color:#0f5f5a}
+html.oriz.chiaro #pv24 .perla :is(.tm b,.dx span,.ozV b,.ozOra){color:#0b2239}
+html.oriz.chiaro #pv24 .perla .tm u{color:#334155}html.oriz.chiaro #pv24 .perla .tm .sep{background:#94a3b8}
+html.oriz.chiaro #pv24 .perla .btdot.off{background:#cbd5e1;color:#475569}
+html.oriz.chiaro #pvD [mask$="_m)"] [fill-opacity=".2"]{fill-opacity:.8}
+html.oriz.chiaro #pvD>svg.fermo path[fill="#0a1a2a"]{fill:#0b2239;fill-opacity:.93}
+html.oriz.chiaro #pvD>svg.fermo path[stroke="#fff"]{stroke:#12304d}
+html.oriz.chiaro #pvD .labD text{fill:#0b2239;stroke:rgba(255,255,255,.92);stroke-width:4px}
+html.oriz.chiaro #pv24 .sostaPan{background:linear-gradient(90deg,rgba(219,232,244,0) 0,#dbe8f4 9%,#b9d0e5 100%)}
+html.oriz.chiaro #pv24 .sostaPan .etich{color:#0b2239}html.oriz.chiaro #pv24 .sostaPan .etich i{color:#0f5f5a}
+html.oriz.chiaro #pv24 .punti i{background:#7f9ab3}html.oriz.chiaro #pv24 .punti i.on{background:#0b2239}
+html.oriz.chiaro #pv24 .slot.nuovo{color:#334155;border-color:#64748b}
+html.oriz.chiaro #pvBar :is(.pv-cap,.pv-side){background:#e3edf6}html.oriz.chiaro #pvBar .pv-notch path[fill^="#"]{fill:#e3edf6}
+html.oriz.chiaro #pvBar{filter:drop-shadow(0 -3px 10px rgba(30,64,100,.3))}
+html.oriz.chiaro #pvSGpl b{color:#1d4ed8}html.oriz.chiaro #pvSBenz b{color:#b45309}
+html.oriz.chiaro #pv24:not(.mappa) .ombra{display:none}
+html.oriz.chiaro #pvD .labD text .v{fill:#0b2239!important}
+html.oriz.chiaro #pvD .servB::before{left:270px;top:183.8px;width:132px;height:132px;background:radial-gradient(circle,#0b2239 0 68%,rgba(11,34,57,0) 70%)}
+html.oriz.chiaro #pv24 .scheda,html.oriz.chiaro #pv24 .slot{box-shadow:none}
+html.oriz #pv24 .vel3d small{font-size:27px;letter-spacing:.12em}html.oriz #pv24 .vel3d b{font-size:122px}html.oriz #pv24 .vel3d b u{font-size:30px}
+html.oriz #pv24 .vel3d{left:150px;width:250px}
+html.oriz.chiaro #pv24 .sosta .ozScena{opacity:0}
+html.oriz #pv24 .vel3d{bottom:500px}
+
 html.oriz #pv24.mappa .cornice .dentro{background:linear-gradient(90deg,rgba(9,15,24,.93) 0,rgba(9,15,24,.86) 36%,rgba(9,15,24,0) 50%)!important}
 html.oriz #pv24.mappa .ombra{display:none}
 </style>
@@ -2857,7 +2940,7 @@ html.oriz #pv24.mappa .ombra{display:none}
       return `${y}-${m}-${day}`;
     }
 
-    const HUD_APP_VERSION = '2.9.0';
+    const HUD_APP_VERSION = '2.9.1';
 
     // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
     let hudGpsKmSince = 0;
@@ -6359,6 +6442,51 @@ html.oriz #pv24.mappa .ombra{display:none}
     /* --- GPS Reale con Filtro Anti-Deriva & Anti-Picchi TOP (3 Letture Coerenti) --- */
     let lastValidGpsCoords = null;
     let gpsSpeedConsistentBuffer = [];
+    // v2.9.1: stato leggibile del GPS e calcolo per i ricevitori imprecisi (box dentro un vano)
+    const pvGps = { inizio: 0, n: 0, ts: 0, acc: null, vel: null, err: 0, errTs: 0 };
+    let pvAnc = null, pvVLenta = 0, pvVLentaTs = 0;
+    function pvGpsAzzera() { pvAnc = null; pvVLenta = 0; pvVLentaTs = 0; }
+    // confronta la posizione con un punto fermo di qualche secondo fa: conta solo uno spostamento piu' grande dell'errore
+    function pvGpsLento(lat, lon, acc, ts) {
+      const a = acc || 15; if (!pvAnc) { pvAnc = { lat, lon, ts, acc: a }; return 0; }
+      const d = haversineKm(pvAnc.lat, pvAnc.lon, lat, lon), dt = (ts - pvAnc.ts) / 1000;
+      if (dt >= 3 && d * 1000 > Math.max(40, a + pvAnc.acc)) {
+        const v = d / dt * 3600; pvAnc = { lat, lon, ts, acc: a };
+        if (v >= 12 && v <= 210) { pvVLenta = v; pvVLentaTs = Date.now(); return d; }
+        return 0;
+      }
+      if (dt > 45) { pvAnc = { lat, lon, ts, acc: a }; pvVLenta = 0; }
+      return 0;
+    }
+    const pvVelLenta = () => pvVLenta && Date.now() - pvVLentaTs < 20000 ? pvVLenta : 0;
+    window.pvGpsStato = () => {
+      if (realGpsWatchId === null) return pvGps.err === 1 ? { k: 'no', t: 'NEGATO' } : { k: 'no', t: 'SPENTO' };
+      const eta = pvGps.ts ? (Date.now() - pvGps.ts) / 1000 : null;
+      if (eta === null) return Date.now() - pvGps.inizio < 25000 ? { k: 'at', t: 'CERCO…' } : { k: 'no', t: 'NESSUNO' };
+      if (eta > 30) return { k: 'no', t: 'PERSO' };
+      const m = Math.round(pvGps.acc == null ? 0 : pvGps.acc);
+      return pvGps.acc != null && pvGps.acc > 300 ? { k: 'no', t: 'IMPRECISO' } : { k: m > 28 ? 'at' : 'si', t: '± ' + m + ' m' };
+    };
+    window.pvGpsScheda = () => {
+      const st = window.pvGpsStato(), eta = pvGps.ts ? Math.round((Date.now() - pvGps.ts) / 1000) : null;
+      const cosa = st.k === 'si' ? 'Il GPS funziona. SOSTA e GUIDA cambiano da sole.'
+        : st.t === 'NEGATO' ? 'Il permesso è negato. Nelle impostazioni del dispositivo consenti la Posizione a Chrome e a PienoVero Auto, poi premi Riprova.'
+        : st.t === 'SPENTO' ? 'Il GPS di PienoVero è spento. Premi Riprova per accenderlo.'
+        : st.t === 'CERCO…' ? 'Sto cercando i satelliti. All’aperto può servire qualche minuto la prima volta.'
+        : st.t === 'NESSUNO' || st.t === 'PERSO' ? 'Il dispositivo non sta dando la posizione. Controlla che la Posizione sia accesa e prova Google Maps: se non ti trova neanche lì, il problema è del box o della sua antenna.'
+        : st.t === 'IMPRECISO' ? 'La posizione è troppo approssimativa. Nei permessi scegli «posizione esatta».'
+        : 'Segnale debole ma utilizzabile: la velocità può arrivare con qualche secondo di ritardo.';
+      const r = (a, b) => `<div style="display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid rgba(148,163,184,.25)"><span style="color:#cbd5e1">${a}</span><b>${b}</b></div>`;
+      openHudModal('Controllo GPS', 'Che cosa riceve PienoVero in questo momento', `<div id="pvGpsBox" style="font-size:16px;color:#f8fafc">
+        ${r('Stato', st.t)}${r('Precisione', pvGps.acc == null ? '—' : '± ' + Math.round(pvGps.acc) + ' m')}${r('Ultima posizione', eta === null ? 'mai arrivata' : eta + ' s fa')}${r('Posizioni ricevute', pvGps.n)}${r('Velocità data dal GPS', pvGps.vel == null ? 'non fornita' : Math.round(pvGps.vel * 3.6) + ' km/h')}${r('Ultimo errore', pvGps.err ? ['', 'permesso negato', 'segnale assente', 'attesa scaduta'][pvGps.err] || pvGps.err : 'nessuno')}
+        <p style="margin:12px 0;line-height:1.35">${cosa}</p>
+        <button type="button" onclick="pvGpsRiprova()" class="py-3" style="width:100%;border-radius:14px;background:#0f766e;color:#fff;font-weight:700;font-size:17px">Riprova</button></div>`);
+    };
+    window.pvGpsRiprova = () => {
+      if (realGpsWatchId !== null) { navigator.geolocation.clearWatch(realGpsWatchId); realGpsWatchId = null; }
+      pvGps.err = 0; pvGps.ts = 0; pvGps.acc = null; pvGps.vel = null; pvGps.n = 0; toggleRealGpsTracking(); window.pvGpsScheda();
+      setTimeout(() => { if (document.getElementById('pvGpsBox')) window.pvGpsScheda(); }, 6000);
+    };
 
     function toggleRealGpsTracking() {
       const btn = document.getElementById('btnRealGps');
@@ -6384,23 +6512,28 @@ html.oriz #pv24.mappa .ombra{display:none}
       gpsSpeedConsistentBuffer = [];
       setTripPartialBadgeVisible(false);
       try { localStorage.setItem('pv_gps_auto', '1'); } catch (e) {}
+      pvGpsAzzera(); pvGps.inizio = Date.now(); pvGps.err = 0;
 
       realGpsWatchId = navigator.geolocation.watchPosition(
         pos => {
           const { latitude, longitude, accuracy, speed } = pos.coords;
           const nowTs = pos.timestamp || Date.now();
+          pvGps.n++; pvGps.ts = Date.now(); pvGps.acc = accuracy; pvGps.vel = speed; pvGps.err = 0;
 
           // La mappa segue anche un segnale impreciso; velocità e chilometri solo con segnale buono
           if (typeof window.hudMapSegui === 'function' && (accuracy == null || accuracy <= 200)) {
             window.hudMapSegui(latitude, longitude, pos.coords.heading,
               (speed != null && speed >= 0) ? speed * 3.6 : 0);
           }
-          if (accuracy != null && accuracy > 28) return;
+          if (accuracy != null && accuracy > 300) return;
+          const debole = accuracy != null && accuracy > 28;   // prima veniva scartato tutto: l'app restava in SOSTA anche in marcia
+          const kmLenti = pvGpsLento(latitude, longitude, accuracy, nowTs);
 
           let deltaKm = 0;
           let derivedKmh = null;
 
-          if (lastValidGpsCoords) {
+          if (debole) deltaKm = kmLenti;
+          else if (lastValidGpsCoords) {
             const dtSec = Math.max(0.2, (nowTs - lastValidGpsCoords.ts) / 1000);
             deltaKm = haversineKm(lastValidGpsCoords.lat, lastValidGpsCoords.lon, latitude, longitude);
             derivedKmh = (deltaKm / dtSec) * 3600;
@@ -6413,9 +6546,10 @@ html.oriz #pv24.mappa .ombra{display:none}
             }
           }
 
-          lastValidGpsCoords = { lat: latitude, lon: longitude, ts: nowTs };
+          if (!debole || kmLenti > 0 || !lastValidGpsCoords) lastValidGpsCoords = { lat: latitude, lon: longitude, ts: nowTs };
 
           let rawKmh = (speed != null && speed >= 0) ? (speed * 3.6) : (derivedKmh || 0);
+          if (rawKmh < 3 && (debole || speed != null)) rawKmh = pvVelLenta();   // certi ricevitori dicono sempre zero
           if (rawKmh < 3) rawKmh = 0;
 
           gpsKmh = Math.round(rawKmh); gpsKmhTs = Date.now();
@@ -6445,9 +6579,11 @@ html.oriz #pv24.mappa .ombra{display:none}
           updateTopBarTripDisplay();
         },
         err => {
-          showHudToast(formatGeoErrorMsg(err));
+          const nuovo = pvGps.err !== err.code; pvGps.err = err.code; pvGps.errTs = Date.now();
+          if (err.code === 1 && realGpsWatchId !== null) { navigator.geolocation.clearWatch(realGpsWatchId); realGpsWatchId = null; updateTelemetrySourceBadge(); }
+          if (nuovo) showHudToast(formatGeoErrorMsg(err));   // lo stesso avviso una volta sola
         },
-        { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 }
+        { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 }
       );
       if (btn) btn.classList.add('border-cyan-400', 'text-cyan-300');
       updateTelemetrySourceBadge();
@@ -6915,6 +7051,7 @@ html.oriz #pv24.mappa .ombra{display:none}
       const v = getEffectiveSpeedKmh();
       const ora = Date.now();
       if (typeof v === 'number' && v > 3) pvUltimoMoto = ora;
+      else if (v === null && !pvSosta && gpsKmhTs && ora - gpsKmhTs < 300000) pvUltimoMoto = ora;   // segnale perso in marcia, per esempio in galleria
       const sosta = (ora - pvUltimoMoto) > PV_SOSTA_DOPO_MS;
       if (sosta !== pvSosta) {
         pvSosta = sosta;
@@ -7721,8 +7858,8 @@ html.oriz #pv24.mappa .ombra{display:none}
   const it = (x, d) => x.toFixed(d).replace('.', ',');
 
   // --- guida / sosta
-  let forzaSosta = false;
-  window.pv24Pill = () => { forzaSosta = !forzaSosta; aggiorna(); };
+  let forza = null;   // null = da solo, true = SOSTA, false = GUIDA
+  window.pv24Pill = () => { forza = !eraSosta; aggiorna(); };
   window.pv24Mappa = () => { root.classList.toggle('mappa'); try { const m = window.pv24Mappa_ist && window.pv24Mappa_ist(); if (m) setTimeout(() => m.resize(), 50); } catch (e) {} };
   const video = root.querySelector('video.sfondoV');
   const velEff = () => { try { return getEffectiveSpeedKmh(); } catch (e) { return 0; } };
@@ -7831,8 +7968,8 @@ html.oriz #pv24.mappa .ombra{display:none}
   let eraSosta = null;
   function aggiorna() {
     const v = velEff();
-    if (v != null && v > 10) forzaSosta = false;
-    const sosta = document.body.classList.contains('pv-sosta') || forzaSosta;
+    if (v != null && v > 10) forza = null;   // il GPS vede che ti muovi: torna automatico
+    const sosta = forza !== null ? forza : document.body.classList.contains('pv-sosta');
     if (sosta !== eraSosta) {
       eraSosta = sosta; tel.classList.remove('sosta', 'guida'); tel.classList.add(sosta ? 'sosta' : 'guida');
       $('pillT').textContent = sosta ? 'SOSTA' : 'GUIDA'; if (sosta) { aggiornaSchede(); aggiornaSlot(); }
@@ -8217,14 +8354,21 @@ html.oriz #pv24.mappa .ombra{display:none}
   async function rileggiZotac(d, dillo) {
     try {
       const j = await mandaZotac('/analizza', { testo: String(d._intero || d.testo || '').slice(0, 900000), nome_file: d.nome, categorie: CATEGORIE.map(c => c.k) }, 90000, dillo);
+      return usaZotac(d, j);
+    } catch (e) { return false; }
+  }
+  function usaZotac(d, j, daCartella) {
       if (!j || typeof j !== 'object') return false; const a = d.analisi, jc = j.campi || {};
-      if (j.categoria && CAT[j.categoria] && !(a.catConf === 'alta' && ASS.includes(a.categoria))) { a.categoria = j.categoria; a.catConf = 'alta'; }
+      if (j.categoria && CAT[j.categoria] && (j.certo || !(a.catConf === 'alta' && ASS.includes(a.categoria)))) { a.categoria = j.categoria; a.catConf = 'alta'; }
       ['scadenza', 'decorrenza', 'importo', 'targa', 'numero', 'ente'].forEach(f => { const x = a.campi[f], z = jc[f] ? String(jc[f]) : '';
         if (z) a.campi[f] = { v: z, c: x && f !== 'ente' && f !== 'numero' && String(x.v) !== z ? 'media' : 'zotac' };   // telefono e Zotac non concordano: lo controlli tu
         else if (x && x.c === 'alta' && f !== 'ente') x.c = 'media'; });
+      if (daCartella && !jc.importo && ASS.includes(a.categoria)) delete a.campi.importo;   // meglio vuoto che un importo qualsiasi
+      if (a.categoria === 'libretto' && a.campi.numero && !/^[A-HJ-NPR-Z0-9]{17}$/.test(String(a.campi.numero.v))) delete a.campi.numero;
+      if (a.campi.ente && /\sN[°.]\s/.test(String(a.campi.ente.v))) a.campi.ente.v = String(a.campi.ente.v).split(/\sN[°.]\s/)[0].trim();
       if (j.natura && !SENZA_REGOLE.includes(a.categoria)) d._naturaZ = j.natura;
+      if (j.nota) { a.nota = String(j.nota).slice(0, 200); if (a.campi.scadenza) a.campi.scadenza.c = 'media'; }
       d.zotac = true; return true;
-    } catch (e) { return false; }
   }
 
   // ---------- la scheda delle regole: che cosa copre, limiti, esclusioni, obblighi, durata ----------
@@ -8239,7 +8383,7 @@ html.oriz #pv24.mappa .ombra{display:none}
   const nomeRegole = (k) => ASS.includes(k) ? 'Set informativo' : NOMI_REGOLE[k] || 'Documento con regole';
   const lavScheda = new Map();   // id documento -> { msg, p } mentre la Zotac legge
   const PERCHE = { spenta: 'La rilettura con la Zotac è spenta: attivala dall’ingranaggio.', irraggiungibile: 'La Zotac non risponde: spenta, fuori rete o servizio fermo.', lenta: 'La Zotac ci sta mettendo troppo.',
-    vecchia: 'Il servizio sulla Zotac è una versione vecchia: serve la 1.3.3.', occupata: 'La scheda grafica della Zotac è occupata da un altro programma.', errore: 'La Zotac ha risposto con un errore.' };
+    vecchia: 'Il servizio sulla Zotac è una versione vecchia: serve la 1.4.3.', occupata: 'La scheda grafica della Zotac è occupata da un altro programma.', errore: 'La Zotac ha risposto con un errore.' };
   let filaScheda = Promise.resolve();
   function faiScheda(d) {   // una alla volta, senza bloccare l'app
     if (lavScheda.has(d.id)) return filaScheda; lavScheda.set(d.id, { msg: 'In attesa della Zotac', p: 0 }); mostraScheda(d);
@@ -8259,9 +8403,12 @@ html.oriz #pv24.mappa .ombra{display:none}
       }
       di('Tolgo i doppioni', parti / (parti + 1));
       const j = voci.length ? await mandaZotac('/scheda', { voci }, 120000, (t) => di(t)) : { voci: [] };
-      d.scheda = { v: 1, nome, voci: (j.voci || []).map(x => ({ s: x.s, t: x.t, v: x.v || '', c: String(x.c || '').slice(0, 220), p: x.p, q: x.q ? 1 : 0, a: x.a || '', l: x.l ? 1 : 0, k: x.k || (x.s === 'limiti' && /€|euro/i.test(x.v || '')) ? 1 : 0 })), pagine: d.pagine || 0, saltate, tagliato: tagliato || !!d.monco };
+      d.scheda = schedaDa({ nome, voci: j.voci, saltate, tagliato: tagliato || !!d.monco }, d);
     } catch (e) { d.schedaErr = PERCHE[e && e.message] ? e.message : 'errore'; }
     lavScheda.delete(d.id); if (docs.includes(d)) salvaDocs(); mostraScheda(d, true);
+  }
+  function schedaDa(z, d) {
+      return { v: 1, rev: z.rev || 0, nome: z.nome || '', voci: (z.voci || []).filter(x => !/^(?:limite|importo|indennizzo)?\s*(?:massimo)?\s*(?:di\s+)?(?:indennizzo\s*)?€?\s*[\d.,]+\s*(?:€|euro)?(?:\s+per\s+(?:ogni\s+)?sinistro)?$/i.test(String(x.t).trim())).map(x => ({ s: x.s, t: x.t, v: x.v || '', c: String(x.c || '').slice(0, 220), p: x.p, q: x.q ? 1 : 0, a: x.a || '', l: x.l ? 1 : 0, g: String(x.g || '').slice(0, 90), o: x.o ? 1 : 0, n: String(x.n || '').slice(0, 120), k: x.k || (x.s === 'limiti' && /€|euro/i.test(x.v || '')) ? 1 : 0 })), pagine: d.pagine || 0, saltate: z.saltate || 0, tagliato: !!z.tagliato };
   }
   function mostraScheda(d, finita) {
     document.querySelectorAll('#pvdDet [data-scheda="' + CSS.escape(d.id) + '"]').forEach(el => { el.innerHTML = corpoScheda(d); agganciaScheda(el, d); });
@@ -8275,14 +8422,18 @@ html.oriz #pv24.mappa .ombra{display:none}
     if (!S) return `<div class="sk-lav"><b>Scheda non ancora preparata</b><span>${esc(PERCHE[d.schedaErr] || 'La Zotac può leggere il documento e ricavarne le regole principali.')}</span><button type="button" class="sk-tasto" data-fai>Prepara la scheda</button></div>`;
     const T = titoliScheda(k), pag = (v) => v.p ? `<button type="button" class="sk-pag" data-voce="${S.voci.indexOf(v)}" aria-label="Apri pagina ${v.p}">pag. ${v.p}</button>` : '';
     const cond = (v) => v.q ? '<em class="sk-c">C’è una condizione: leggi la pagina</em>' : v.a ? '<em class="sk-c">Il testo aggiunge: «' + esc(v.a) + '»</em>' : '';
-    const scopo = S.voci.find(v => v.s === 'scopo' && v.k), soldiV = S.voci.filter(v => v.s === 'limiti' && v.k && /€|euro/i.test(v.v)).slice(0, 2);
+    const scopo = S.voci.find(v => v.s === 'scopo' && v.k), soldiV = S.voci.filter(v => v.s === 'limiti' && v.k && /€|euro/i.test(v.v) && v.t.length <= 200).slice(0, 2);
     let h = `<div class="sk-letto">${svg('pdf')}<span><b>Letto dalla Zotac</b><small>${S.pagine ? `${S.pagine} pagine` : ''}${S.saltate ? `, saltate ${S.saltate} di privacy` : ''}${S.tagliato ? ' · <em>non per intero</em>' : ''}</small></span></div>`;
     if (!S.voci.length) return h + '<div class="nota-det at">Non ho trovato regole che superassero il controllo sul testo. Puoi comunque fare domande a voce sul documento.</div><button type="button" class="sk-tasto" data-fai>Riprova</button>';
     if (scopo) h += `<div class="sk-scopo"><span>${esc(scopo.t)}.</span>${pag(scopo)}</div>`;
     if (soldiV.length) h += `<div class="sk-soldi">${soldiV.map(v => `<div><b>${esc(v.v)}</b><span>${esc(v.t)}${cond(v)}</span>${pag(v)}</div>`).join('')}</div>`;
     ORDINE_S.forEach(s => {
       const V = S.voci.filter(v => v.s === s && !soldiV.includes(v)), su = V.filter(v => v.k), giu = V.filter(v => !v.k); if (!V.length) return;
-      const riga = (v) => `<li><span>${esc(v.t)}${v.v && !v.t.toLowerCase().includes(v.v.toLowerCase()) ? ` <b>${esc(v.v)}</b>` : ''}${cond(v)}${v.l && !V.every(x => x.l) ? '<small class="sk-copia">copiata dal documento</small>' : ''}</span>${pag(v)}</li>`;
+      const riga = (v) => `<li><span>${esc(v.t)}${v.v && !v.t.toLowerCase().includes(v.v.toLowerCase()) ? ` <b>${esc(v.v)}</b>` : ''}${v.s !== 'esclude' && v.g ? `<small class="sk-g">${esc(v.g)}${v.o ? ' · garanzia a parte' : ''}</small>` : ''}${cond(v)}${v.l && !V.every(x => x.l) ? '<small class="sk-copia">copiata dal documento</small>' : ''}</span>${pag(v)}</li>`;
+      if (s === 'esclude' && V.some(v => v.g)) {   // ogni garanzia ha le sue esclusioni: insieme trarrebbero in inganno
+        const G = []; V.forEach(v => { const n = v.g || 'Altre'; let x = G.find(y => y.n === n); if (!x) G.push(x = { n, o: v.o, V: [] }); x.V.push(v); });
+        const blocco = (x) => `<details class="sk-d"><summary><span>${esc(x.n)}</span><em>${x.V.length}</em></summary>${x.V[0].n ? `<div class="sk-n">${esc(x.V[0].n)}</div>` : ''}<ul>${x.V.map(riga).join('')}</ul></details>`, A = G.filter(x => !x.o), B = G.filter(x => x.o);
+        h += `<section class="sk-s sk-esclude"><h3>${esc(T[s])}</h3><small class="sk-copia">Copiato dal documento. Tocca una garanzia per aprirla.</small>${A.map(blocco).join('')}${B.length ? `<div class="sk-parte">Garanzie a parte: valgono solo se sono scritte nel tuo modulo di adesione</div>${B.map(blocco).join('')}` : ''}</section>`; return; }
       h += `<section class="sk-s sk-${s}"><h3>${esc(T[s])}</h3>${V.every(v => v.l) ? '<small class="sk-copia">Elenco copiato dal documento, parola per parola</small>' : ''}<ul>${(su.length ? su : giu).map(riga).join('')}</ul>${su.length && giu.length ? `<ul hidden>${giu.map(riga).join('')}</ul><button type="button" class="sk-altre" data-altre>${giu.length === 1 ? 'Vedi un’altra voce' : 'Vedi altre ' + giu.length + ' voci'}</button>` : ''}</section>`; });
     return h + '<div class="nota-det">Può mancare qualcosa: se una voce non c’è, controlla il documento. Fa fede la pagina originale: toccala per leggerla.</div>';
   }
@@ -8409,6 +8560,7 @@ html.oriz #pv24.mappa .ombra{display:none}
             <button type="button" class="ib mic" id="pvdMic" aria-label="Fai una domanda a voce"><span class="anello"></span>${svg('mic')}</button>
             <button type="button" class="ib inv" id="pvdInv" aria-label="Invia la domanda">${svg('invia', 2.2)}</button></div></div>
         <button type="button" class="carica" id="pvdCarica">${svg('su', 2.2)}<span>Carica documenti</span></button>
+        <button type="button" class="ct-apri" id="pvdCartella">Prendili dalla cartella della Zotac</button>
         <div class="piede"><div class="mem"><span>SUL TELEFONO</span><span id="pvdMem"></span></div><div class="memb"><i id="pvdMemB"></i></div>
           <div class="auto"><span class="av">GX</span><div><b>Dacia Duster Eco-G 120</b><small id="pvdTarga">—</small></div>
             <button type="button" class="tondo piccolo" id="pvdImp" aria-label="Rilettura con la Zotac">${svg('ruota')}</button></div></div>
@@ -8418,6 +8570,7 @@ html.oriz #pv24.mappa .ombra{display:none}
     document.body.appendChild(R);
     $('pvdChiudi').onclick = indietro; $('pvdVelo').onclick = indietro;
     $('pvdCarica').onclick = (e) => { bagliore(e); inputFile().click(); };
+    $('pvdCartella').onclick = paginaCartella;
     $('pvdImp').onclick = schedaZotac;
     $('pvdCerca').addEventListener('input', (e) => { filtro = e.target.value.trim().toLowerCase();
       GRUPPI.forEach((g, i) => { if (filtro && voci(i).some(v => testoCerca(v).includes(filtro))) aperti.add(i); });
@@ -8564,7 +8717,7 @@ html.oriz #pv24.mappa .ombra{display:none}
         <div class="q"><input type="date" id="pvdScad" value="${esc(y.scad || '')}" aria-label="Data di scadenza"></div>${barra}</div>
         <div class="griglia">${campi}${ultimo ? `<div class="campo"><label>STATO</label><input id="pvdStatoF" value="${esc(c.status || '')}"></div>` : ''}</div>
         ${conScheda.map(d => `<div class="lab-det">${esc((d.natura === 'misto' ? 'Regole del documento' : d.scheda && d.scheda.nome || nomeRegole(d.dati ? d.dati.categoria : '')).toUpperCase())}</div>${bloccoScheda(d)}`).join('')}
-        ${elencoDocsDet(collegati, sel === 'altro' ? 'Documenti' : 'Documenti ' + sel)}
+        ${elencoDocsDet(collegati, sel === 'altro' || !sel ? 'Documenti' : 'Documenti ' + sel)}
         ${altriAnni.length ? elencoDocsDet(altriAnni, 'Regole, senza data') : ''}
         ${c.docName && ultimo ? `<button type="button" class="anteprima riga" id="pvdVecchio">${svg('pdf')} <span>${esc(c.docName)}</span></button>` : ''}
         <button type="button" class="elimina" id="pvdElimina">Elimina fascicolo${K.length > 1 ? ' (tutti gli anni)' : ''}</button></div>
@@ -8580,7 +8733,7 @@ html.oriz #pv24.mappa .ombra{display:none}
         if (a !== sel && !c.anni[a]) { delete c.anni[sel]; c.anni[a] = y; } }
       else if (!s) y.scad = '';
       if (!Object.keys(c.anni).length) c.anni[s ? s.slice(0, 4) : 'altro'] = y;
-      const st = $('pvdStatoF') ? $('pvdStatoF').value.trim() : c.status; riassumi(c); if ($('pvdStatoF') && st !== (c.status || '') && st) c.status = /^scaduto$/i.test(st) && c.expiry >= oggiIso() ? c.status : st;
+      const st = $('pvdStatoF') ? $('pvdStatoF').value.trim() : c.status; riassumi(c); if ($('pvdStatoF') && st !== (c.status || '') && st) c.status = /^scaduto$/i.test(st) && (!c.expiry || c.expiry >= oggiIso()) ? c.status : st;
       salva(); indietro(); setTimeout(() => { disegnaGruppi(); lampo(c.id); }, 260); avviso(c.title + ' salvato ✓'); };
     $('pvdElimina').onclick = () => {
       const copia = JSON.parse(JSON.stringify(c)), pos = idx;
@@ -8598,11 +8751,11 @@ html.oriz #pv24.mappa .ombra{display:none}
   function dettaglioProposta(id) {
     const d = trovaDoc(id); if (!d) return; const a = d.analisi || (d.analisi = { categoria: 'altro', campi: {} }), cat = CAT[a.categoria] || CAT.altro, gi = gruppoCat(cat.k), inCoda = coda.includes(d);
     const metodo = d.errore ? 'non letto: ' + d.errore : d.metodo === 'pdf' ? 'PDF con testo' : `foto o scansione · letta al ${d.ocrConf != null ? d.ocrConf + '%' : '—'}`;
-    if (cat.k === 'finanziamento' && !a.piano) { a.piano = leggiPiano(d._testo || d.testo || ''); if (a.piano.rata) a.campi.importo = { v: soldi(a.piano.rata), c: 'alta' }; const L = rateDi(a.piano), fine = L.length && !a.piano.k ? L[L.length - 1].data : a.piano.ultima; a.campi.scadenza = fine ? { v: fine, c: 'alta' } : null; }
+    if (cat.k === 'finanziamento' && !a.piano) { a.piano = leggiPiano(d._testo || d.testo || ''); if (a.piano.rata) a.campi.importo = { v: soldi(a.piano.rata), c: 'alta' }; if (a.piano.incasso && !a.nota) a.nota = 'A ogni rata si aggiungono ' + soldi(a.piano.incasso) + ' € di spese d’incasso.'; const L = rateDi(a.piano), fine = L.length && !a.piano.k ? L[L.length - 1].data : a.piano.ultima; a.campi.scadenza = fine ? { v: fine, c: 'alta' } : null; }
     const copia = d._copia ? trovaDoc(d._copia) : null, estranea = !copia && a.nonAuto;
     const campo = ([f, et0, tipo]) => { const E = ET_CAT[cat.k] || {}; if (f in E && E[f] === null) return ''; const facolt = f === 'garanzie'; if (facolt && cat.k !== 'rca' && cat.k !== 'polizza') return ''; const et = E[f] || et0, x = a.campi[f], lab = et || (f === 'ente' ? cat.ente : cat.numero).toUpperCase();
       const cls = !x ? (facolt ? 'lungo' : 'ko') : x.c === 'media' || x.c === 'bassa' ? 'at' : ''; const nota = !x ? (facolt ? '' : 'mancante') : cls === 'at' ? 'da verificare' : x.c === 'zotac' ? 'dalla Zotac' : '';
-      return `<div class="campo ${cls}${x && String(x.v).length > 14 ? ' lungo' : ''}"><label>${esc(lab)}${nota ? ` · <em>${nota}</em>` : ''}</label>${facolt ? `<textarea data-f="${f}" rows="${x && String(x.v).length > 32 ? 1 + Math.ceil(String(x.v).length / 34) : 1}" placeholder="solo responsabilità civile">${esc(x ? x.v : '')}</textarea>` : `<input data-f="${f}" type="${tipo}" value="${esc(x ? x.v : '')}">`}</div>`; };
+      return `<div class="campo ${cls}${x && String(x.v).length > 14 ? ' lungo' : ''}"><label>${esc(lab)}${nota ? ` · <em>${nota}</em>` : ''}</label>${facolt ? `<textarea data-f="${f}" rows="${x && String(x.v).length > 32 ? 1 + Math.ceil(String(x.v).length / 34) : 1}" placeholder="${cat.k === 'rca' ? 'solo responsabilità civile' : 'per esempio incendio, furto'}">${esc(x ? x.v : '')}</textarea>` : `<input data-f="${f}" type="${tipo}" value="${esc(x ? x.v : '')}">`}</div>`; };
     const pp = cat.k === 'finanziamento' && a.piano, rp = pp ? [pp.k ? `rata ${pp.k} di ${pp.n}` : pp.n ? pp.n + ' rate' : '', pp.rata ? 'da ' + euro(pp.rata) : '', pp.prima && !pp.k ? 'la prima il ' + dataIt(pp.prima) : '', pp.maxi ? 'maxirata ' + euro(pp.maxi) : ''].filter(Boolean).join(', ') : '';
     const D = apriDet(`<div class="tt" style="--c:${GRUPPI[gi].c}"><button type="button" class="tondo" id="pvdDetInd" aria-label="Indietro">‹</button><span class="barra"></span>
         <div style="min-width:0"><h2${haScheda(d) ? ` data-nome="${esc(d.id)}"` : ''}>${esc(d.natura === 'regole' && d.scheda && d.scheda.nome || cat.titolo)}</h2><div class="sub"><b style="color:var(--nuovo)">da confermare</b> · ${d.natura === 'regole' ? esc(nomeRegole(cat.k)) : esc(metodo) + (d.zotac ? ' · controllato dalla Zotac' : '')}</div><div class="sub" id="pvdConta">${inCoda ? testoCoda() : ''}</div></div></div>
@@ -8630,13 +8783,13 @@ html.oriz #pv24.mappa .ombra{display:none}
       leggi(); a.catConf = 'utente'; $('pvdConf').disabled = true; const k = a.categoria, piano = a.piano; let cid;
       try { cid = await confermaDoc(d); } catch (e) { $('pvdConf').disabled = false; avviso('Non riesco a salvare il file: memoria del telefono piena?'); return; }
       attivo = gruppoCat(k); aperti.add(attivo); disegnaGruppi(); avviso((CAT[k] || CAT.altro).titolo + ' aggiornato ✓');
-      if (k === 'finanziamento') { const c = trovaFin(); if (c && !(c.piano && c.piano.approvato)) { paginaPiano(); return; } }
+      if (k === 'finanziamento') { const c = trovaFin(); if (c && !(c.piano && c.piano.approvato)) { paginaPiano(); return; } if (c && !coda.length) { dettaglioFin(); return; } }
       if (k === 'pneumatici') { const o = leggiGomme(d.testo); paginaCambio({ doc: d.id, marca: o.marca, misura: o.misura, costo: a.campi.importo ? a.campi.importo.v : '', data: a.campi.decorrenza ? a.campi.decorrenza.v : '' }); return; }
       if (prossimaInCoda()) return;
       indietro(); setTimeout(() => lampo(cid), 300); };
     $('pvdScar').onclick = () => {
       const lista = inCoda ? coda : docs, pos = lista.indexOf(d); lista.splice(pos, 1); if (!inCoda) salvaDocs(); disegnaGruppi(); if (!prossimaInCoda()) indietro();
-      const el = $('pvdAvv'); el._fine = () => { dimenticaFoglio(d.id); if (!inCoda) togliFile(d.id); };   // il file si cancella solo quando l'«Annulla» scade
+      const el = $('pvdAvv'); el._fine = () => { dimenticaFoglio(d.id); segnaLasciato(d.impronta, true); if (!inCoda) togliFile(d.id); };   // il file si cancella solo quando l'«Annulla» scade
       avviso('Documento scartato', () => { el._fine = null; lista.splice(pos, 0, d); if (!inCoda) salvaDocs(); disegnaGruppi(); dettaglioProposta(d.id); }); };
   }
   // conferma: SOLO ora il file entra nel telefono e i dati nel fascicolo, sotto l'anno giusto
@@ -8654,7 +8807,7 @@ html.oriz #pv24.mappa .ombra{display:none}
     if (cat.k === 'finanziamento') {
       c.docs = c.docs || []; if (!c.docs.includes(d.id)) c.docs.push(d.id); c.expiry = ''; c.dati = c.dati || {}; CAMPI_DATI(cat).forEach(([f, et]) => { if (d.dati[f]) c.dati[f] = { etichetta: et, v: d.dati[f] }; });
       if (piano) { const r = numIt(d.dati.importo); if (r > 0 && !piano.righe) piano.rata = r;
-        if (!c.piano || !c.piano.approvato) { const w = c.piano || {}; c.piano = Object.assign({ stati: {} }, w); ['prima', 'n', 'rata', 'maxi', 'maxiData', 'tan', 'taeg', 'finanziato', 'righe', 'dedotta'].forEach(k => { if (piano[k] && (!w[k] || piano.righe)) c.piano[k] = piano[k]; }); }
+        if (!c.piano || !c.piano.approvato) { const w = c.piano || {}; c.piano = Object.assign({ stati: {} }, w); ['prima', 'n', 'rata', 'maxi', 'maxiData', 'tan', 'taeg', 'finanziato', 'righe', 'dedotta', 'incasso'].forEach(k => { if (piano[k] && (!w[k] || piano.righe)) c.piano[k] = piano[k]; }); }
         if (piano.pagata && piano.k) { c.piano.stati = c.piano.stati || {}; c.piano.stati[piano.k] = 'si'; } }
     } else { anniDi(c); mettiAnno(c, d); riassumi(c); }
     salvaDocs(); salva(); return c.id;
@@ -8799,7 +8952,52 @@ html.oriz #pv24.mappa .ombra{display:none}
     if (n) box.firstElementChild.onclick = paginaPulizia; muovi(300);
   }
 
+  // ---------- la cartella sulla Zotac: i documenti si mettono li', qui si controllano e si confermano ----------
+  const KEY_LASCIATI = 'pienovero_cartella_no_v1';   // impronte dei documenti scartati: non li ripropongo da solo
+  const lasciati = () => { try { const x = JSON.parse(localStorage.getItem(KEY_LASCIATI) || '[]'); return Array.isArray(x) ? x : []; } catch (e) { return []; } };
+  const segnaLasciato = (h, si) => { if (!h) return; const L = lasciati().filter(x => x !== h); if (si) L.push(h); try { localStorage.setItem(KEY_LASCIATI, JSON.stringify(L.slice(-200))); } catch (e) {} };
+  let giroCart = null;
+  async function paginaCartella() {
+    clearTimeout(giroCart); if (!zotacUrl()) { schedaZotac(); return; }
+    const D = apriDet(`<div class="tt" style="--c:#2dd4bf"><button type="button" class="tondo" id="pvdDetInd" aria-label="Indietro">‹</button><span class="barra"></span><div style="min-width:0"><h2>Cartella della Zotac</h2><div class="sub" id="pvdCartSub">guardo che cosa c’è…</div></div></div>
+      <div class="corpo" style="--c:#2dd4bf" id="pvdCart"></div><div class="azioni"><button type="button" class="si" id="pvdCartVai" disabled>Controlla i documenti</button></div>`);
+    $('pvdDetInd').onclick = indietro; await completaImpronte();
+    const box = D.querySelector('#pvdCart'); let ultimo = '';
+    const giro = async () => {
+      if (!box.isConnected) return; let r;
+      try { r = await mandaZotac('/cartella', {}, 15000); } catch (e) { if (!box.isConnected) return; $('pvdCartSub').textContent = 'non raggiungibile'; box.innerHTML = `<div class="nota-det at">${esc(PERCHE[e && e.message] || PERCHE.errore)}</div>`; ultimo = ''; $('pvdCartVai').disabled = true; giroCart = setTimeout(giro, 12000); return; }
+      if (!box.isConnected) return;
+      const no = lasciati(), F = (r.file || []).map(x => { const gia = docs.concat(coda).find(d => d.impronta === x.h); return Object.assign({}, x, { gia, no: !gia && no.includes(x.h), pronto: x.stato === 'letto' || x.stato === 'foto' }); });
+      const nuovi = F.filter(x => x.pronto && !x.gia && !x.no), attesa = F.filter(x => x.stato === 'leggo' || x.stato === 'attesa').length, segno = JSON.stringify(F.map(x => [x.h, x.stato, !!x.gia, x.no])) + r.fermo;
+      let agg = 0; F.forEach(x => { const d = x.gia; if (d && x.scheda && (x.scheda.rev || 0) > ((d.scheda || {}).rev || 0) && (d.scheda || haScheda(d))) { d.scheda = schedaDa(x.scheda, d); agg++; } });
+      if (agg) { salvaDocs(); avviso(agg === 1 ? 'Regole aggiornate in un documento ✓' : `Regole aggiornate in ${agg} documenti ✓`); }
+      if (segno !== ultimo) { ultimo = segno;
+        $('pvdCartSub').textContent = !r.esiste ? 'cartella non trovata' : !F.length ? 'è vuota' : `${F.length} ${F.length === 1 ? 'documento' : 'documenti'}${attesa ? ' · ne devo leggere ancora ' + attesa : ' · letti tutti'}`;
+        const riga = (x) => { const a = x.analisi || {}, k = CAT[a.categoria], c = a.campi || {};
+          const che = x.stato === 'foto' ? 'foto o scansione: la legge il telefono' : x.stato === 'letto' ? [k ? k.titolo : 'Da riconoscere', a.natura === 'regole' ? 'solo regole' + (x.edizione ? ' · ed. ' + x.edizione : '') : c.scadenza ? 'scade il ' + dataIt(c.scadenza) : ''].filter(Boolean).join(' · ') : '';
+          const s = x.gia ? (x.gia.stato === 'confermato' ? ['ok', 'già in PienoVero'] : ['at', 'da confermare']) : x.no ? ['', 'scartato · riprendi'] : x.stato === 'leggo' ? ['nu', 'la sto leggendo'] : x.stato === 'attesa' ? ['', 'in attesa'] : x.stato === 'errore' ? ['ko', x.perche || 'non letto'] : ['nu', 'nuovo'];
+          return `<button type="button" class="ct-r" data-h="${esc(x.h)}"${x.pronto && !(x.gia && x.gia.stato === 'confermato') ? '' : ' disabled'}>${svg('pdf')}<span><b>${esc(x.nome)}</b>${che ? `<small>${esc(che)}</small>` : ''}</span><em class="${s[0]}">${esc(s[1])}</em></button>`; };
+        box.innerHTML = (r.fermo ? `<div class="nota-det at">Lettura in pausa: ${esc(r.fermo)}</div>` : '') + (!r.esiste ? '<div class="nota-det at">Sulla Zotac non trovo la cartella <b>D:\\PIENOVERO\\documenti</b>.</div>' : !F.length ? '<div class="nota-det">Copia i PDF in <b>D:\\PIENOVERO\\documenti</b>: compaiono qui da soli.</div>' : F.map(riga).join('')) +
+          (F.length ? '<div class="nota-det">Qui non si cancella niente: i file della cartella restano dove sono.</div>' : '');
+        box.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { const x = F.find(y => y.h === b.dataset.h); if (x.gia) { dettaglioProposta(x.gia.id); return; } prendi([x]); });
+        const V = $('pvdCartVai'); V.disabled = !nuovi.length; V.textContent = nuovi.length > 1 ? `Controlla i ${nuovi.length} documenti nuovi` : nuovi.length ? 'Controlla il documento nuovo' : 'Niente di nuovo da controllare'; V.onclick = () => prendi(nuovi); }
+      if (attesa) giroCart = setTimeout(giro, 6000);
+    };
+    const prendi = async (L) => {
+      if (lavoro) { avviso('Sto ancora leggendo i documenti precedenti'); return; }
+      clearTimeout(giroCart); const V = $('pvdCartVai'); V.disabled = true; const files = [];
+      for (const x of L) { V.textContent = `Prendo ${files.length + 1} di ${L.length}…`;
+        try { const R = await fetch(zotacUrl() + '/cartella/file', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ h: x.h }) }); if (!R.ok) throw 0; const f = new File([await R.arrayBuffer()], x.nome, { type: x.tipo }); f._zotac = x; files.push(f); segnaLasciato(x.h, false); } catch (e) {} }
+      if (files.length < L.length) avviso(files.length ? `${L.length - files.length} documenti non sono arrivati: riprova dopo` : 'La Zotac non risponde: riprova');
+      if (!files.length) { ultimo = ''; giro(); return; } ingerisci(files); };
+    giro();
+  }
+
   // ---------- ingestione: leggo, controllo, mostro subito l'anteprima; salvo solo dopo «Conferma» ----------
+  async function testoPronto(x) {   // il testo gia' pulito dalla Zotac: piu' veloce, e senza il testo nascosto dei moduli
+    if (x.stato !== 'letto') return null;
+    try { const j = await mandaZotac('/cartella/testo', { h: x.h }, 20000); return j && j.testo ? { testo: j.testo + '\n\f', metodo: 'pdf', ocrConf: null, pagine: x.pagine || 1, monco: false } : null; } catch (e) { return null; }
+  }
   async function ingerisci(files) {
     if (lavoro) { avviso('Sto ancora leggendo i documenti precedenti'); return; }
     if (!apertoP()) apriPannello(null);
@@ -8814,17 +9012,21 @@ html.oriz #pv24.mappa .ombra{display:none}
       try { d.impronta = await impronta(f); } catch (e) {}
       const gemello = d.impronta && docs.concat(coda).find(x => x.impronta === d.impronta); if (gemello) { rifiuta('già presente come «' + gemello.nome + '»'); continue; }
       try {
-        const r = await leggiFile(f, i + 1, files.length);
+        const r = (f._zotac && await testoPronto(f._zotac)) || await leggiFile(f, i + 1, files.length);
         const T = r.testo.split('\f').slice(0, 40).join(''); d.testo = T.slice(0, 12000); d._testo = T; d._intero = r.testo; d.monco = !!r.monco; d.regole = 28; d.metodo = r.metodo; d.ocrConf = r.ocrConf; d.pagine = r.pagine; d.analisi = analizza(T, f.name);
       } catch (e) { d.errore = (e && e.message) || 'lettura non riuscita'; d.testo = ''; d.analisi = analizza('', f.name); }
       const pers = personale(d.testo, d.nome, d.analisi); if (pers) { rifiuta(pers + ': documento personale, non salvato'); continue; }
-      const pre = `Documento ${i + 1} di ${files.length}: `;
-      if (!d.errore && await zotacViva()) { stato(pre + 'lo controlla la Zotac'); await rileggiZotac(d, (t) => stato(pre + t.toLowerCase())); }
+      const pre = `Documento ${i + 1} di ${files.length}: `, Z = f._zotac || {};
+      if (!d.errore && Z.analisi) usaZotac(d, Z.analisi, true);
+      else if (!d.errore && await zotacViva()) { stato(pre + 'lo controlla la Zotac'); await rileggiZotac(d, (t) => stato(pre + t.toLowerCase())); }
       if (!d.errore) { let n = naturaDi(String(d._intero || ''), d.nome, d.analisi, d.pagine); const z = d._naturaZ; delete d._naturaZ;
         if (z === 'regole' && n !== 'regole' && !d.analisi.campi.targa && d.pagine > 2) n = 'regole'; else if (z === 'misto' && n === 'dati' && d.pagine > 3) n = 'misto';
         applicaNaturaDoc(d, n); }
+      if (Z.scheda && !SENZA_REGOLE.includes(d.analisi.categoria) && haScheda(d)) d.scheda = schedaDa(Z.scheda, d);
+      const vecchia = d.analisi.campi.scadenza;   // una scadenza gia' passata, in un documento appena caricato, va guardata
+      if (vecchia && String(vecchia.v) < oggiIso()) { vecchia.c = 'bassa'; d.analisi.nota = d.analisi.nota || 'La scadenza letta è già passata: controlla sul documento che sia davvero quella.'; }
       const s = somigliante(d); if (s) d._copia = s.id;
-      d._file = f; coda.push(d); ok++; if (haScheda(d) && !d.errore) { if (zotacUrl()) faiScheda(d); else d.schedaErr = 'spenta'; } lavoro.fatto = i + 1;
+      d._file = f; coda.push(d); ok++; if (haScheda(d) && !d.errore && !d.scheda) { if (zotacUrl()) faiScheda(d); else d.schedaErr = 'spenta'; } lavoro.fatto = i + 1;
       const gi = gruppoCat(d.analisi.categoria); attivo = gi; aperti.add(gi); disegnaGruppi(); disegnaLetture();
       if (!$('pvdDet').classList.contains('su') || !$('pvdDet').querySelector('#pvdConf')) dettaglioProposta(d.id); else aggiornaContaCoda();
     }
@@ -8926,7 +9128,7 @@ html.oriz #pv24.mappa .ombra{display:none}
     if (/finanziam|\brat[ae]\b|maxirata/.test(q)) {
       const S = sintesiFin(trovaFin()); if (!S) return { vuota: true, tit: trovaFin() ? 'Il piano è da approvare' : 'Nessun finanziamento', righe: ['Carica il contratto o inserisci il piano a mano dalla voce Finanziamento.'], fonte: '' };
       const nR = S.L.filter(r => !r.maxi).length;
-      return { tit: S.pross ? (S.g < 0 ? 'Rata scaduta e non pagata' : `Prossima rata tra ${S.g} giorni`) : 'Rate concluse', righe: [S.pross ? `<strong>${esc(nomeRata(S.pross, nR))}</strong> · ${dataIt(S.pross.data)} · ${euro(S.pross.importo)}` : '', `${S.pagate} pagate, ${S.restano} da pagare: restano ${euro(S.dapagare)}.`].filter(Boolean), id: trovaFin().id, fonte: 'Piano rate' };
+      return { tit: S.pross ? (S.g < 0 ? 'Rata scaduta e non pagata' : `Prossima rata tra ${S.g} giorni`) : 'Rate concluse', righe: [S.pross ? `<strong>${esc(nomeRata(S.pross, nR))}</strong> · ${dataIt(S.pross.adde)} · ${euro(S.pross.importo)}` : '', `${S.pagate} pagate, ${S.restano} da pagare: restano ${euro(S.dapagare)}.`].filter(Boolean), id: trovaFin().id, fonte: 'Piano rate' };
     }
     if (/gomm|pneumatic|battistrad/.test(q)) {
       const t = trenoOra(), M = misOrd(t), u = M[M.length - 1], k = kmResidui(t);
@@ -9036,7 +9238,8 @@ html.oriz #pv24.mappa .ombra{display:none}
   // il fascicolo mostra fuori (schede e slot) i dati dell'anno piu' recente
   function riassumi(c) {
     const K = anniDi(c); let scad = ''; K.forEach(k => { if ((c.anni[k].scad || '') > scad) scad = c.anni[k].scad; });
-    c.expiry = scad; const u = K[K.length - 1]; c.dati = u ? c.anni[u].dati : {}; c.docs = [...new Set([].concat(...K.map(k => c.anni[k].docs)))];
+    const u = K[K.length - 1]; if (scad && scad < oggiIso() && u && !c.anni[u].scad && u > scad.slice(0, 4)) scad = '';   // c'e' un documento piu' recente senza scadenza: conta quello
+    c.expiry = scad; c.dati = u ? c.anni[u].dati : {}; c.docs = [...new Set([].concat(...K.map(k => c.anni[k].docs)))];
     const multa = c.title === CAT.multa.titolo, passato = scad && scad < oggiIso();
     if (multa) { if (!/pagat/i.test(c.status || '') || /da pagare/i.test(c.status || '')) c.status = passato ? 'Termine scaduto' : 'Da pagare'; }
     else c.status = passato ? 'Scaduto' : (c.status === 'Scaduto' ? 'Attiva' : c.status || 'Attiva');
@@ -9057,8 +9260,11 @@ html.oriz #pv24.mappa .ombra{display:none}
     const num = (re) => { const m = t.match(re); return m ? numIt(m[1]) : null; };
     const dataDopo = (re) => { const m = t.match(re); if (!m) return null; const s = t.slice(m.index, m.index + m[0].length + 90), d = trovaDate(s)[0]; return d ? d.iso : null; };
     // piano di ammortamento riga per riga: «4  15/01/2027  245,00  ...»
-    const righe = []; let m; const re = /^\s*(\d{1,3})\s+(\d{1,2}\s?[\/.\-]\s?\d{1,2}\s?[\/.\-]\s?\d{2,4})\s+(.*)$/gm;
-    while ((m = re.exec(t))) { const d = trovaDate(m[2])[0], v = (m[3].match(/\d{1,3}(?:\.\d{3})*,\d{2}/) || [])[0]; if (d && v) righe.push({ n: +m[1], data: d.iso, importo: numIt(v) }); }
+    const righe = []; let m; const re = /^\s*(\d{1,3})\s+(\d{1,2}\s?[\/.\-]\s?\d{1,2}\s?[\/.\-]\s?\d{2,4})\s+(.*)$/gm, tr = t.replace(/(,\d{2})[ \t]+(?=\d{1,3}[ \t]+\d{1,2}\/\d{1,2}\/\d{4}[ \t])/g, '$1\n');
+    while ((m = re.exec(tr))) { const d = trovaDate(m[2])[0], v = (m[3].match(/\d{1,3}(?:\.\d{3})*,\d{2}/g) || []).map(numIt); if (d && v.length) righe.push({ n: +m[1], data: d.iso, importo: v[0], v }); }
+    // quale colonna e' la rata? quella che fa capitale + interessi nella maggior parte delle righe
+    if (righe.length >= 3 && righe.filter(r => r.v.length >= 3 && Math.abs(r.v[0] + r.v[1] - r.v[2]) < 0.02).length > righe.length / 2) righe.forEach(r => { if (r.v.length >= 3) r.importo = r.v[2]; });
+    righe.forEach(r => delete r.v); righe.sort((a, b) => a.n - b.n);
     const serie = righe.filter((r, i) => i === 0 || (r.n === righe[i - 1].n + 1 && r.data > righe[i - 1].data));
     if (serie.length >= 3 && serie.length === righe.length && serie[0].n === 1) p.righe = serie;
     const kn = t.match(/\brata\s*(?:n\.?|nr\.?|n°|numero)?\s*(\d{1,3})\s*(?:\/|di|su)\s*(\d{1,3})\b/i); if (kn && +kn[1] <= +kn[2]) { p.k = +kn[1]; p.n = +kn[2]; }
@@ -9073,19 +9279,30 @@ html.oriz #pv24.mappa .ombra{display:none}
     if (p.k) { const s = dataDopo(/scaden|scade|entro\s+il/i); if (s) { p.prima = sommaMesi(s, -(p.k - 1)); p.dedotta = true; } }
     if (!p.prima && p.ultima && p.n) { p.prima = sommaMesi(p.ultima, -(p.n - 1)); p.dedotta = true; }
     if (!p.n && p.prima && p.ultima) p.n = mesiTra(p.prima, p.ultima) + 1;
-    if (p.righe) { p.n = p.righe.length; p.prima = p.righe[0].data; p.rata = p.righe[0].importo;
+    if (p.righe) { p.n = p.righe.length; p.prima = p.righe[0].data; const quante = {}; p.righe.forEach(r => quante[r.importo] = (quante[r.importo] || 0) + 1); p.rata = +Object.keys(quante).sort((a, b) => quante[b] - quante[a] || p.righe.findIndex(r => r.importo === +a) - p.righe.findIndex(r => r.importo === +b))[0];
+      const inc = t.match(/spese\s+(?:d.\s?)?incasso\D{0,20}(\d{1,2},\d{2})\s+per\s+rata/i); if (inc) p.incasso = numIt(inc[1]);
       const u = p.righe[p.righe.length - 1]; if (p.righe.length > 3 && u.importo > p.rata * 3) { p.maxi = u.importo; p.maxiData = u.data; p.righe.pop(); p.n--; } }
     p.pagata = !!p.k && /quietanz|ricevut|pagament[oi]\s+(?:effettuat|esegu|avvenut)|pagat[ao]\b/i.test(t);
     return p;
   }
   const trovaFin = () => hudContracts.find(c => c.title === T_FIN) || null;
   const pianoOk = (p) => !!(p && p.prima && p.n >= 1 && p.rata > 0);
+  // giorno in cui la banca addebita: sabati, domeniche e chiusure del sistema europeo dei pagamenti slittano al primo giorno utile
+  function giornoBanca(iso) {
+    const d = new Date(iso + 'T12:00:00'), dd = (x) => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+    const chiusa = (x) => { if (x.getDay() === 0 || x.getDay() === 6 || ['01-01', '05-01', '12-25', '12-26'].includes(dd(x).slice(5))) return true;
+      const y = x.getFullYear(), a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30, l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), q = h + l - 7 * m + 114;
+      const pasqua = new Date(y, Math.floor(q / 31) - 1, (q % 31) + 1, 12), k = Math.round((x - pasqua) / 864e5); return k === -2 || k === 1; };
+    while (chiusa(d)) d.setDate(d.getDate() + 1); return dd(d);
+  }
+  const autoFin = (p) => p.auto !== false;
   function rateDi(p) {
     if (!pianoOk(p)) return [];
     const L = p.righe && p.righe.length ? p.righe.map(r => ({ n: r.n, data: r.data, importo: r.importo })) : Array.from({ length: p.n }, (_, i) => ({ n: i + 1, data: sommaMesi(p.prima, i), importo: p.rata }));
     if (p.maxi > 0) L.push({ n: 'maxi', maxi: true, data: p.maxiData || sommaMesi(L[L.length - 1].data, 1), importo: p.maxi });
     const oggi = oggiIso(), st = p.stati || {};
-    L.forEach(r => { const s = st[r.n]; r.stato = s === 'si' ? 'pagata' : s === 'no' ? 'nonpagata' : r.data < oggi ? 'presunta' : 'dapagare'; r.ok = r.stato === 'pagata' || r.stato === 'presunta'; });
+    L.forEach(r => { const s = st[r.n]; r.adde = autoFin(p) ? giornoBanca(r.data) : r.data; if (p.incasso > 0) r.importo = Math.round((r.importo + p.incasso) * 100) / 100;
+      r.stato = s === 'si' ? 'pagata' : s === 'no' && !(autoFin(p) && r.adde >= oggi) ? 'nonpagata' : r.adde < oggi ? 'presunta' : 'dapagare'; r.ok = r.stato === 'pagata' || r.stato === 'presunta'; });
     return L;
   }
   function sintesiFin(c) {
@@ -9093,10 +9310,10 @@ html.oriz #pv24.mappa .ombra{display:none}
     const L = rateDi(c.piano); if (!L.length) return null;
     const ok = L.filter(r => r.ok), no = L.filter(r => !r.ok), pross = no[0] || null, som = (A) => A.reduce((s, r) => s + r.importo, 0);
     const nR = L.filter(r => !r.maxi).length, okR = ok.filter(r => !r.maxi).length, mx = no.some(r => r.maxi);
-    return { L, tot: nR, pagate: okR, restano: nR - okR, mx, quota: ok.length / L.length, pagato: som(ok), dapagare: som(no), pross, g: pross ? gg(pross.data) : null };
+    return { L, tot: nR, pagate: okR, restano: nR - okR, mx, quota: ok.length / L.length, pagato: som(ok), dapagare: som(no), pross, g: pross ? gg(pross.adde) : null };
   }
   const nomeRata = (r, tot) => r.maxi ? 'Maxirata finale' : tot ? `Rata ${r.n} di ${tot}` : 'Rata ' + r.n;
-  const ET_ST = { pagata: 'pagata', presunta: 'pagata (presunta)', nonpagata: 'non pagata', dapagare: 'da pagare' };
+  const ET_ST = { pagata: 'pagata', presunta: 'addebitata', nonpagata: 'non pagata', dapagare: 'da pagare' };
   function creaFin() { let c = trovaFin(); if (!c) { c = { id: 'c_' + Date.now(), title: T_FIN, expiry: '', status: 'Attiva', docs: [], dati: {} }; hudContracts.push(c); } return c; }
 
   // pagina del finanziamento: conto alla rovescia, segnalibri degli anni, rate
@@ -9115,22 +9332,43 @@ html.oriz #pv24.mappa .ombra{display:none}
     const grande = !S.pross ? '<b>Finito</b>' : S.g < 0 ? `<b class="gr">${-S.g} <span>${S.g === -1 ? 'giorno' : 'giorni'} di ritardo</span></b>` : S.g === 0 ? '<b class="gr">oggi</b>' : `<b class="gr">${S.g} <span>${S.g === 1 ? 'giorno' : 'giorni'}</span></b>`;
     const D = apriDet(testa + `<div class="corpo" style="--c:${col}">
       <div class="scad fin ${S.g != null && S.g < 0 ? 'ko' : ''}"><small>${S.pross ? 'PROSSIMA · ' + esc(nomeRata(S.pross, nR).toUpperCase()) : 'RATE CONCLUSE'}</small>${grande}
-        ${S.pross ? `<div class="q">${new Date(S.pross.data + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })} · ${euro(S.pross.importo)}</div>` : ''}
+        ${S.pross ? `<div class="q">${new Date(S.pross.adde + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })} · ${euro(S.pross.importo)}</div>` : ''}
         <div class="bb"><i style="transform:scaleX(${S.quota.toFixed(3)})"></i></div><small>${S.pagate} PAGATE · ${S.restano} DA PAGARE${S.mx ? ' + MAXIRATA' : ''}</small></div>
       <div class="griglia due"><div class="campo"><label>PAGATO</label><strong>${euro(S.pagato)}</strong></div><div class="campo"><label>DA PAGARE</label><strong>${euro(S.dapagare)}</strong></div></div>
+      <div id="pvdPianoN"></div>
       ${segnalibri(K, sel, 'data-anno')}
-      ${S.L.filter(r => r.data.startsWith(sel)).map(r => `<button type="button" class="rata ${r.stato}" data-rata="${r.n}"><span>${esc(nomeRata(r))} · ${dataIt(r.data)}</span><span>${euro(r.importo)} <em>${ET_ST[r.stato]}</em></span></button>`).join('')}
-      <div class="nota-det">Tocca una rata per cambiarne lo stato. «Presunta» vuol dire che la scadenza è passata e la considero pagata.${p.maxi > 0 ? '' : ' Nel piano non c’è una maxirata finale.'}</div>
+      ${S.L.filter(r => r.data.startsWith(sel)).map(r => `<button type="button" class="rata ${r.stato}" data-rata="${r.n}"><span>${esc(nomeRata(r))} · ${dataIt(r.data)}${r.adde !== r.data ? `<small class="slit">in banca il ${dataIt(r.adde)}</small>` : ''}</span><span>${euro(r.importo)} <em>${ET_ST[r.stato]}</em></span></button>`).join('')}
+      <div class="nota-det">${autoFin(p) ? 'Ogni rata passa da sola ad «addebitata» il giorno dopo la data in banca. Lo decido dal calendario, <b>non vedo il tuo conto</b>: se un addebito salta, tocca quella rata e diventa «non pagata». Toccala di nuovo per tornare all’automatico.' : 'Tocca una rata per segnarla pagata o non pagata.'}${p.incasso > 0 ? ' Gli importi comprendono ' + euro(p.incasso) + ' di spese d’incasso.' : ''}${p.maxi > 0 ? '' : ' Nel piano non c’è una maxirata finale.'}</div>
+      <button type="button" class="auto-f ${autoFin(p) ? 'su' : ''}" id="pvdAutoF" role="switch" aria-checked="${autoFin(p)}"><span>Addebito automatico in banca</span><i></i></button>
       ${schedeFin(c)}${elencoDocsDet(docs.filter(d => (c.docs || []).includes(d.id)))}
       <button type="button" class="elimina" id="pvdElimina">Elimina finanziamento</button></div>
       <div class="azioni"><button type="button" class="si" id="pvdF1">Modifica piano</button></div>`);
     $('pvdDetInd').onclick = indietro; $('pvdF1').onclick = () => paginaPiano(); agganciaDocsDet(D);
     D.querySelectorAll('[data-anno]').forEach(b => b.onclick = () => dettaglioFin(b.dataset.anno));
+    $('pvdAutoF').onclick = () => { const y = D.querySelector('.corpo').scrollTop; p.auto = !autoFin(p); salva(); dettaglioFin(sel); $('pvdDet').querySelector('.corpo').scrollTop = y; disegnaGruppi(); };
+    confrontaPiano(c, sel);
     D.querySelectorAll('[data-rata]').forEach(b => b.onclick = () => { const r = S.L.find(x => String(x.n) === b.dataset.rata); p.stati = p.stati || {};
-      if (r.ok) p.stati[r.n] = r.stato === 'presunta' ? 'si' : 'no'; else if (r.data < oggiIso()) p.stati[r.n] = 'si'; else p.stati[r.n] = 'si';
+      if (autoFin(p)) { if (r.stato === 'presunta') p.stati[r.n] = 'no'; else if (r.stato === 'dapagare') p.stati[r.n] = 'si'; else delete p.stati[r.n]; }
+      else p.stati[r.n] = r.ok ? 'no' : 'si';
       const y = D.querySelector('.corpo').scrollTop; salva(); dettaglioFin(sel); D.querySelector('.corpo').scrollTop = y; disegnaGruppi(); });
     $('pvdElimina').onclick = () => { const pos = hudContracts.indexOf(c), miei = docs.filter(d => d.contratto === c.id); miei.forEach(d => { d.stato = 'proposta'; delete d.contratto; }); salvaDocs(); hudContracts.splice(pos, 1); salva(); indietro(); setTimeout(disegnaGruppi, 260);
       avviso('Finanziamento eliminato', () => { hudContracts.splice(pos, 0, c); miei.forEach(d => { d.stato = 'confermato'; d.contratto = c.id; }); salvaDocs(); salva(); disegnaGruppi(); avviso('Ripristinato ✓'); }); };
+  }
+  // il piano scritto nel documento e quello approvato dicono la stessa cosa? Se no lo mostro: decide l'utente
+  const firmaP = (p) => [p.prima, p.n, p.incasso || 0, (p.righe || []).reduce((t, r) => t + r.importo, 0).toFixed(2)].join('|');
+  async function confrontaPiano(c, sel) {
+    for (const d of docs.filter(x => (c.docs || []).includes(x.id)).reverse()) {
+      let q; try { q = leggiPiano((await testoIntero(d)).t || ''); } catch (e) { continue; }
+      if (!q.righe || q.righe.length < 3) continue;
+      const box = $('pvdPianoN'), p = c.piano, f = firmaP(q); if (!box || !p || f === firmaP(p) || p.rifiutato === f) return;
+      const tot = (L) => L.reduce((t, r) => t + r.importo, 0), nuovo = rateDi(Object.assign({}, q, { auto: p.auto })), ora = rateDi(p);
+      box.innerHTML = `<div class="piano-n"><b>Il documento dice altro</b><span>${esc(d.nome)}: ${q.n} rate da ${euro(q.rata)}${q.incasso ? ' più ' + euro(q.incasso) + ' di incasso' : ''}. Totale ${euro(tot(nuovo))}; il tuo piano dice ${euro(tot(ora))}.</span><div><button type="button" data-usa>Usa quello del documento</button><button type="button" data-tieni>Tieni il mio</button></div></div>`;
+      box.querySelector('[data-usa]').onclick = () => { const prima = c.piano, st = {}; Object.keys(prima.stati || {}).forEach(k => { const r = ora.find(x => String(x.n) === k); if (r && r.adde < oggiIso()) st[k] = prima.stati[k]; });
+        c.piano = { prima: q.prima, n: q.n, rata: q.rata, maxi: q.maxi || 0, maxiData: q.maxiData || '', righe: q.righe, incasso: q.incasso || 0, tan: q.tan || prima.tan, taeg: q.taeg || prima.taeg, finanziato: q.finanziato || prima.finanziato, auto: prima.auto, stati: st, approvato: new Date().toISOString() };
+        salva(); dettaglioFin(); disegnaGruppi(); avviso('Piano aggiornato ✓', () => { c.piano = prima; salva(); dettaglioFin(); disegnaGruppi(); }); };
+      box.querySelector('[data-tieni]').onclick = () => { p.rifiutato = f; salva(); box.innerHTML = ''; };
+      return;
+    }
   }
   // proposta del piano: si corregge, si vede il risultato, si approva
   function paginaPiano() {
@@ -9138,13 +9376,13 @@ html.oriz #pv24.mappa .ombra{display:none}
     let righe = p.righe || null;
     const cp = (id, et, tipo, v, ko, extra) => `<div class="campo ${ko && !v ? 'ko' : ''}"><label>${et}${ko && !v ? ' · <em>mancante</em>' : ''}</label><input id="${id}" type="${tipo}" ${extra || ''} value="${esc(v || '')}"></div>`;
     const D = apriDet(`<div class="tt" style="--c:${col}"><button type="button" class="tondo" id="pvdDetInd" aria-label="Indietro">‹</button><span class="barra"></span><div style="min-width:0"><h2>${p.approvato ? 'Modifica piano' : 'Piano da approvare'}</h2><div class="sub">${righe ? 'letto riga per riga dal contratto' : p.dedotta ? 'prima rata dedotta dalla scadenza: controllala' : 'controlla i dati e approva'}</div></div></div>
-      <div class="corpo" style="--c:${col}"><div class="griglia">${cp('pvP1', 'PRIMA RATA', 'date', p.prima, 1)}${cp('pvP2', 'NUMERO RATE', 'number', p.n, 1, 'inputmode="numeric" min="1" max="180"')}${cp('pvP3', 'IMPORTO RATA €', 'text', soldi(p.rata), 1, 'inputmode="decimal"')}${cp('pvP4', 'MAXIRATA FINALE €', 'text', soldi(p.maxi), 0, 'inputmode="decimal" placeholder="se prevista"')}
+      <div class="corpo" style="--c:${col}"><div class="griglia">${cp('pvP1', 'PRIMA RATA', 'date', p.prima, 1)}${cp('pvP2', 'NUMERO RATE', 'number', p.n, 1, 'inputmode="numeric" min="1" max="180"')}${cp('pvP3', 'IMPORTO RATA €', 'text', soldi(p.rata), 1, 'inputmode="decimal"')}${cp('pvP4', 'MAXIRATA FINALE €', 'text', soldi(p.maxi), 0, 'inputmode="decimal" placeholder="se prevista"')}${cp('pvP6', 'INCASSO PER RATA €', 'text', soldi(p.incasso), 0, 'inputmode="decimal" placeholder="se previsto"')}
         <div class="campo lungo" id="pvP5b"><label>DATA DELLA MAXIRATA</label><input id="pvP5" type="date" value="${esc(p.maxiData || '')}"></div></div>
         ${p.tan || p.taeg || p.finanziato ? `<div class="nota-det">Dal contratto: ${[p.finanziato ? 'finanziati ' + euro(p.finanziato) : '', p.tan ? 'TAN ' + p.tan + '%' : '', p.taeg ? 'TAEG ' + p.taeg + '%' : ''].filter(Boolean).join(' · ')}</div>` : ''}
         <div id="pvPprev"></div></div>
       <div class="azioni"><button type="button" class="si" id="pvPok">${p.approvato ? 'Salva piano' : 'Approva piano'}</button></div>`);
     $('pvdDetInd').onclick = indietro;
-    const leggi = () => ({ prima: $('pvP1').value, n: Math.min(180, parseInt($('pvP2').value, 10) || 0), rata: numIt($('pvP3').value) || 0, maxi: numIt($('pvP4').value) || 0, maxiData: $('pvP5').value, righe, stati: p.stati || {}, tan: p.tan, taeg: p.taeg, finanziato: p.finanziato });
+    const leggi = () => ({ prima: $('pvP1').value, n: Math.min(180, parseInt($('pvP2').value, 10) || 0), rata: numIt($('pvP3').value) || 0, maxi: numIt($('pvP4').value) || 0, maxiData: $('pvP5').value, incasso: numIt($('pvP6').value) || 0, auto: p.auto, rifiutato: p.rifiutato, righe, stati: p.stati || {}, tan: p.tan, taeg: p.taeg, finanziato: p.finanziato });
     const mostraP = () => { const q = leggi(), L = rateDi(q); $('pvP5b').style.display = q.maxi > 0 ? '' : 'none'; $('pvPok').disabled = !L.length;
       if (!L.length) { $('pvPprev').innerHTML = '<div class="nota-det">Servono prima rata, numero e importo: poi vedi qui il piano.</div>'; return; }
       const ok = L.filter(r => r.ok).length, K = [...new Set(L.map(r => r.data.slice(0, 4)))];
@@ -9152,13 +9390,13 @@ html.oriz #pv24.mappa .ombra{display:none}
         <div class="rata ferma"><span>Dal ${dataIt(L[0].data)} al ${dataIt(L[L.length - 1].data)}</span><span>${euro(L.reduce((s, r) => s + r.importo, 0))}</span></div>
         ${K.map(k => { const A = L.filter(r => r.data.startsWith(k)), pa = A.filter(r => r.ok).length; return `<div class="rata ferma"><span>${k} · ${A.length} ${A.length === 1 ? 'rata' : 'rate'}${A.some(r => r.maxi) ? ' con maxirata' : ''}</span><span>${euro(A.reduce((s, r) => s + r.importo, 0))} <em>${pa === A.length ? 'pagate' : pa ? pa + ' pagate' : 'da pagare'}</em></span></div>`; }).join('')}
         <div class="nota-det">${ok ? `${ok} ${ok === 1 ? 'rata è già scaduta: la considero pagata' : 'rate sono già scadute: le considero pagate'}. Potrai correggerle una per una.` : 'Nessuna rata è ancora scaduta.'}${q.maxi > 0 && !q.maxiData ? ' La maxirata è messa un mese dopo l’ultima rata: controlla la data sul contratto.' : ''}</div>`; };
-    ['pvP1', 'pvP2', 'pvP3'].forEach(i => $(i).addEventListener('input', () => { righe = null; mostraP(); })); ['pvP4', 'pvP5'].forEach(i => $(i).addEventListener('input', mostraP)); mostraP();
+    ['pvP1', 'pvP2', 'pvP3'].forEach(i => $(i).addEventListener('input', () => { righe = null; mostraP(); })); ['pvP4', 'pvP5', 'pvP6'].forEach(i => $(i).addEventListener('input', mostraP)); mostraP();
     $('pvPok').onclick = () => { const q = leggi(); if (!rateDi(q).length) return; q.approvato = p.approvato || new Date().toISOString(); c.piano = q; c.expiry = ''; salva(); avviso('Piano approvato ✓'); disegnaGruppi(); if (!prossimaInCoda()) dettaglioFin(); };
   }
   // card in sosta: solo negli ultimi 7 giorni (o se la rata risulta non pagata)
   window.pvRataSosta = () => {
     const c = trovaFin(), S = sintesiFin(c); if (!S || !S.pross || S.g == null || S.g > 7) return null; const nR = S.L.filter(r => !r.maxi).length;
-    return { t: S.pross.maxi ? 'Maxirata finale' : `Rata auto · ${S.pross.n} di ${nR}`, d: new Date(S.pross.data + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + euro(S.pross.importo),
+    return { t: S.pross.maxi ? 'Maxirata finale' : `Rata auto · ${S.pross.n} di ${nR}`, d: new Date(S.pross.adde + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + euro(S.pross.importo),
       n: S.g < 0 ? 'scaduta' : S.g === 0 ? 'oggi' : String(S.g), u: S.g > 0 ? (S.g === 1 ? 'giorno' : 'giorni') : '', p: Math.max(2, Math.round(S.quota * 100)), g: 'linear-gradient(135deg,#7c3aed,#4c1d95)', fn: 'pvDocFin', ord: S.g - 1000,
       i: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M17 6.5A6.5 6.5 0 1 0 17 17.5M4 10h9M4 14h8"/></svg>' };
   };
@@ -9477,8 +9715,19 @@ html.oriz #pv24.mappa .ombra{display:none}
 
   // --- pezzi in piu', visibili solo in orizzontale
   const perla = root.querySelector('.perla');
-  perla.querySelector('.mid').insertAdjacentHTML('afterend', '<div class="oz ozV"><small>KM VIAGGIO</small><b id="ozKm">0,0</b></div><div class="oz ozV"><small>COSTO VIAGGIO</small><b id="ozEur">—</b></div>');
-  perla.insertAdjacentHTML('beforeend', '<div class="oz ozOra" id="ozOra"></div>');
+  perla.querySelector('.mid').insertAdjacentHTML('afterend', '<div class="oz ozV"><small>KM</small><b id="ozKm">0,0</b></div><div class="oz ozV"><small>COSTO</small><b id="ozEur">—</b></div>');
+  perla.insertAdjacentHTML('beforeend', '<div class="oz ozOra" id="ozOra" role="button" title="Sfondo: automatico, chiaro, scuro"></div>');
+  perla.querySelector('.dx').insertAdjacentHTML('beforebegin', '<button type="button" class="oz ozGps" id="ozGps"><small>GPS</small><b></b></button>');
+  $('ozGps').onclick = () => window.pvGpsScheda();
+  // sfondo: chiaro di giorno, scuro dopo il tramonto. Si cambia toccando l'ora
+  const LUCI = ['auto', 'chiaro', 'scuro']; let luce = 'auto'; try { luce = LUCI.includes(localStorage.getItem('pv_oriz_luce')) ? localStorage.getItem('pv_oriz_luce') : 'auto'; } catch (e) {}
+  const giorno = d => { let p = [12.5, 41.9]; try { const u = JSON.parse(localStorage.getItem('pv_mappa_ultima')); if (Array.isArray(u)) p = u; } catch (e) {}
+    const r = Math.PI / 180, n = d / 864e5 - 10957.5, g = (357.529 + .98560028 * n) * r, l = (280.459 + .98564736 * n + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * r, e = 23.439 * r, ra = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l)), de = Math.asin(Math.sin(e) * Math.sin(l)), h = (280.4606 + 360.9856474 * n + p[0]) * r - ra;
+    return Math.asin(Math.sin(p[1] * r) * Math.sin(de) + Math.cos(p[1] * r) * Math.cos(de) * Math.cos(h)) / r > -1; };
+  window.pvGiorno = giorno;
+  const illumina = () => H.classList.toggle('chiaro', luce === 'chiaro' || (luce === 'auto' && giorno(Date.now())));
+  $('ozOra').onclick = () => { luce = LUCI[(LUCI.indexOf(luce) + 1) % 3]; try { localStorage.setItem('pv_oriz_luce', luce); } catch (e) {} illumina(); showHudToast({ auto: 'Sfondo automatico: chiaro di giorno, scuro di sera', chiaro: 'Sfondo sempre chiaro', scuro: 'Sfondo sempre scuro' }[luce]); };
+  illumina(); setInterval(illumina, 60000);
   tel.insertAdjacentHTML('beforeend', `<div class="oz ozTasti">
     <button type="button" data-f="doc">${I('<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>')}DOCUMENTI</button>
     <button type="button" data-f="map">${I('<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>')}<span>MAPPA</span></button>
@@ -9521,7 +9770,7 @@ html.oriz #pv24.mappa .ombra{display:none}
     ultW = W; if (W / Ht < 1.25) { esci(); return false; }
     entra();
     const s = Math.min(Ht / 720, W / 960), lw = W / s, lh = Ht / s, S = (k, v) => H.style.setProperty(k, v);
-    const dw = lw - 36, dh = lh - 182, q = Math.max(dh / 312, (dw - 566) / 388);
+    const dw = lw - 36, dh = lh - 190, q = Math.max(dh / 312, (dw - 636) / 388);
     S('--lw', lw.toFixed(1)); S('--lh', lh.toFixed(1)); S('--oz', s.toFixed(4)); S('--q', q.toFixed(4)); S('--qx', (dw - 388 * q).toFixed(1)); S('--qy', (dh - 634 * q).toFixed(1));
     altezza(); scala.style.transform = `translate(-50%,-50%) scale(${s})`; return true;
   };
@@ -9568,7 +9817,8 @@ html.oriz #pv24.mappa .ombra{display:none}
 
   // --- valori vivi
   const copia = () => { if (!dentroOriz) return; const o = new Date(), a = $('km'), b = $('eur'); $('ozOra').textContent = String(o.getHours()).padStart(2, '0') + ':' + String(o.getMinutes()).padStart(2, '0');
-    if (a) $('ozKm').textContent = a.textContent; if (b) $('ozEur').textContent = b.textContent === '—' ? '—' : b.textContent + ' €'; segnaMappa(); };
+    if (a) $('ozKm').textContent = a.textContent; if (b) $('ozEur').textContent = b.textContent === '—' ? '—' : b.textContent + ' €'; segnaMappa();
+    const g = window.pvGpsStato(), G = $('ozGps'); G.dataset.k = g.k; G.querySelector('b').textContent = g.t; };
   setInterval(copia, 1000); dispatchEvent(new Event('resize')); copia();
 })();
 </script>
