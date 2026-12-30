@@ -1783,6 +1783,11 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
 #pvd button.rata,#pvd button.riga-d{cursor:pointer}
 #pvd .rata span:last-child{text-align:right}
 #pvd .rata em{display:block;font-style:normal;font-size:12.5px;color:var(--ambra)}
+#pvd .rata small.slit{display:block;font-size:12.5px;color:#b8c4d6}
+#pvd .auto-f{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;margin:10px 0;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#e8eef7;text-align:left}
+#pvd .auto-f i{flex:none;width:46px;height:26px;border-radius:13px;background:#475569;position:relative;transition:background .2s}#pvd .auto-f i::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}#pvd .auto-f.su i{background:#0d9488}#pvd .auto-f.su i::after{transform:translateX(20px)}
+#pvd .piano-n{margin:10px 0;padding:13px 14px;border-radius:14px;border:1px solid var(--ambra);background:rgba(251,191,36,.07)}#pvd .piano-n b,#pvd .piano-n span{display:block}#pvd .piano-n b{color:var(--ambra);margin-bottom:4px}#pvd .piano-n span{color:#d5deea;line-height:1.45}
+#pvd .piano-n div{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}#pvd .piano-n button{flex:1 1 130px;min-height:48px;padding:8px 10px;border-radius:12px;font-weight:700;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e8eef7}#pvd .piano-n button[data-usa]{background:#0f766e;border-color:#2dd4bf}
 #pvd .rata.pagata em{color:#4ade80}#pvd .rata.presunta em{color:#86d9a5}#pvd .rata.nonpagata em{color:var(--rosso)}
 #pvd .rata.ferma{min-height:42px}
 #pvd .riga-d{margin:6px 0 0}
@@ -2714,7 +2719,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       return `${y}-${m}-${day}`;
     }
 
-    const HUD_APP_VERSION = '2.8.4';
+    const HUD_APP_VERSION = '2.8.5';
 
     // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
     let hudGpsKmSince = 0;
@@ -5661,7 +5666,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     // Guida rapida: testi separati dal codice dell'interfaccia, per sezioni e con versione.
     // Sono la base da cui si potra' ricavare un manuale completo.
     const HUD_GUIDA = {
-      versione: '2.8.4',
+      versione: '2.8.5',
       sezioni: [
         { titolo: 'Le cinque sfere', voci: [
           'DOCUMENTI (Contratti): i fascicoli e le scadenze di polizza, bollo, garanzia e revisione. Accanto, il numero di fascicoli.',
@@ -8498,7 +8503,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
       leggi(); a.catConf = 'utente'; $('pvdConf').disabled = true; const k = a.categoria, piano = a.piano; let cid;
       try { cid = await confermaDoc(d); } catch (e) { $('pvdConf').disabled = false; avviso('Non riesco a salvare il file: memoria del telefono piena?'); return; }
       attivo = gruppoCat(k); aperti.add(attivo); disegnaGruppi(); avviso((CAT[k] || CAT.altro).titolo + ' aggiornato ✓');
-      if (k === 'finanziamento') { const c = trovaFin(); if (c && !(c.piano && c.piano.approvato)) { paginaPiano(); return; } }
+      if (k === 'finanziamento') { const c = trovaFin(); if (c && !(c.piano && c.piano.approvato)) { paginaPiano(); return; } if (c && !coda.length) { dettaglioFin(); return; } }
       if (k === 'pneumatici') { const o = leggiGomme(d.testo); paginaCambio({ doc: d.id, marca: o.marca, misura: o.misura, costo: a.campi.importo ? a.campi.importo.v : '', data: a.campi.decorrenza ? a.campi.decorrenza.v : '' }); return; }
       if (prossimaInCoda()) return;
       indietro(); setTimeout(() => lampo(cid), 300); };
@@ -8522,7 +8527,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     if (cat.k === 'finanziamento') {
       c.docs = c.docs || []; if (!c.docs.includes(d.id)) c.docs.push(d.id); c.expiry = ''; c.dati = c.dati || {}; CAMPI_DATI(cat).forEach(([f, et]) => { if (d.dati[f]) c.dati[f] = { etichetta: et, v: d.dati[f] }; });
       if (piano) { const r = numIt(d.dati.importo); if (r > 0 && !piano.righe) piano.rata = r;
-        if (!c.piano || !c.piano.approvato) { const w = c.piano || {}; c.piano = Object.assign({ stati: {} }, w); ['prima', 'n', 'rata', 'maxi', 'maxiData', 'tan', 'taeg', 'finanziato', 'righe', 'dedotta'].forEach(k => { if (piano[k] && (!w[k] || piano.righe)) c.piano[k] = piano[k]; }); }
+        if (!c.piano || !c.piano.approvato) { const w = c.piano || {}; c.piano = Object.assign({ stati: {} }, w); ['prima', 'n', 'rata', 'maxi', 'maxiData', 'tan', 'taeg', 'finanziato', 'righe', 'dedotta', 'incasso'].forEach(k => { if (piano[k] && (!w[k] || piano.righe)) c.piano[k] = piano[k]; }); }
         if (piano.pagata && piano.k) { c.piano.stati = c.piano.stati || {}; c.piano.stati[piano.k] = 'si'; } }
     } else { anniDi(c); mettiAnno(c, d); riassumi(c); }
     salvaDocs(); salva(); return c.id;
@@ -8841,7 +8846,7 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     if (/finanziam|\brat[ae]\b|maxirata/.test(q)) {
       const S = sintesiFin(trovaFin()); if (!S) return { vuota: true, tit: trovaFin() ? 'Il piano è da approvare' : 'Nessun finanziamento', righe: ['Carica il contratto o inserisci il piano a mano dalla voce Finanziamento.'], fonte: '' };
       const nR = S.L.filter(r => !r.maxi).length;
-      return { tit: S.pross ? (S.g < 0 ? 'Rata scaduta e non pagata' : `Prossima rata tra ${S.g} giorni`) : 'Rate concluse', righe: [S.pross ? `<strong>${esc(nomeRata(S.pross, nR))}</strong> · ${dataIt(S.pross.data)} · ${euro(S.pross.importo)}` : '', `${S.pagate} pagate, ${S.restano} da pagare: restano ${euro(S.dapagare)}.`].filter(Boolean), id: trovaFin().id, fonte: 'Piano rate' };
+      return { tit: S.pross ? (S.g < 0 ? 'Rata scaduta e non pagata' : `Prossima rata tra ${S.g} giorni`) : 'Rate concluse', righe: [S.pross ? `<strong>${esc(nomeRata(S.pross, nR))}</strong> · ${dataIt(S.pross.adde)} · ${euro(S.pross.importo)}` : '', `${S.pagate} pagate, ${S.restano} da pagare: restano ${euro(S.dapagare)}.`].filter(Boolean), id: trovaFin().id, fonte: 'Piano rate' };
     }
     if (/gomm|pneumatic|battistrad/.test(q)) {
       const t = trenoOra(), M = misOrd(t), u = M[M.length - 1], k = kmResidui(t);
@@ -9000,12 +9005,22 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
   }
   const trovaFin = () => hudContracts.find(c => c.title === T_FIN) || null;
   const pianoOk = (p) => !!(p && p.prima && p.n >= 1 && p.rata > 0);
+  // giorno in cui la banca addebita: sabati, domeniche e chiusure del sistema europeo dei pagamenti slittano al primo giorno utile
+  function giornoBanca(iso) {
+    const d = new Date(iso + 'T12:00:00'), dd = (x) => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+    const chiusa = (x) => { if (x.getDay() === 0 || x.getDay() === 6 || ['01-01', '05-01', '12-25', '12-26'].includes(dd(x).slice(5))) return true;
+      const y = x.getFullYear(), a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30, l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), q = h + l - 7 * m + 114;
+      const pasqua = new Date(y, Math.floor(q / 31) - 1, (q % 31) + 1, 12), k = Math.round((x - pasqua) / 864e5); return k === -2 || k === 1; };
+    while (chiusa(d)) d.setDate(d.getDate() + 1); return dd(d);
+  }
+  const autoFin = (p) => p.auto !== false;
   function rateDi(p) {
     if (!pianoOk(p)) return [];
     const L = p.righe && p.righe.length ? p.righe.map(r => ({ n: r.n, data: r.data, importo: r.importo })) : Array.from({ length: p.n }, (_, i) => ({ n: i + 1, data: sommaMesi(p.prima, i), importo: p.rata }));
     if (p.maxi > 0) L.push({ n: 'maxi', maxi: true, data: p.maxiData || sommaMesi(L[L.length - 1].data, 1), importo: p.maxi });
     const oggi = oggiIso(), st = p.stati || {};
-    L.forEach(r => { const s = st[r.n]; r.stato = s === 'si' ? 'pagata' : s === 'no' ? 'nonpagata' : r.data < oggi ? 'presunta' : 'dapagare'; r.ok = r.stato === 'pagata' || r.stato === 'presunta'; });
+    L.forEach(r => { const s = st[r.n]; r.adde = autoFin(p) ? giornoBanca(r.data) : r.data; if (p.incasso > 0) r.importo = Math.round((r.importo + p.incasso) * 100) / 100;
+      r.stato = s === 'si' ? 'pagata' : s === 'no' && !(autoFin(p) && r.adde >= oggi) ? 'nonpagata' : r.adde < oggi ? 'presunta' : 'dapagare'; r.ok = r.stato === 'pagata' || r.stato === 'presunta'; });
     return L;
   }
   function sintesiFin(c) {
@@ -9013,10 +9028,10 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     const L = rateDi(c.piano); if (!L.length) return null;
     const ok = L.filter(r => r.ok), no = L.filter(r => !r.ok), pross = no[0] || null, som = (A) => A.reduce((s, r) => s + r.importo, 0);
     const nR = L.filter(r => !r.maxi).length, okR = ok.filter(r => !r.maxi).length, mx = no.some(r => r.maxi);
-    return { L, tot: nR, pagate: okR, restano: nR - okR, mx, quota: ok.length / L.length, pagato: som(ok), dapagare: som(no), pross, g: pross ? gg(pross.data) : null };
+    return { L, tot: nR, pagate: okR, restano: nR - okR, mx, quota: ok.length / L.length, pagato: som(ok), dapagare: som(no), pross, g: pross ? gg(pross.adde) : null };
   }
   const nomeRata = (r, tot) => r.maxi ? 'Maxirata finale' : tot ? `Rata ${r.n} di ${tot}` : 'Rata ' + r.n;
-  const ET_ST = { pagata: 'pagata', presunta: 'pagata (presunta)', nonpagata: 'non pagata', dapagare: 'da pagare' };
+  const ET_ST = { pagata: 'pagata', presunta: 'addebitata', nonpagata: 'non pagata', dapagare: 'da pagare' };
   function creaFin() { let c = trovaFin(); if (!c) { c = { id: 'c_' + Date.now(), title: T_FIN, expiry: '', status: 'Attiva', docs: [], dati: {} }; hudContracts.push(c); } return c; }
 
   // pagina del finanziamento: conto alla rovescia, segnalibri degli anni, rate
@@ -9035,22 +9050,43 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     const grande = !S.pross ? '<b>Finito</b>' : S.g < 0 ? `<b class="gr">${-S.g} <span>${S.g === -1 ? 'giorno' : 'giorni'} di ritardo</span></b>` : S.g === 0 ? '<b class="gr">oggi</b>' : `<b class="gr">${S.g} <span>${S.g === 1 ? 'giorno' : 'giorni'}</span></b>`;
     const D = apriDet(testa + `<div class="corpo" style="--c:${col}">
       <div class="scad fin ${S.g != null && S.g < 0 ? 'ko' : ''}"><small>${S.pross ? 'PROSSIMA · ' + esc(nomeRata(S.pross, nR).toUpperCase()) : 'RATE CONCLUSE'}</small>${grande}
-        ${S.pross ? `<div class="q">${new Date(S.pross.data + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })} · ${euro(S.pross.importo)}</div>` : ''}
+        ${S.pross ? `<div class="q">${new Date(S.pross.adde + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })} · ${euro(S.pross.importo)}</div>` : ''}
         <div class="bb"><i style="transform:scaleX(${S.quota.toFixed(3)})"></i></div><small>${S.pagate} PAGATE · ${S.restano} DA PAGARE${S.mx ? ' + MAXIRATA' : ''}</small></div>
       <div class="griglia due"><div class="campo"><label>PAGATO</label><strong>${euro(S.pagato)}</strong></div><div class="campo"><label>DA PAGARE</label><strong>${euro(S.dapagare)}</strong></div></div>
+      <div id="pvdPianoN"></div>
       ${segnalibri(K, sel, 'data-anno')}
-      ${S.L.filter(r => r.data.startsWith(sel)).map(r => `<button type="button" class="rata ${r.stato}" data-rata="${r.n}"><span>${esc(nomeRata(r))} · ${dataIt(r.data)}</span><span>${euro(r.importo)} <em>${ET_ST[r.stato]}</em></span></button>`).join('')}
-      <div class="nota-det">Tocca una rata per cambiarne lo stato. «Presunta» vuol dire che la scadenza è passata e la considero pagata.${p.maxi > 0 ? '' : ' Nel piano non c’è una maxirata finale.'}</div>
+      ${S.L.filter(r => r.data.startsWith(sel)).map(r => `<button type="button" class="rata ${r.stato}" data-rata="${r.n}"><span>${esc(nomeRata(r))} · ${dataIt(r.data)}${r.adde !== r.data ? `<small class="slit">in banca il ${dataIt(r.adde)}</small>` : ''}</span><span>${euro(r.importo)} <em>${ET_ST[r.stato]}</em></span></button>`).join('')}
+      <div class="nota-det">${autoFin(p) ? 'Ogni rata passa da sola ad «addebitata» il giorno dopo la data in banca. Lo decido dal calendario, <b>non vedo il tuo conto</b>: se un addebito salta, tocca quella rata e diventa «non pagata». Toccala di nuovo per tornare all’automatico.' : 'Tocca una rata per segnarla pagata o non pagata.'}${p.incasso > 0 ? ' Gli importi comprendono ' + euro(p.incasso) + ' di spese d’incasso.' : ''}${p.maxi > 0 ? '' : ' Nel piano non c’è una maxirata finale.'}</div>
+      <button type="button" class="auto-f ${autoFin(p) ? 'su' : ''}" id="pvdAutoF" role="switch" aria-checked="${autoFin(p)}"><span>Addebito automatico in banca</span><i></i></button>
       ${schedeFin(c)}${elencoDocsDet(docs.filter(d => (c.docs || []).includes(d.id)))}
       <button type="button" class="elimina" id="pvdElimina">Elimina finanziamento</button></div>
       <div class="azioni"><button type="button" class="si" id="pvdF1">Modifica piano</button></div>`);
     $('pvdDetInd').onclick = indietro; $('pvdF1').onclick = () => paginaPiano(); agganciaDocsDet(D);
     D.querySelectorAll('[data-anno]').forEach(b => b.onclick = () => dettaglioFin(b.dataset.anno));
+    $('pvdAutoF').onclick = () => { const y = D.querySelector('.corpo').scrollTop; p.auto = !autoFin(p); salva(); dettaglioFin(sel); $('pvdDet').querySelector('.corpo').scrollTop = y; disegnaGruppi(); };
+    confrontaPiano(c, sel);
     D.querySelectorAll('[data-rata]').forEach(b => b.onclick = () => { const r = S.L.find(x => String(x.n) === b.dataset.rata); p.stati = p.stati || {};
-      if (r.ok) p.stati[r.n] = r.stato === 'presunta' ? 'si' : 'no'; else if (r.data < oggiIso()) p.stati[r.n] = 'si'; else p.stati[r.n] = 'si';
+      if (autoFin(p)) { if (r.stato === 'presunta') p.stati[r.n] = 'no'; else if (r.stato === 'dapagare') p.stati[r.n] = 'si'; else delete p.stati[r.n]; }
+      else p.stati[r.n] = r.ok ? 'no' : 'si';
       const y = D.querySelector('.corpo').scrollTop; salva(); dettaglioFin(sel); D.querySelector('.corpo').scrollTop = y; disegnaGruppi(); });
     $('pvdElimina').onclick = () => { const pos = hudContracts.indexOf(c), miei = docs.filter(d => d.contratto === c.id); miei.forEach(d => { d.stato = 'proposta'; delete d.contratto; }); salvaDocs(); hudContracts.splice(pos, 1); salva(); indietro(); setTimeout(disegnaGruppi, 260);
       avviso('Finanziamento eliminato', () => { hudContracts.splice(pos, 0, c); miei.forEach(d => { d.stato = 'confermato'; d.contratto = c.id; }); salvaDocs(); salva(); disegnaGruppi(); avviso('Ripristinato ✓'); }); };
+  }
+  // il piano scritto nel documento e quello approvato dicono la stessa cosa? Se no lo mostro: decide l'utente
+  const firmaP = (p) => [p.prima, p.n, p.incasso || 0, (p.righe || []).reduce((t, r) => t + r.importo, 0).toFixed(2)].join('|');
+  async function confrontaPiano(c, sel) {
+    for (const d of docs.filter(x => (c.docs || []).includes(x.id)).reverse()) {
+      let q; try { q = leggiPiano((await testoIntero(d)).t || ''); } catch (e) { continue; }
+      if (!q.righe || q.righe.length < 3) continue;
+      const box = $('pvdPianoN'), p = c.piano, f = firmaP(q); if (!box || !p || f === firmaP(p) || p.rifiutato === f) return;
+      const tot = (L) => L.reduce((t, r) => t + r.importo, 0), nuovo = rateDi(Object.assign({}, q, { auto: p.auto })), ora = rateDi(p);
+      box.innerHTML = `<div class="piano-n"><b>Il documento dice altro</b><span>${esc(d.nome)}: ${q.n} rate da ${euro(q.rata)}${q.incasso ? ' più ' + euro(q.incasso) + ' di incasso' : ''}. Totale ${euro(tot(nuovo))}; il tuo piano dice ${euro(tot(ora))}.</span><div><button type="button" data-usa>Usa quello del documento</button><button type="button" data-tieni>Tieni il mio</button></div></div>`;
+      box.querySelector('[data-usa]').onclick = () => { const prima = c.piano, st = {}; Object.keys(prima.stati || {}).forEach(k => { const r = ora.find(x => String(x.n) === k); if (r && r.adde < oggiIso()) st[k] = prima.stati[k]; });
+        c.piano = { prima: q.prima, n: q.n, rata: q.rata, maxi: q.maxi || 0, maxiData: q.maxiData || '', righe: q.righe, incasso: q.incasso || 0, tan: q.tan || prima.tan, taeg: q.taeg || prima.taeg, finanziato: q.finanziato || prima.finanziato, auto: prima.auto, stati: st, approvato: new Date().toISOString() };
+        salva(); dettaglioFin(); disegnaGruppi(); avviso('Piano aggiornato ✓', () => { c.piano = prima; salva(); dettaglioFin(); disegnaGruppi(); }); };
+      box.querySelector('[data-tieni]').onclick = () => { p.rifiutato = f; salva(); box.innerHTML = ''; };
+      return;
+    }
   }
   // proposta del piano: si corregge, si vede il risultato, si approva
   function paginaPiano() {
@@ -9058,13 +9094,13 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
     let righe = p.righe || null;
     const cp = (id, et, tipo, v, ko, extra) => `<div class="campo ${ko && !v ? 'ko' : ''}"><label>${et}${ko && !v ? ' · <em>mancante</em>' : ''}</label><input id="${id}" type="${tipo}" ${extra || ''} value="${esc(v || '')}"></div>`;
     const D = apriDet(`<div class="tt" style="--c:${col}"><button type="button" class="tondo" id="pvdDetInd" aria-label="Indietro">‹</button><span class="barra"></span><div style="min-width:0"><h2>${p.approvato ? 'Modifica piano' : 'Piano da approvare'}</h2><div class="sub">${righe ? 'letto riga per riga dal contratto' : p.dedotta ? 'prima rata dedotta dalla scadenza: controllala' : 'controlla i dati e approva'}</div></div></div>
-      <div class="corpo" style="--c:${col}"><div class="griglia">${cp('pvP1', 'PRIMA RATA', 'date', p.prima, 1)}${cp('pvP2', 'NUMERO RATE', 'number', p.n, 1, 'inputmode="numeric" min="1" max="180"')}${cp('pvP3', 'IMPORTO RATA €', 'text', soldi(p.rata), 1, 'inputmode="decimal"')}${cp('pvP4', 'MAXIRATA FINALE €', 'text', soldi(p.maxi), 0, 'inputmode="decimal" placeholder="se prevista"')}
+      <div class="corpo" style="--c:${col}"><div class="griglia">${cp('pvP1', 'PRIMA RATA', 'date', p.prima, 1)}${cp('pvP2', 'NUMERO RATE', 'number', p.n, 1, 'inputmode="numeric" min="1" max="180"')}${cp('pvP3', 'IMPORTO RATA €', 'text', soldi(p.rata), 1, 'inputmode="decimal"')}${cp('pvP4', 'MAXIRATA FINALE €', 'text', soldi(p.maxi), 0, 'inputmode="decimal" placeholder="se prevista"')}${cp('pvP6', 'INCASSO PER RATA €', 'text', soldi(p.incasso), 0, 'inputmode="decimal" placeholder="se previsto"')}
         <div class="campo lungo" id="pvP5b"><label>DATA DELLA MAXIRATA</label><input id="pvP5" type="date" value="${esc(p.maxiData || '')}"></div></div>
         ${p.tan || p.taeg || p.finanziato ? `<div class="nota-det">Dal contratto: ${[p.finanziato ? 'finanziati ' + euro(p.finanziato) : '', p.tan ? 'TAN ' + p.tan + '%' : '', p.taeg ? 'TAEG ' + p.taeg + '%' : ''].filter(Boolean).join(' · ')}</div>` : ''}
         <div id="pvPprev"></div></div>
       <div class="azioni"><button type="button" class="si" id="pvPok">${p.approvato ? 'Salva piano' : 'Approva piano'}</button></div>`);
     $('pvdDetInd').onclick = indietro;
-    const leggi = () => ({ prima: $('pvP1').value, n: Math.min(180, parseInt($('pvP2').value, 10) || 0), rata: numIt($('pvP3').value) || 0, maxi: numIt($('pvP4').value) || 0, maxiData: $('pvP5').value, righe, stati: p.stati || {}, tan: p.tan, taeg: p.taeg, finanziato: p.finanziato });
+    const leggi = () => ({ prima: $('pvP1').value, n: Math.min(180, parseInt($('pvP2').value, 10) || 0), rata: numIt($('pvP3').value) || 0, maxi: numIt($('pvP4').value) || 0, maxiData: $('pvP5').value, incasso: numIt($('pvP6').value) || 0, auto: p.auto, rifiutato: p.rifiutato, righe, stati: p.stati || {}, tan: p.tan, taeg: p.taeg, finanziato: p.finanziato });
     const mostraP = () => { const q = leggi(), L = rateDi(q); $('pvP5b').style.display = q.maxi > 0 ? '' : 'none'; $('pvPok').disabled = !L.length;
       if (!L.length) { $('pvPprev').innerHTML = '<div class="nota-det">Servono prima rata, numero e importo: poi vedi qui il piano.</div>'; return; }
       const ok = L.filter(r => r.ok).length, K = [...new Set(L.map(r => r.data.slice(0, 4)))];
@@ -9072,13 +9108,13 @@ body.pv-rif .hud-bottom-dock { z-index: 60 !important; }
         <div class="rata ferma"><span>Dal ${dataIt(L[0].data)} al ${dataIt(L[L.length - 1].data)}</span><span>${euro(L.reduce((s, r) => s + r.importo, 0))}</span></div>
         ${K.map(k => { const A = L.filter(r => r.data.startsWith(k)), pa = A.filter(r => r.ok).length; return `<div class="rata ferma"><span>${k} · ${A.length} ${A.length === 1 ? 'rata' : 'rate'}${A.some(r => r.maxi) ? ' con maxirata' : ''}</span><span>${euro(A.reduce((s, r) => s + r.importo, 0))} <em>${pa === A.length ? 'pagate' : pa ? pa + ' pagate' : 'da pagare'}</em></span></div>`; }).join('')}
         <div class="nota-det">${ok ? `${ok} ${ok === 1 ? 'rata è già scaduta: la considero pagata' : 'rate sono già scadute: le considero pagate'}. Potrai correggerle una per una.` : 'Nessuna rata è ancora scaduta.'}${q.maxi > 0 && !q.maxiData ? ' La maxirata è messa un mese dopo l’ultima rata: controlla la data sul contratto.' : ''}</div>`; };
-    ['pvP1', 'pvP2', 'pvP3'].forEach(i => $(i).addEventListener('input', () => { righe = null; mostraP(); })); ['pvP4', 'pvP5'].forEach(i => $(i).addEventListener('input', mostraP)); mostraP();
+    ['pvP1', 'pvP2', 'pvP3'].forEach(i => $(i).addEventListener('input', () => { righe = null; mostraP(); })); ['pvP4', 'pvP5', 'pvP6'].forEach(i => $(i).addEventListener('input', mostraP)); mostraP();
     $('pvPok').onclick = () => { const q = leggi(); if (!rateDi(q).length) return; q.approvato = p.approvato || new Date().toISOString(); c.piano = q; c.expiry = ''; salva(); avviso('Piano approvato ✓'); disegnaGruppi(); if (!prossimaInCoda()) dettaglioFin(); };
   }
   // card in sosta: solo negli ultimi 7 giorni (o se la rata risulta non pagata)
   window.pvRataSosta = () => {
     const c = trovaFin(), S = sintesiFin(c); if (!S || !S.pross || S.g == null || S.g > 7) return null; const nR = S.L.filter(r => !r.maxi).length;
-    return { t: S.pross.maxi ? 'Maxirata finale' : `Rata auto · ${S.pross.n} di ${nR}`, d: new Date(S.pross.data + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + euro(S.pross.importo),
+    return { t: S.pross.maxi ? 'Maxirata finale' : `Rata auto · ${S.pross.n} di ${nR}`, d: new Date(S.pross.adde + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + euro(S.pross.importo),
       n: S.g < 0 ? 'scaduta' : S.g === 0 ? 'oggi' : String(S.g), u: S.g > 0 ? (S.g === 1 ? 'giorno' : 'giorni') : '', p: Math.max(2, Math.round(S.quota * 100)), g: 'linear-gradient(135deg,#7c3aed,#4c1d95)', fn: 'pvDocFin', ord: S.g - 1000,
       i: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M17 6.5A6.5 6.5 0 1 0 17 17.5M4 10h9M4 14h8"/></svg>' };
   };
