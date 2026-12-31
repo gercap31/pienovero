@@ -14,7 +14,7 @@ if (/[?&]esempio\b/.test(location.search)) (() => {
   const P = Storage.prototype;
   P.getItem = k => M.has(String(k)) ? M.get(String(k)) : null; P.setItem = (k, v) => { M.set(String(k), String(v)); }; P.removeItem = k => { M.delete(String(k)); }; P.clear = () => M.clear(); P.key = i => [...M.keys()][i] ?? null;
   const ap = IDBFactory.prototype.open; IDBFactory.prototype.open = function (n, v) { return v === undefined ? ap.call(this, 'esempio_' + n) : ap.call(this, 'esempio_' + n, v); };
-  addEventListener('DOMContentLoaded', () => { const e = document.createElement('div'); e.textContent = 'ESEMPIO · dati inventati · 2.9.2'; e.style.cssText = "position:fixed;left:50%;bottom:1px;transform:translateX(-50%);z-index:99999;white-space:nowrap;pointer-events:none;background:#fbbf24;color:#111827;font:700 11px/16px 'Chakra Petch',sans-serif;padding:0 10px;border-radius:7px 7px 0 0"; document.body.appendChild(e); });
+  addEventListener('DOMContentLoaded', () => { const e = document.createElement('div'); e.textContent = 'ESEMPIO · dati inventati · 2.9.3'; e.style.cssText = "position:fixed;left:50%;bottom:1px;transform:translateX(-50%);z-index:99999;white-space:nowrap;pointer-events:none;background:#fbbf24;color:#111827;font:700 11px/16px 'Chakra Petch',sans-serif;padding:0 10px;border-radius:7px 7px 0 0"; document.body.appendChild(e); });
 })();
 </script>
 
@@ -2168,7 +2168,13 @@ html.oriz #pv24 .ozTasti button svg{position:relative;width:42px;height:42px;col
 html.oriz #pv24 .ozTasti button span{position:relative;font:700 18.5px/1 'Chakra Petch';letter-spacing:.02em;color:transparent;background:linear-gradient(176deg,#fffaf2,#f4d3b3 55%,#e0b08a);-webkit-background-clip:text;background-clip:text}
 html.oriz #pv24 .ozTasti [data-f=map]{--c:#34d399}html.oriz #pv24 .ozTasti [data-f=rot]{--c:#60a5fa}
 html.oriz #pv24 .ozIng{width:56px;height:56px;flex:none;align-items:center;justify-content:center;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#e2e8f0;cursor:pointer;padding:0}html.oriz.chiaro #pv24 .ozIng{background:#cbd5e1;color:#1e3a5a}.ozIng svg{width:32px;height:32px}
-@media (prefers-reduced-motion:reduce){#ozEu,#ozMon,#ozLuo span{animation:none!important}#ozEu i b{transition:none}}
+html.oriz #pv24 .ozLuce{height:56px;flex:none;align-items:center;justify-content:center;gap:8px;border:0;border-radius:28px;background:#fde68a;color:#4a2b00;cursor:pointer;padding:0 12px;font:700 20px/1 'Chakra Petch'}html.oriz.chiaro #pv24 .ozLuce{background:#12304d;color:#fff}.ozLuce svg{width:32px;height:32px}
+@media (max-aspect-ratio:2/1){html.oriz #pv24 .ozLuce span{display:none}}
+#ozCur{display:none}html.oriz #ozCur.su{display:block;position:absolute;left:0;top:0;overflow:visible;pointer-events:none;transition:opacity .5s;--tq:#5eead4;--tr:rgba(255,255,255,.42);--su:#cbd9e6;--in:#fff}html.oriz.chiaro #ozCur.su{--tq:#0f766e;--tr:#7f9ab3;--su:#33506b;--in:#0b2239}
+html.oriz #pv24 .sosta #ozCur,html.oriz #pv24.mappa #ozCur{opacity:0}html.oriz #pv24 .sosta #ozPo,html.oriz #pv24.mappa #ozPo{pointer-events:none}
+#ozCur text{font-family:'Chakra Petch';font-weight:700}#ozPo{pointer-events:auto;cursor:pointer;transition:transform 1s linear}#ozBa{animation:ozba 1.8s ease-out infinite}@keyframes ozba{from{transform:scale(1);opacity:.9}to{transform:scale(1.5);opacity:0}}
+html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bottom:15px;font-size:28px}#ozDati.meta b.g{font-size:58px}#ozDati.meta b.t{font-size:24px;white-space:normal;line-height:1.1}
+@media (prefers-reduced-motion:reduce){#ozBa,#ozEu,#ozMon,#ozLuo span{animation:none!important}#ozEu i b{transition:none}}
 </style>
 </head>
 <body>
@@ -2973,7 +2979,7 @@ html.oriz #pv24 .ozIng{width:56px;height:56px;flex:none;align-items:center;justi
       return `${y}-${m}-${day}`;
     }
 
-    const HUD_APP_VERSION = '2.9.2';
+    const HUD_APP_VERSION = '2.9.3';
 
     // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
     let hudGpsKmSince = 0;
@@ -4720,6 +4726,7 @@ html.oriz #pv24 .ozIng{width:56px;height:56px;flex:none;align-items:center;justi
     function salvaCasaDaCampo() {
       const v = (document.getElementById('rtInHome')?.value || '').trim();
       if (!v) { showHudToast('Scrivi o detta prima l’indirizzo di casa'); return false; }
+      if (hudHome.address !== v) { hudHome.lat = null; hudHome.lon = null; }
       hudHome.address = v;
       saveHudPersistentState();
       showHudToast('Casa salvata ✓ Ora basta dire «Casa»');
@@ -4738,6 +4745,7 @@ html.oriz #pv24 .ozIng{width:56px;height:56px;flex:none;align-items:center;justi
     function confermaCasaEVaiAllaMappa() {
       const v = (document.getElementById('rtInHome')?.value || '').trim();
       if (!v) { showHudToast('Non ho capito l’indirizzo: riprova col microfono'); return; }
+      if (hudHome.address !== v) { hudHome.lat = null; hudHome.lon = null; }
       hudHome.address = v;
       saveHudPersistentState();
       const tInp = document.getElementById('rtInTo');
@@ -4794,6 +4802,7 @@ html.oriz #pv24 .ozIng{width:56px;height:56px;flex:none;align-items:center;justi
         to,
         toQuery,
         toLabel,
+        ts: Date.now(),
         distKm: Number.isFinite(distRaw) && distRaw > 0 ? distRaw : null,
         isAirLine: Number.isFinite(distRaw) && distRaw > 0 ? isAirLine : false
       };
@@ -7900,6 +7909,8 @@ html.oriz #pv24 .ozIng{width:56px;height:56px;flex:none;align-items:center;justi
   }
   function costoAMano() { try { const x = parseFloat(localStorage.getItem('pv_costo100')); return x > 0 && x < 100 && document.documentElement.classList.contains('oriz') ? x / 100 : null; } catch (e) { return null; } }
   window.pvCostoKm = costoAlKm;
+  // finche' mancano i rifornimenti: consumo a GPL dichiarato (7,5 L/100 km) per l'ultimo prezzo pagato, altrimenti media nazionale di dicembre 2026
+  window.pvCostoStima = () => { let p = null; try { p = getLatestFuelPrice('GPL'); } catch (e) {} return (p > 0 ? p : .846) * 7.5 / 100; };
   const it = (x, d) => x.toFixed(d).replace('.', ',');
 
   // --- guida / sosta
@@ -9766,15 +9777,21 @@ html.oriz #pv24 .ozIng{width:56px;height:56px;flex:none;align-items:center;justi
   $('ozGps').onclick = () => window.pvGpsScheda();
   $('ozGps').insertAdjacentHTML('beforebegin', `<button type="button" class="oz ozIng" id="ozIng" aria-label="Impostazioni">${I('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>')}</button>`);
   $('ozIng').onclick = () => openHudMediaAndBackupSheet();
+  $('ozIng').insertAdjacentHTML('afterend', '<button type="button" class="oz ozLuce" id="ozLuce"></button>');
+  $('ozLuce').onclick = () => { mano = { v: !H.classList.contains('chiaro'), g: giorno(Date.now()), ts: Date.now() }; try { localStorage.setItem('pv_oriz_mano', JSON.stringify(mano)); } catch (e) {} illumina(); };
   // sfondo: chiaro di giorno, scuro dopo il tramonto. Si cambia toccando l'ora
   const LUCI = ['auto', 'chiaro', 'scuro']; let luce = 'auto'; try { luce = LUCI.includes(localStorage.getItem('pv_oriz_luce')) ? localStorage.getItem('pv_oriz_luce') : 'auto'; } catch (e) {}
   const giorno = d => { let p = [12.5, 41.9]; try { const u = JSON.parse(localStorage.getItem('pv_mappa_ultima')); if (Array.isArray(u)) p = u; } catch (e) {}
     const r = Math.PI / 180, n = d / 864e5 - 10957.5, g = (357.529 + .98560028 * n) * r, l = (280.459 + .98564736 * n + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * r, e = 23.439 * r, ra = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l)), de = Math.asin(Math.sin(e) * Math.sin(l)), h = (280.4606 + 360.9856474 * n + p[0]) * r - ra;
     return Math.asin(Math.sin(p[1] * r) * Math.sin(de) + Math.cos(p[1] * r) * Math.cos(de) * Math.cos(h)) / r > -1; };
   window.pvGiorno = giorno;
-  const illumina = () => H.classList.toggle('chiaro', luce === 'chiaro' || (luce === 'auto' && giorno(Date.now())));
-  $('ozOra').onclick = () => { luce = LUCI[(LUCI.indexOf(luce) + 1) % 3]; try { localStorage.setItem('pv_oriz_luce', luce); } catch (e) {} illumina(); showHudToast({ auto: 'Sfondo automatico: chiaro di giorno, scuro di sera', chiaro: 'Sfondo sempre chiaro', scuro: 'Sfondo sempre scuro' }[luce]); };
-  illumina(); setInterval(illumina, 60000);
+  const illumina = () => { const g = giorno(Date.now()); let c = luce === 'chiaro' || (luce === 'auto' && g);
+    // tasto Giorno/Notte: vale finche' non cambia la luce fuori, al massimo 12 ore, poi torna automatico
+    if (mano && (mano.g !== g || Date.now() - mano.ts > 432e5)) { mano = null; try { localStorage.removeItem('pv_oriz_mano'); } catch (e) {} }
+    if (mano) c = mano.v; H.classList.toggle('chiaro', c); const b = $('ozLuce'); if (b) { b.innerHTML = (c ? I('<path d="M20 14.5A8.5 8.5 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>') : I('<circle cx="12" cy="12" r="4.300"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800"/>')) + `<span>${c ? 'NOTTE' : 'GIORNO'}</span>`; b.setAttribute('aria-label', c ? 'Passa a notte' : 'Passa a giorno'); } };
+  let mano = null; try { mano = JSON.parse(localStorage.getItem('pv_oriz_mano')); } catch (e) {}
+  $('ozOra').onclick = () => { mano = null; try { localStorage.removeItem('pv_oriz_mano'); } catch (e) {} luce = LUCI[(LUCI.indexOf(luce) + 1) % 3]; try { localStorage.setItem('pv_oriz_luce', luce); } catch (e) {} illumina(); showHudToast({ auto: 'Sfondo automatico: chiaro di giorno, scuro di sera', chiaro: 'Sfondo sempre chiaro', scuro: 'Sfondo sempre scuro' }[luce]); };
+  setTimeout(illumina, 0); setInterval(illumina, 60000);
   tel.insertAdjacentHTML('beforeend', `<div class="oz ozTasti">
     <button type="button" data-f="map">${I('<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>')}<span>MAPPA</span></button>
     <button type="button" data-f="rot">${I('<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/>')}<span>ITINERARIO</span></button></div>`);
@@ -9809,19 +9826,102 @@ html.oriz #pv24 .ozIng{width:56px;height:56px;flex:none;align-items:center;justi
     if (n === luogo) return; luogo = n; const a = $('ozLuo'); a.querySelectorAll('.us').forEach(x => x.remove()); a.querySelectorAll('span').forEach(x => { x.className = 'us'; setTimeout(() => x.remove(), 1300); });
     if (!n) return; const x = document.createElement('span'); x.className = 'en'; x.textContent = n; a.append(x); x.style.setProperty('--k', Math.min(1, 100 / (x.offsetWidth || 100)).toFixed(3));
   }
+  // --- viaggio con destinazione: quanto manca, quanto e' fatto, arrivo previsto
+  dentro.insertAdjacentHTML('beforeend', `<svg id="ozCur" width="1000" height="600" role="img" aria-label="Avanzamento del viaggio"><defs><clipPath id="ozCf"><rect id="ozRf" x="0" width="1200" height="700"/></clipPath>
+    <radialGradient id="ozSf" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#ffd5dc"/><stop offset=".16" stop-color="#f4436a"/><stop offset=".45" stop-color="#d0143e"/><stop offset=".78" stop-color="#7d0f2d"/><stop offset="1" stop-color="#36040f"/></radialGradient>
+    <linearGradient id="ozCr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#94a3b8"/><stop offset=".6" stop-color="#f1f5f9"/><stop offset="1" stop-color="#475569"/></linearGradient>
+    <radialGradient id="ozIn" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#8f1d32"/><stop offset=".6" stop-color="#4c0b1a"/><stop offset="1" stop-color="#1c0309"/></radialGradient></defs>
+    <path id="ozL0" fill="none" stroke="var(--tr)" stroke-width="6"/><path id="ozL1" fill="none" stroke="#14b8a6" stroke-width="9" clip-path="url(#ozCf)"/><g id="ozTa"></g>
+    <g id="ozPo" role="button" aria-label="Opzioni del viaggio"><circle r="52" fill="transparent"/><circle id="ozBa" r="40" fill="none" stroke="#f4436a" stroke-width="3"/><circle r="40" fill="url(#ozCr)"/><circle r="36.500" fill="url(#ozSf)"/><circle r="24" fill="url(#ozIn)" stroke="#fbbf24" stroke-width="1.800"/><image id="ozLg" x="-22" y="-8" width="44" height="16" style="filter:brightness(1.7)"/>
+    <path d="M-26-18C-18-33 7-36 20-26C7-28-11-26-26-18Z" fill="#fff" opacity=".6"/></g></svg>`);
+  const LX = 880, num = (x, d) => x.toFixed(d).replace('.', ','); let V = null, chiesto = 0, inCorso = false;
+  try { V = JSON.parse(localStorage.getItem('pv_oriz_viaggio')); } catch (e) {}
+  const tieni = () => { try { V ? localStorage.setItem('pv_oriz_viaggio', JSON.stringify(V)) : localStorage.removeItem('pv_oriz_viaggio'); } catch (e) {} };
+  const luoghi = () => { try { return JSON.parse(localStorage.getItem('pv_luoghi')) || {}; } catch (e) { return {}; } };
+  const chiudiViaggio = () => { V = null; tieni(); activeRoute = { from: '', to: '', distKm: null, isAirLine: false }; try { syncAllHudBadgesFromState(); saveHudPersistentState(); } catch (e) {} scenaViva(); };
+  $('ozPo').addEventListener('click', () => { if (!V) return; openHudModal('Viaggio', V.nome, `<div class="space-y-3"><button type="button" id="ozV1" class="pv-btn-ciano" style="width:100%;padding:18px;border-radius:14px;font-weight:700;font-size:20px">Cambia destinazione</button><button type="button" id="ozV2" class="pv-btn-vetro" style="width:100%;padding:18px;border-radius:14px;font-weight:700;font-size:20px">Termina il viaggio</button></div>`);
+    $('ozV1').onclick = () => openHudRouteModal(); $('ozV2').onclick = () => { closeHudSheet(); chiudiViaggio(); }; });
+  function trovaPunto(r) {
+    const q = r.toQuery || r.to, casa = r.toLabel === 'Casa';
+    if (casa && hudHome.lat != null) return [hudHome.lat, hudHome.lon];
+    const c = CITY_COORDS[r.to.trim().toLowerCase()] || Object.values(CITY_COORDS).find(x => x.name.toLowerCase() === r.to.trim().toLowerCase()); if (c) return [c.lat, c.lon];
+    const g = q.match(/^(-?\d+\.\d+),(-?\d+\.\d+)$/); if (g) return [+g[1], +g[2]];
+    return luoghi()[q.toLowerCase()] || null;
+  }
+  // l'indirizzo esce dal display una volta sola e solo se hai detto di si'
+  function chiediPermesso(q, k) {
+    openHudModal('Cerco l’indirizzo?', q, `<div class="space-y-3"><p style="font-size:19px;line-height:1.35;color:#e2e8f0">Per misurare la strada chiedo a OpenStreetMap dove si trova. Mando il testo dell’indirizzo una volta sola, poi lo ricordo qui.</p><button type="button" id="ozP1" class="pv-btn-ciano" style="width:100%;padding:18px;border-radius:14px;font-weight:700;font-size:20px">Sì, cerca</button><button type="button" id="ozP2" class="pv-btn-vetro" style="width:100%;padding:16px;border-radius:14px;font-weight:700;font-size:18px">No, userò «Qui è casa (GPS)»</button></div>`);
+    $('ozP1').onclick = () => { try { localStorage.setItem('pv_cerca_ok', '1'); } catch (e) {} closeHudSheet(); if (V && V.k === k) V.st = 'cerca'; scenaViva(); };
+    $('ozP2').onclick = () => { closeHudSheet(); if (V && V.k === k) { V.st = 'nopunto'; tieni(); } scenaViva(); };
+  }
+  const prendi = async u => { const c = new AbortController(), t = setTimeout(() => c.abort(), 12000); try { const r = await fetch(u, { signal: c.signal, credentials: 'omit' }); if (!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(t); } };
+  async function cercaPunto(r) {
+    const v = V, q = r.toQuery || r.to; inCorso = true; chiesto = Date.now();
+    try {
+      const j = await prendi('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=it&accept-language=it&q=' + encodeURIComponent(q));
+      if (V !== v) return;
+      if (!j.length) { V.st = 'nontrovo'; } else { const L = luoghi(); L[q.toLowerCase()] = [+(+j[0].lat).toFixed(6), +(+j[0].lon).toFixed(6)]; try { localStorage.setItem('pv_luoghi', JSON.stringify(L)); } catch (e) {} V.st = 'cerca'; chiesto = 0; showHudToast('Trovato: ' + String(j[0].display_name).split(',').slice(0, 3).join(',')); }
+    } catch (e) { if (V === v) V.st = 'rete'; } finally { inCorso = false; tieni(); }
+  }
+  async function misura(g, km) {
+    const v = V, a = x => (Math.round(x * 500) / 500).toFixed(3); inCorso = true; chiesto = Date.now(); let rim = null, sec = null;   // punti arrotondati a circa 200 metri
+    try { const j = await prendi(`https://routing.openstreetmap.de/routed-car/route/v1/driving/${a(g.lon)},${a(g.lat)};${a(v.lon)},${a(v.lat)}?overview=false`); if (j.code === 'Ok') { rim = j.routes[0].distance / 1000; sec = j.routes[0].duration; } } catch (e) {}
+    inCorso = false; if (V !== v) return; v.stima = rim == null;
+    if (rim == null) { if (v.rim != null) { v.prova = Date.now(); return; } rim = haversineKm(g.lat, g.lon, v.lat, v.lon) * 1.35; sec = rim / 50 * 3600; }
+    v.rim = rim; v.sec = sec; v.al = km; v.ts = Date.now(); v.st = 'ok'; tieni();
+  }
+  function viaggio(km) {
+    const r = activeRoute, ora = Date.now(), buona = r && r.to && r.ts;
+    if (V && V.st !== 'arrivo' && (!buona || V.k !== r.ts)) { V = null; tieni(); }
+    if (V && ora - (V.ult || V.k) > 4 * 36e5) { V = null; tieni(); if (buona) { activeRoute = { from: '', to: '', distKm: null, isAirLine: false }; try { saveHudPersistentState(); } catch (e) {} } }
+    if (V && V.st === 'arrivo' && (ora - V.ts > 240000 || (buona && r.ts !== V.k))) { V = null; tieni(); }
+    if (!V && buona && activeRoute === r && ora - r.ts < 4 * 36e5) { V = { k: r.ts, nome: r.toLabel || r.to, da: km, m0: tripMotoSec, st: 'cerca' }; chiesto = 0; tieni(); }
+    const c = !!V; if (c !== !!window.ozMeta) { window.ozMeta = c; $('ozCur').classList.toggle('su', c); $('ozDati').classList.toggle('meta', c); $('ozDati').dataset.h = ''; if (!c) $('ozDati').innerHTML = base; dispatchEvent(new Event('resize')); }
+    if (!V) return;
+    if (km < V.da) { V.da = 0; V.al = 0; V.m0 = 0; }   // il contatore del viaggio e' ripartito
+    if (getEffectiveSpeedKmh() > 2 || !V.ult) V.ult = ora;
+    const g = lastValidGpsCoords, fatti = Math.max(0, km - V.da), attesa = (V.st === 'rete' || V.stima) ? 30000 : 0;
+    if (V.st !== 'arrivo' && !inCorso) {
+      if (V.lat == null && (V.st === 'cerca' || V.st === 'rete')) { const p = trovaPunto(r); if (p) { V.lat = p[0]; V.lon = p[1]; V.st = 'cerca'; }
+        else { let ok = false; try { ok = localStorage.getItem('pv_cerca_ok') === '1'; } catch (e) {} if (ok) { if (ora - chiesto > attesa) cercaPunto(r); } else { V.st = 'permesso'; const k = V.k, q = r.toQuery || r.to; setTimeout(() => chiediPermesso(q, k), 700); } } }
+      if (V.lat != null && g) { const dal = V.al == null ? 0 : km - V.al;
+        if (V.rim == null || (ora - V.ts > 60000 && ora - (V.prova || 0) > 30000 && (V.stima || dal > Math.max(1, Math.min(12, V.rim * .2)) || ora - V.ts > 420000 && dal > .3))) misura(g, km); }
+    }
+    let p = 0, D = '';
+    if (V.rim != null) {
+      const aria = g ? haversineKm(g.lat, g.lon, V.lat, V.lon) : 0, manca = V.st === 'arrivo' ? 0 : Math.max(aria, V.rim - (km - V.al));
+      p = V.st === 'arrivo' ? 1 : Math.min(.99, fatti / Math.max(.01, fatti + manca));
+      if (V.st !== 'arrivo' && g && fatti > .5 && (aria < .08 || (aria < .35 && getEffectiveSpeedKmh() < 8))) { V.fermo = V.fermo || ora; if (aria < .08 || ora - V.fermo > 15000) { V.st = 'arrivo'; V.ts = ora; V.f = fatti; V.m = tripMotoSec - V.m0; activeRoute = { from: '', to: '', distKm: null, isAirLine: false }; try { syncAllHudBadgesFromState(); saveHudPersistentState(); } catch (e) {} tieni(); } } else V.fermo = 0;
+      const t = V.st === 'arrivo' ? V.m : tripMotoSec - V.m0, mm = Math.floor(Math.max(0, t) / 60), T = mm < 60 ? mm + ' min' : Math.floor(mm / 60) + ' h ' + mm % 60 + ' min';
+      if (V.st === 'arrivo') D = `<b class="t">Arrivato!</b><small>Percorsi</small><b>${num(V.f, 1)} km</b><small>In viaggio</small><b>${T}</b>`;
+      else { const o = new Date(ora + V.sec * 1000 * manca / Math.max(.1, V.rim)); D = `<small>Mancano</small><b class="g">${manca < 10 ? num(manca, 1) : Math.round(manca)}<u>km</u></b><small>Fatti</small><b>${num(fatti, 1)} km</b><small>Arrivo, circa</small><b>${o.getHours()}:${String(o.getMinutes()).padStart(2, '0')}</b><small>${V.stima ? 'Senza rete' : 'Tempo'}</small><b>${V.stima ? 'stima' : T}</b>`; }
+    } else D = `<small>${esc(V.nome)}</small><b class="t">${{ nontrovo: 'Non trovo l’indirizzo: aggiungi il comune', nopunto: 'Manca la posizione', permesso: 'Posso cercare l’indirizzo?', rete: 'Manca la rete: riprovo' }[V.st] || (V.lat != null && !g ? 'Aspetto il GPS…' : 'Cerco la strada…')}</b><small>Fatti</small><b>${num(fatti, 1)} km</b>`;
+    if ($('ozDati').dataset.h !== D) { $('ozDati').dataset.h = D; $('ozDati').innerHTML = D; }
+    disegnaCur(p);
+  }
+  const esc = t => String(t).replace(/[&<>"]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x])), base = $('ozDati').innerHTML;
+  function disegnaCur(p) {
+    const dh = (parseFloat(H.style.getPropertyValue('--lh')) || 720) - 190, A = 62, B = dh - 62, k = B - (B - A) * p, X = LX, piega = a => { const d = Math.abs(a - k); return d > 80 ? 0 : 50 * (.5 + .5 * Math.cos(Math.PI * d / 80)); };
+    let d = ''; for (let y = 8; y <= dh - 6; y += 6) d += (d ? 'L' : 'M') + (X - piega(y)).toFixed(1) + ' ' + y;
+    $('ozL0').setAttribute('d', d); $('ozL1').setAttribute('d', d); $('ozRf').setAttribute('y', k); $('ozPo').style.transform = `translate(${X - 50}px,${k.toFixed(1)}px)`;
+    const ky = k > dh / 2 ? k - 60 : k + 66; let h = ''; for (let i = 0; i <= 40; i++) { const q = i / 40, a = B - (B - A) * q, x = X - 11 - piega(a), l = i % 10 ? 9 : 19; if (Math.abs(a - k) > 46) h += `<path d="M${x - l} ${a}H${x}" stroke="var(${q <= p ? '--tq' : '--tr'})" stroke-width="2.500"/>`; if (!(i % 10) && Math.abs(a - k) > 62 && Math.abs(a - 6 - ky) > 34) h += `<text x="${x - 27}" y="${a + 7}" text-anchor="end" font-size="20" fill="var(${q <= p ? '--tq' : '--su'})">${q * 100}%</text>`; }
+    $('ozTa').innerHTML = h + `<text x="${X - 50}" y="${k > dh / 2 ? k - 54 : k + 78}" text-anchor="middle" font-size="33" fill="var(--in)">${Math.round(p * 100)}%</text>`; const lg = $('ozLg'); if (!lg.getAttribute('href')) { const l = root.querySelector('.logoD'); if (l && l.src) lg.setAttribute('href', l.src); }
+  }
   function scenaViva() {
     if (!dentroOriz) { if (!vs.paused) vs.pause(); return; }
     const vv = root.querySelector('.sfondoV'); root.querySelectorAll('video.sfondoV').forEach(x => { if (!x.paused) x.pause(); });
     const v = getEffectiveSpeedKmh(), va = tel.classList.contains('guida') && !root.classList.contains('mappa') && !document.hidden && v > 2;
     if (!va) { if (!vs.paused) vs.pause(); } else { vs.playbackRate = Math.max(.35, Math.min(4, v / 60)); if (vs.paused) vs.play().catch(() => {}); }   // piu' vai forte, piu' la strada corre: nessun tetto a 105
-    const km = activeTripDistKm || 0, ck = window.pvCostoKm ? window.pvCostoKm() : null; $('ozDk').textContent = km.toFixed(km < 99.95 ? 1 : 0).replace('.', ',');
-    const m = Math.floor(tripMotoSec / 60); $('ozDt').textContent = m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + m % 60 + ' min'; $('ozDm').textContent = tripMotoSec > 60 ? Math.round(tripKmhSec / tripMotoSec) + ' km/h' : '—';
+    const km = activeTripDistKm || 0, vero = window.pvCostoKm ? window.pvCostoKm() : null, ck = vero == null ? window.pvCostoStima() : vero;
+    $('ozCar').querySelector('small').textContent = vero == null ? 'circa' : 'carburante'; viaggio(km); if (!V) $('ozDk').textContent = km.toFixed(km < 99.95 ? 1 : 0).replace('.', ',');
+    const m = Math.floor(tripMotoSec / 60); if (!V) { $('ozDt').textContent = m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + m % 60 + ' min'; $('ozDm').textContent = tripMotoSec > 60 ? Math.round(tripKmhSec / tripMotoSec) + ' km/h' : '—'; }
     scriviEuro(ck == null ? null : km * ck); scriviLuogo(window.PV_ESEMPIO ? 'Ostia' : window.pvLuogo || '');
   }
   setInterval(scenaViva, 500);
   $('ozCar').onclick = () => { let c = ''; try { c = localStorage.getItem('pv_costo100') || ''; } catch (e) {}
-    openHudModal('Costo medio', 'Serve per il carburante scritto sulla strada', `<div class="space-y-3"><div><label for="ozC1" class="block text-xs text-slate-300 mb-1">Euro ogni 100 km</label><input id="ozC1" type="number" step="0.01" inputmode="none" value="${c}" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-teal-400/50 text-white" style="font-size:24px;height:56px"></div><p style="font-size:15px;color:#cbd5e1;line-height:1.35">Lo trovi sul Pixel alla voce COSTO REALE. Se su questo display registri i rifornimenti, quando bastano vale il conto vero.</p><button type="button" id="ozC2" class="py-3" style="width:100%;border-radius:14px;background:#0f766e;color:#fff;font-weight:700;font-size:18px">Salva</button></div>`);
+    openHudModal('Costo medio', 'Serve per il carburante scritto sulla strada', `<div class="space-y-3"><div><label for="ozC1" class="block text-xs text-slate-300 mb-1">Euro ogni 100 km</label><input id="ozC1" type="number" step="0.01" inputmode="none" value="${c}" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-teal-400/50 text-white" style="font-size:24px;height:56px"></div><p style="font-size:15px;color:#cbd5e1;line-height:1.35">Lo trovi sul Pixel alla voce COSTO REALE. Senza un valore l’app calcola da sola: consumo dichiarato di 7,5 litri ogni 100 km per il prezzo del GPL. Con abbastanza rifornimenti vale il conto vero.</p><button type="button" id="ozC3" class="pv-btn-vetro" style="width:100%;padding:12px;border-radius:14px;font-weight:700;font-size:18px">Calcolo automatico</button><button type="button" id="ozC2" class="py-3" style="width:100%;border-radius:14px;background:#0f766e;color:#fff;font-weight:700;font-size:18px">Salva</button></div>`);
     const i = $('ozC1'); i.focus({ preventScroll: true }); tastierino(i);
+    $('ozC3').onclick = () => { try { localStorage.removeItem('pv_costo100'); } catch (e) {} closeHudSheet(); showHudToast('Costo calcolato da solo ✓'); scenaViva(); };
     $('ozC2').onclick = () => { const x = parseFloat(String(i.value).replace(',', '.')); if (!(x > 0 && x < 100)) { showHudToast('Scrivi un valore tra 1 e 99 euro'); return; } try { localStorage.setItem('pv_costo100', String(x)); } catch (e) {} closeHudSheet(); showHudToast('Costo medio salvato ✓'); scenaViva(); }; };
   const sposta = (n, dove, prima) => { const c = document.createComment('oz'); n.before(c); posti.push([n, c]); dove.insertBefore(n, prima || null); };
   let dentroOriz = false;
@@ -9839,12 +9939,13 @@ html.oriz #pv24 .ozIng{width:56px;height:56px;flex:none;align-items:center;justi
   let ultW = 0;
   window.ozAdatta = (W, Ht) => {
     if (scrive() && W === ultW) Ht = Math.max(Ht, innerHeight);   // la tastiera di Android non deve cambiare disposizione
+    if (ultW && W !== ultW) setTimeout(() => { try { pvDockMisure(); pvPosa(PVD.XC, false); } catch (e) {} }, 60);
     ultW = W; if (W / Ht < 1.25) { esci(); return false; }
     entra();
     const s = Math.min(Ht / 720, W / 960), lw = W / s, lh = Ht / s, S = (k, v) => H.style.setProperty(k, v);
     const dw = lw - 36, dh = lh - 190, q = Math.max(dh / 312, (dw - 636) / 388);
     S('--lw', lw.toFixed(1)); S('--lh', lh.toFixed(1)); S('--oz', s.toFixed(4)); S('--q', q.toFixed(4)); S('--qx', (dw - 388 * q).toFixed(1)); S('--qy', (dh - 634 * q).toFixed(1));
-    const nx0 = 470, nq = Math.max(dh / 560, (dw - nx0) / 1240), nx = Math.max(nx0, dw - 1240 * nq); S('--nq', nq.toFixed(4)); S('--nx', nx.toFixed(1)); S('--ny', (dh - 600 * nq).toFixed(1)); S('--nm', Math.max(0, (748 - nx) / nq).toFixed(1));
+    const nx0 = window.ozMeta ? Math.max(470, Math.min(610, dw - 640)) : 470, nq = Math.max(dh / 560, (dw - nx0) / 1240), nx = Math.max(nx0, dw - 1240 * nq); S('--nq', nq.toFixed(4)); S('--nx', nx.toFixed(1)); S('--ny', (dh - 600 * nq).toFixed(1)); S('--nm', Math.max(0, ((window.ozMeta ? 850 : 748) - nx) / nq).toFixed(1));
     altezza(); scala.style.transform = `translate(-50%,-50%) scale(${s})`; return true;
   };
   function altezza() { const v = window.visualViewport, h = Math.min(innerHeight, v ? v.height : innerHeight), s = parseFloat(H.style.getPropertyValue('--oz')) || 1; H.style.setProperty('--oh', ((h - 20) / (s * 1.5)).toFixed(1)); const b = $('hudModalBackdrop'); if (b) b.style.height = H.classList.contains('oriz') && h < innerHeight - 60 ? h + 'px' : ''; }
