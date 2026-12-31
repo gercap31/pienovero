@@ -14,7 +14,7 @@ if (/[?&]esempio\b/.test(location.search)) (() => {
   const P = Storage.prototype;
   P.getItem = k => M.has(String(k)) ? M.get(String(k)) : null; P.setItem = (k, v) => { M.set(String(k), String(v)); }; P.removeItem = k => { M.delete(String(k)); }; P.clear = () => M.clear(); P.key = i => [...M.keys()][i] ?? null;
   const ap = IDBFactory.prototype.open; IDBFactory.prototype.open = function (n, v) { return v === undefined ? ap.call(this, 'esempio_' + n) : ap.call(this, 'esempio_' + n, v); };
-  addEventListener('DOMContentLoaded', () => { const e = document.createElement('div'); e.textContent = 'ESEMPIO · dati inventati · 2.9.1'; e.style.cssText = "position:fixed;left:50%;bottom:1px;transform:translateX(-50%);z-index:99999;white-space:nowrap;pointer-events:none;background:#fbbf24;color:#111827;font:700 11px/16px 'Chakra Petch',sans-serif;padding:0 10px;border-radius:7px 7px 0 0"; document.body.appendChild(e); });
+  addEventListener('DOMContentLoaded', () => { const e = document.createElement('div'); e.textContent = 'ESEMPIO · dati inventati · 2.9.2'; e.style.cssText = "position:fixed;left:50%;bottom:1px;transform:translateX(-50%);z-index:99999;white-space:nowrap;pointer-events:none;background:#fbbf24;color:#111827;font:700 11px/16px 'Chakra Petch',sans-serif;padding:0 10px;border-radius:7px 7px 0 0"; document.body.appendChild(e); });
 })();
 </script>
 
@@ -2136,6 +2136,39 @@ html.oriz #pv24 .vel3d{bottom:500px}
 
 html.oriz #pv24.mappa .cornice .dentro{background:linear-gradient(90deg,rgba(9,15,24,.93) 0,rgba(9,15,24,.86) 36%,rgba(9,15,24,0) 50%)!important}
 html.oriz #pv24.mappa .ombra{display:none}
+/* v2.9.2: scena orizzontale, D nei colori del mare, quattro sfere, targhette in metallo */
+html.oriz #pv24 .ozScena{display:none}
+#ozStr{display:none}html.oriz #ozStr{display:block;position:absolute;left:0;top:0;width:1240px;height:608px;transform-origin:0 0;transform:translate(calc(var(--nx)*1px),calc(var(--ny)*1px)) scale(var(--nq));-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--nm)*1px),#000 calc(var(--nm)*1px + 130px));mask-image:linear-gradient(90deg,transparent calc(var(--nm)*1px),#000 calc(var(--nm)*1px + 130px))}
+#ozStr video{position:absolute;inset:0;width:1240px;height:608px;object-fit:cover}
+html.oriz #pv24.mappa #ozStr{opacity:0}html.oriz.chiaro #pv24 .sosta #ozStr{opacity:0}
+#ozCar{position:absolute;left:514px;top:333px;width:86px;height:72px;transform:skewX(17deg);transform-origin:50% 60%;text-align:center;font:700 26px/1 'Chakra Petch';white-space:nowrap;cursor:pointer}
+#ozCar::after{content:'';position:absolute;inset:-26px -30px -10px}
+#ozCar small{display:block;font:700 12.5px/1 'Chakra Petch';color:#ffe9a8;transform:scaleY(1.25);text-shadow:0 1px 2px rgba(0,0,0,.8)}
+#ozEu{position:absolute;left:50%;top:18px;transform-origin:50% 0;transform:translateX(-50%) scale(var(--k,1),1.65);display:flex;color:#ffc92e;text-shadow:0 0 7px rgba(255,190,30,.55),0 1px 2px rgba(0,0,0,.8)}
+#ozEu i{font-style:normal;display:block;height:1em;overflow:hidden}#ozEu i b{display:block;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}#ozEu i b span{display:block;height:1em}
+#ozEu.lam{animation:ozlam .9s ease-out}@keyframes ozlam{0%{color:#fff;filter:brightness(1.7)}100%{filter:none}}
+#ozMon{position:absolute;left:50%;top:-4px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c9,#fbbf24 45%,#b45309);color:#7c3a00;font:700 13px/20px 'Chakra Petch';opacity:0}#ozMon.su{animation:ozmon 1.3s ease-out}@keyframes ozmon{0%{opacity:0;transform:translateY(24px) rotateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-34px) rotateY(540deg)}}
+#ozLuo{position:absolute;left:386px;top:428px;width:124px;height:60px;color:#ffeccb;text-shadow:0 1px 3px rgba(0,0,0,.6)}#ozLuo span{position:absolute;left:50%;top:0;white-space:nowrap;font:700 30px/.92 'Chakra Petch';transform-origin:50% 0;transform:translateX(-50%) scale(var(--k),1.75)}
+#ozLuo .en{animation:ozen 1.6s cubic-bezier(.3,0,.4,1)}#ozLuo .us{animation:ozus 1.3s ease-in forwards}@keyframes ozen{from{opacity:0;transform:translate(16px,-150px) scale(.2,.25)}}@keyframes ozus{to{opacity:0;transform:translate(-110%,120px) scale(1.5,2.6)}}
+#ozDati{display:none}html.oriz #ozDati{display:block;position:absolute;left:614px;top:26px;width:170px;color:#fff;line-height:1;transition:opacity .5s}html.oriz.chiaro #ozDati{color:#0b2239}
+html.oriz #pv24 .sosta #ozDati,html.oriz #pv24.mappa #ozDati{opacity:0;pointer-events:none}
+#ozDati small{display:block;font:700 18px/1 'Chakra Petch';color:#b9cbdc;margin-bottom:6px}html.oriz.chiaro #ozDati small{color:#33506b}
+#ozDati b{display:block;font:700 31px/1 'Chakra Petch';margin-bottom:24px;white-space:nowrap}#ozDati b.g{font-size:66px}#ozDati b u{font-size:24px;text-decoration:none;margin-left:5px}
+/* D */
+html.oriz #pvDa_c stop:nth-child(1),html.oriz #pvDa_c stop:nth-child(5){stop-color:#1d4e89}html.oriz #pvDa_c stop:nth-child(2),html.oriz #pvDa_c stop:nth-child(4){stop-color:#1f7a9c}html.oriz #pvDa_c stop:nth-child(3){stop-color:#2dd4bf}
+html.oriz #pvD>svg.fermo path[stroke="#fff"],html.oriz.chiaro #pvD>svg.fermo path[stroke="#fff"]{stroke:#d9b36a}
+html.oriz #pvD .servB,html.oriz #pvD>svg.fermo:nth-of-type(2){transform:scale(.88);transform-origin:336px 249.8px}
+#pvD .soloOz{display:none!important}html.oriz #pvD .soloOz{display:block!important}
+/* targhette */
+html.oriz #pv24 .ozTasti{left:26px;bottom:104px;width:auto;gap:8px}
+html.oriz #pv24 .ozTasti button{flex:none;position:relative;width:134px;height:82px;padding:0;border:0;border-radius:0;box-shadow:none;background:linear-gradient(100deg,#f7dcc0,#a8704a 25%,#fff3e2 50%,#8a5a3d 72%,#edc8a6)!important;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+html.oriz #pv24 .ozTasti button::before{content:'';position:absolute;inset:3px;background:radial-gradient(120% 160% at 12% 0,#1d5878 0,#0c2c45 45%,#071a2b 100%);clip-path:inherit}
+html.oriz #pv24 .ozTasti button.on::before{background:radial-gradient(120% 160% at 12% 0,#1c8f80 0,#0f5c56 55%,#083a37 100%)}
+html.oriz #pv24 .ozTasti button svg{position:relative;width:42px;height:42px;color:var(--c);filter:drop-shadow(0 0 5px var(--c))}
+html.oriz #pv24 .ozTasti button span{position:relative;font:700 18.5px/1 'Chakra Petch';letter-spacing:.02em;color:transparent;background:linear-gradient(176deg,#fffaf2,#f4d3b3 55%,#e0b08a);-webkit-background-clip:text;background-clip:text}
+html.oriz #pv24 .ozTasti [data-f=map]{--c:#34d399}html.oriz #pv24 .ozTasti [data-f=rot]{--c:#60a5fa}
+html.oriz #pv24 .ozIng{width:56px;height:56px;flex:none;align-items:center;justify-content:center;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#e2e8f0;cursor:pointer;padding:0}html.oriz.chiaro #pv24 .ozIng{background:#cbd5e1;color:#1e3a5a}.ozIng svg{width:32px;height:32px}
+@media (prefers-reduced-motion:reduce){#ozEu,#ozMon,#ozLuo span{animation:none!important}#ozEu i b{transition:none}}
 </style>
 </head>
 <body>
@@ -2940,7 +2973,7 @@ html.oriz #pv24.mappa .ombra{display:none}
       return `${y}-${m}-${day}`;
     }
 
-    const HUD_APP_VERSION = '2.9.1';
+    const HUD_APP_VERSION = '2.9.2';
 
     // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
     let hudGpsKmSince = 0;
@@ -3858,6 +3891,8 @@ html.oriz #pv24.mappa .ombra{display:none}
             : (f2f.tratti.some(t => t.stato === 'dubbio') ? 'Un tratto da chiarire: Storico' : 'Servono 2 pieni GPL'),
           color: 'text-teal-300'
         },
+        (() => { const P = sorted.filter(r => Number(r.odo) > 0), dopo = P.slice(1), l = t => dopo.filter(r => (r.type === 'GPL') === t).reduce((a, r) => a + (Number(r.liters) || 0), 0), g = l(true), b = l(false), km = P.length > 1 ? P[P.length - 1].odo - P[0].odo : 0, ok = km >= PV_COSTO_KM_MIN && g + b > 0 && !f2f.tratti.some(t => t.stato === 'dubbio');
+          return { title: 'MEDIA KM/L', value: ok ? `${(km / (g + b)).toFixed(1).replace('.', ',')}` : '—', sub: ok ? `GPL ${Math.round(g)} L · benzina ${Math.round(b)} L` : `Servono ${PV_COSTO_KM_MIN} km tra i rifornimenti`, color: 'text-teal-300' }; })(),
         {
           title: 'AUTONOMIA GPL',
           value: gplAutonomy != null ? `~${gplAutonomy} km` : '—',
@@ -6470,7 +6505,7 @@ html.oriz #pv24.mappa .ombra{display:none}
     window.pvGpsScheda = () => {
       const st = window.pvGpsStato(), eta = pvGps.ts ? Math.round((Date.now() - pvGps.ts) / 1000) : null;
       const cosa = st.k === 'si' ? 'Il GPS funziona. SOSTA e GUIDA cambiano da sole.'
-        : st.t === 'NEGATO' ? 'Il permesso è negato. Nelle impostazioni del dispositivo consenti la Posizione a Chrome e a PienoVero Auto, poi premi Riprova.'
+        : st.t === 'NEGATO' ? 'Il permesso è negato. PienoVero usa quello di Chrome: consenti la Posizione a Chrome in Android, poi in Chrome apri Impostazioni, Impostazioni sito, Posizione, e sblocca gercap31.github.io. Alla fine premi Riprova.'
         : st.t === 'SPENTO' ? 'Il GPS di PienoVero è spento. Premi Riprova per accenderlo.'
         : st.t === 'CERCO…' ? 'Sto cercando i satelliti. All’aperto può servire qualche minuto la prima volta.'
         : st.t === 'NESSUNO' || st.t === 'PERSO' ? 'Il dispositivo non sta dando la posizione. Controlla che la Posizione sia accesa e prova Google Maps: se non ti trova neanche lì, il problema è del box o della sua antenna.'
@@ -7793,7 +7828,12 @@ html.oriz #pv24.mappa .ombra{display:none}
   const vecchioLogo = $('logoTop'); if (vecchioLogo) vecchioLogo.remove();
   tel.appendChild(D);
   const sfera = (src, cx, cy, w, box) => { const i = new Image(); i.src = src; i.alt = ''; i.draggable = false; i.style.cssText = `width:${w}px;left:${cx - w / 2}px;top:${cy - w / 2}px`; box.appendChild(i); return i; };
-  sfera(IMG.park, 222, 150, 96, $('sfB')); sfera(IMG.eco, 298, 153, 96, $('sfB')); sfera(IMG.sto, 262, 349.5, 96, $('sfB'));
+  const GV = { park: [222, 150, 37, g => Math.min(-28, 40 - g / 2)], eco: [298, 153, 37, 32], sto: [262, 349.5, 47, 180], serv: [336, 249.8, 78, 180], via: [294, 346.5, 44, 152], w: 96 },
+    GO = { park: [218, 150, 33, g => Math.min(-28, 40 - g / 2)], eco: [294, 153, 33, 32], sto: [218, 349.5, 44, g => Math.max(208, 138 + g / 2)], serv: [336, 249.8, 73, 112], via: [294, 346.5, 44, 152], w: 84 };
+  let GEO = GV; const palle = { park: sfera(IMG.park, 222, 150, 96, $('sfB')), eco: sfera(IMG.eco, 298, 153, 96, $('sfB')), sto: sfera(IMG.sto, 262, 349.5, 96, $('sfB')), via: sfera('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJhIiBjeD0iLjM1IiBjeT0iLjI1IiByPSIuOSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZDZjOGZmIi8+PHN0b3Agb2Zmc2V0PSIuMyIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPjxzdG9wIG9mZnNldD0iLjciIHN0b3AtY29sb3I9IiM1YjIxYjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyZTEwNjUiLz48L3JhZGlhbEdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iYiIgY3g9Ii40IiBjeT0iLjMiIHI9Ii44Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkZmU1ZjEiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48Y2lyY2xlIGN4PSI0OCIgY3k9IjQ4IiByPSIzMC41IiBmaWxsPSJ1cmwoI2EpIiBzdHJva2U9IiNjNGI1ZmQiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGNpcmNsZSBjeD0iNDgiIGN5PSI0OCIgcj0iMjEiIGZpbGw9InVybCgjYikiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiM1YjIxYjYiIHN0cm9rZS13aWR0aD0iMi43IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik00MyAzN0wzNyA1OU01MyAzN0w1OSA1OU00OCAzOHY0TTQ4IDQ2LjV2NE00OCA1NXY0Ii8+PC9nPjwvc3ZnPg==', 294, 346.5, 84, $('sfB')) }, zone = {}, ridisegna = [];
+  palle.via.classList.add('soloOz');
+  window.pvDisponi = oz => { GEO = oz ? GO : GV; Object.keys(palle).forEach(k => { const [x, y] = GEO[k], w = GEO.w, st = palle[k].style; st.width = w + 'px'; st.left = (x - w / 2) + 'px'; st.top = (y - w / 2) + 'px'; });
+    Object.keys(zone).forEach(k => { const [x, y] = GEO[k], z = zone[k]; z.style.left = (x - parseFloat(z.style.width) / 2) + 'px'; z.style.top = (y - parseFloat(z.style.height) / 2) + 'px'; }); ridisegna.forEach(f => f()); };
   // sfera tagliandi: la palla e' un'immagine, corona e simbolo sono quelli VERI dell'app, che si aggiornano con km e tempo
   const bs = $('servB'); sfera(IMG.tag, SX, SY, 150.08, bs).className = 'palla';
   const cor = $('serviceCorona'), disc = $('serviceEmbDisc');
@@ -7805,9 +7845,11 @@ html.oriz #pv24.mappa .ombra{display:none}
   // testi curvi attorno alle sfere: etichetta e valore
   const lab = document.createElementNS(NS, 'svg'); lab.setAttribute('viewBox', '0 0 412 915'); lab.setAttribute('class', 'labD'); D.appendChild(lab);
   const penna = document.createElement('canvas').getContext('2d');
-  function curva(id, cx, cy, r, mid, sotto, nome, corpo) {
-    const g = document.createElementNS(NS, 'g'); lab.appendChild(g); let ult = null;
-    return function set(n, u, col) {
+  function curva(id, sotto, nome, corpo) {
+    const g = document.createElementNS(NS, 'g'); lab.appendChild(g); if (id === 'via') g.setAttribute('class', 'soloOz'); let ult = null, arg = null;
+    ridisegna.push(() => { if (arg) { ult = null; set(...arg); } });
+    return set; function set(n, u, col) {
+      arg = [n, u, col]; const [cx, cy, r, mid] = GEO[id];
       n = String(n == null ? '' : n); u = String(u || ''); if (/^[—–-]$/.test(n)) n = '';
       const f = [n, u, col].join('|'); if (f === ult) return; ult = f;
       const val = n + (u ? ' ' + u : ''), sep = val ? (nome === 'ECO' ? ' ' : ' · ') : '';
@@ -7821,15 +7863,16 @@ html.oriz #pv24.mappa .ombra{display:none}
     };
   }
   // PARK si allunga verso sinistra, cosi' non finisce sotto la sfera ECO
-  const vPark = curva('park', 222, 150, 37, g => Math.min(-28, 40 - g / 2), false, 'PARK', 12), vEco = curva('eco', 298, 153, 37, 32, false, 'ECO', 14),
-    vSto = curva('sto', 262, 349.5, 47, 180, true, 'STORICO', 14), vServ0 = curva('serv', SX, SY, 78, 180, true, 'SERV', 14);
+  const vPark = curva('park', false, 'PARK', 12), vEco = curva('eco', false, 'ECO', 14),
+    vSto = curva('sto', true, 'STORICO', 14), vServ0 = curva('serv', true, 'SERV', 14); curva('via', true, 'VIAGGI', 13)('presto', '');
   const vServ = (n, u) => { const s = $('badgeServiceSub'); vServ0(String(n || '').replace(/^Scad\.\s*/, 'a ').replace('scadenze', 'scad.'), u, (s && s.style.color) || '#f8fafc'); };
 
   // zone di tocco: aprono le stesse schede di prima
   const tocco = (cx, cy, w, h, fn) => { const d = document.createElement('div'); d.className = 'tocco'; Object.assign(d.style, { left: (cx - w / 2) + 'px', top: (cy - h / 2) + 'px', width: w + 'px', height: h + 'px' });
-    d.onclick = typeof fn === 'function' ? fn : () => { if (typeof window[fn] === 'function') window[fn](); }; D.appendChild(d); };
+    d.onclick = typeof fn === 'function' ? fn : () => { if (typeof window[fn] === 'function') window[fn](); }; D.appendChild(d); return d; };
   tocco(145, 249.8, 250, 74, () => { if (typeof cycleHudHubSlide === 'function') { cycleHudHubSlide(); if (typeof pvEffetto === 'function') pvEffetto('porta'); } setTimeout(aggiornaHub, 60); });
-  tocco(SX, SY, 118, 118, 'openHudServiceSheet'); tocco(222, 150, 68, 68, 'openHudParkingSheet'); tocco(298, 153, 68, 68, 'openHudEcoSheet'); tocco(262, 349.5, 72, 72, 'openHudHistorySheet');
+  tocco(SX, SY, 118, 118, 'openHudServiceSheet'); zone.park = tocco(222, 150, 68, 68, 'openHudParkingSheet'); zone.eco = tocco(298, 153, 68, 68, 'openHudEcoSheet'); zone.sto = tocco(262, 349.5, 72, 72, 'openHudHistorySheet');
+  zone.via = tocco(294, 346.5, 68, 72, () => showHudToast('Il registro dei viaggi arriva con la versione 2.10')); zone.via.classList.add('soloOz');
 
   // --- isolotto, collina e nuvole in primo piano, con la curva che passa dietro
   const vid0 = root.querySelector('video.sfondoV');
@@ -7852,9 +7895,11 @@ html.oriz #pv24.mappa .ombra{display:none}
   function costoAlKm() {
     try {
       const c = pvCostoReale();
-      return c.eur > 0 && c.km >= (typeof PV_COSTO_KM_MIN === 'number' ? PV_COSTO_KM_MIN : 300) ? c.eur / c.km : null;
-    } catch (e) { return null; }
+      return c.eur > 0 && c.km >= (typeof PV_COSTO_KM_MIN === 'number' ? PV_COSTO_KM_MIN : 300) ? c.eur / c.km : costoAMano();
+    } catch (e) { return costoAMano(); }
   }
+  function costoAMano() { try { const x = parseFloat(localStorage.getItem('pv_costo100')); return x > 0 && x < 100 && document.documentElement.classList.contains('oriz') ? x / 100 : null; } catch (e) { return null; } }
+  window.pvCostoKm = costoAlKm;
   const it = (x, d) => x.toFixed(d).replace('.', ',');
 
   // --- guida / sosta
@@ -7958,7 +8003,7 @@ html.oriz #pv24.mappa .ombra{display:none}
         const nm = pr['name:it'] || pr.name; if (!nm || f.geometry.type !== 'Point') return;
         const q = f.geometry.coordinates, d = (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2; if (d < dp) { dp = d; paese = nm; }
       });
-      const L = []; if (via && dv < 4e-7) L.push(via.toLowerCase()); if (paese) L.push(paese.toLowerCase());
+      const L = []; if (via && dv < 4e-7) L.push(via.toLowerCase()); if (paese) L.push(paese.toLowerCase()); window.pvLuogo = paese || window.pvLuogo || '';
       if (L.join('|') !== NOMI.join('|')) { NOMI = L; kNome = 0; mettiNome(NOMI[0]); }
     } catch (e) {}
     if (nomeEl) nomeEl.style.visibility = NOMI.length ? 'visible' : 'hidden';
@@ -9715,10 +9760,12 @@ html.oriz #pv24.mappa .ombra{display:none}
 
   // --- pezzi in piu', visibili solo in orizzontale
   const perla = root.querySelector('.perla');
-  perla.querySelector('.mid').insertAdjacentHTML('afterend', '<div class="oz ozV"><small>KM</small><b id="ozKm">0,0</b></div><div class="oz ozV"><small>COSTO</small><b id="ozEur">—</b></div>');
+  perla.querySelector('.mid').insertAdjacentHTML('afterend', '');
   perla.insertAdjacentHTML('beforeend', '<div class="oz ozOra" id="ozOra" role="button" title="Sfondo: automatico, chiaro, scuro"></div>');
   perla.querySelector('.dx').insertAdjacentHTML('beforebegin', '<button type="button" class="oz ozGps" id="ozGps"><small>GPS</small><b></b></button>');
   $('ozGps').onclick = () => window.pvGpsScheda();
+  $('ozGps').insertAdjacentHTML('beforebegin', `<button type="button" class="oz ozIng" id="ozIng" aria-label="Impostazioni">${I('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>')}</button>`);
+  $('ozIng').onclick = () => openHudMediaAndBackupSheet();
   // sfondo: chiaro di giorno, scuro dopo il tramonto. Si cambia toccando l'ora
   const LUCI = ['auto', 'chiaro', 'scuro']; let luce = 'auto'; try { luce = LUCI.includes(localStorage.getItem('pv_oriz_luce')) ? localStorage.getItem('pv_oriz_luce') : 'auto'; } catch (e) {}
   const giorno = d => { let p = [12.5, 41.9]; try { const u = JSON.parse(localStorage.getItem('pv_mappa_ultima')); if (Array.isArray(u)) p = u; } catch (e) {}
@@ -9729,10 +9776,8 @@ html.oriz #pv24.mappa .ombra{display:none}
   $('ozOra').onclick = () => { luce = LUCI[(LUCI.indexOf(luce) + 1) % 3]; try { localStorage.setItem('pv_oriz_luce', luce); } catch (e) {} illumina(); showHudToast({ auto: 'Sfondo automatico: chiaro di giorno, scuro di sera', chiaro: 'Sfondo sempre chiaro', scuro: 'Sfondo sempre scuro' }[luce]); };
   illumina(); setInterval(illumina, 60000);
   tel.insertAdjacentHTML('beforeend', `<div class="oz ozTasti">
-    <button type="button" data-f="doc">${I('<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>')}DOCUMENTI</button>
     <button type="button" data-f="map">${I('<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>')}<span>MAPPA</span></button>
-    <button type="button" data-f="rot">${I('<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/>')}ITINERARIO</button>
-    <button type="button" data-f="imp">${I('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>')}IMPOSTAZIONI</button></div>`);
+    <button type="button" data-f="rot">${I('<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/>')}<span>ITINERARIO</span></button></div>`);
   const tasti = tel.querySelector('.ozTasti');
   tasti.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const f = b.dataset.f;
     if (f === 'doc') window.pvDocApri(null); else if (f === 'map') { window.pv24Mappa(); segnaMappa(); setTimeout(() => { try { window.hudMapPadding && window.hudMapPadding(); } catch (e) {} }, 80); } else if (f === 'rot') openHudRouteModal(); else openHudMediaAndBackupSheet(); });
@@ -9751,18 +9796,45 @@ html.oriz #pv24.mappa .ombra{display:none}
 
   // --- la scena (strada, scritte sull'asfalto, bordi) diventa un gruppo unico che si ingrandisce tutto insieme
   const scena = document.createElement('div'); scena.className = 'ozScena'; const posti = [];
+  dentro.insertAdjacentHTML('beforeend', '<div id="ozStr"><video src="./media/strada_oriz.mp4" muted loop playsinline preload="none" poster="./media/strada_oriz.jpg"></video><div id="ozLuo"></div><div id="ozCar" role="button" aria-label="Carburante speso nel viaggio"><small>carburante</small><div id="ozEu"></div><div id="ozMon">€</div></div></div><div id="ozDati"><small>Km viaggio</small><b class="g" id="ozDk">0,0</b><small>Tempo</small><b id="ozDt">0 min</b><small>Media</small><b id="ozDm">—</b></div>');
+  const vs = $('ozStr').querySelector('video');
+  let forma = '', dieci = -1, luogo = null;
+  function scriviEuro(x) {
+    const t = x == null ? 'imposta' : x.toFixed(2).replace('.', ',') + ' €', f = t.replace(/\d/g, '0'), e = $('ozEu');
+    if (f !== forma) { forma = f; e.innerHTML = [...t].map(c => /\d/.test(c) ? '<i><b>' + [...'0123456789'].map(n => `<span>${n}</span>`).join('') + '</b></i>' : `<span>${c === ' ' ? '&thinsp;' : c}</span>`).join(''); e.style.setProperty('--k', Math.min(1, 76 / (e.offsetWidth || 76)).toFixed(3)); }
+    if (x == null) return; const D = [...t].filter(c => /\d/.test(c)); e.querySelectorAll('i b').forEach((b, i) => { b.style.transform = `translateY(-${D[i]}em)`; });
+    const d = Math.floor(x * 10 + 1e-6); if (dieci >= 0 && d > dieci) [['ozEu', 'lam'], ['ozMon', 'su']].forEach(([q, c]) => { const n = $(q); n.classList.remove(c); void n.offsetWidth; n.classList.add(c); }); dieci = d;
+  }
+  function scriviLuogo(n) {
+    if (n === luogo) return; luogo = n; const a = $('ozLuo'); a.querySelectorAll('.us').forEach(x => x.remove()); a.querySelectorAll('span').forEach(x => { x.className = 'us'; setTimeout(() => x.remove(), 1300); });
+    if (!n) return; const x = document.createElement('span'); x.className = 'en'; x.textContent = n; a.append(x); x.style.setProperty('--k', Math.min(1, 100 / (x.offsetWidth || 100)).toFixed(3));
+  }
+  function scenaViva() {
+    if (!dentroOriz) { if (!vs.paused) vs.pause(); return; }
+    const vv = root.querySelector('.sfondoV'); root.querySelectorAll('video.sfondoV').forEach(x => { if (!x.paused) x.pause(); });
+    const v = getEffectiveSpeedKmh(), va = tel.classList.contains('guida') && !root.classList.contains('mappa') && !document.hidden && v > 2;
+    if (!va) { if (!vs.paused) vs.pause(); } else { vs.playbackRate = Math.max(.35, Math.min(4, v / 60)); if (vs.paused) vs.play().catch(() => {}); }   // piu' vai forte, piu' la strada corre: nessun tetto a 105
+    const km = activeTripDistKm || 0, ck = window.pvCostoKm ? window.pvCostoKm() : null; $('ozDk').textContent = km.toFixed(km < 99.95 ? 1 : 0).replace('.', ',');
+    const m = Math.floor(tripMotoSec / 60); $('ozDt').textContent = m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + m % 60 + ' min'; $('ozDm').textContent = tripMotoSec > 60 ? Math.round(tripKmhSec / tripMotoSec) + ' km/h' : '—';
+    scriviEuro(ck == null ? null : km * ck); scriviLuogo(window.PV_ESEMPIO ? 'Ostia' : window.pvLuogo || '');
+  }
+  setInterval(scenaViva, 500);
+  $('ozCar').onclick = () => { let c = ''; try { c = localStorage.getItem('pv_costo100') || ''; } catch (e) {}
+    openHudModal('Costo medio', 'Serve per il carburante scritto sulla strada', `<div class="space-y-3"><div><label for="ozC1" class="block text-xs text-slate-300 mb-1">Euro ogni 100 km</label><input id="ozC1" type="number" step="0.01" inputmode="none" value="${c}" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-teal-400/50 text-white" style="font-size:24px;height:56px"></div><p style="font-size:15px;color:#cbd5e1;line-height:1.35">Lo trovi sul Pixel alla voce COSTO REALE. Se su questo display registri i rifornimenti, quando bastano vale il conto vero.</p><button type="button" id="ozC2" class="py-3" style="width:100%;border-radius:14px;background:#0f766e;color:#fff;font-weight:700;font-size:18px">Salva</button></div>`);
+    const i = $('ozC1'); i.focus({ preventScroll: true }); tastierino(i);
+    $('ozC2').onclick = () => { const x = parseFloat(String(i.value).replace(',', '.')); if (!(x > 0 && x < 100)) { showHudToast('Scrivi un valore tra 1 e 99 euro'); return; } try { localStorage.setItem('pv_costo100', String(x)); } catch (e) {} closeHudSheet(); showHudToast('Costo medio salvato ✓'); scenaViva(); }; };
   const sposta = (n, dove, prima) => { const c = document.createComment('oz'); n.before(c); posti.push([n, c]); dove.insertBefore(n, prima || null); };
   let dentroOriz = false;
   function entra() {
     if (dentroOriz) return; dentroOriz = true; const primo = dentro.firstElementChild; dentro.insertBefore(scena, primo);
     [...dentro.children].filter(n => n.matches('video.sfondoV,.orizz,#suolo,#asfalto,.bordi,.asfalto3d')).forEach(n => sposta(n, scena));
-    if (dock) sposta(dock, scala); H.classList.add('oriz'); vai();
+    if (dock) sposta(dock, scala); H.classList.add('oriz'); try { window.pvDisponi(true); } catch (e) {} vai(); setTimeout(() => { forma = ''; luogo = null; $('ozLuo').textContent = ''; scenaViva(); }, 60);
   }
   function esci() {
     if (!dentroOriz) return; dentroOriz = false; H.classList.remove('oriz'); voce.classList.remove('su');
-    while (posti.length) { const [n, c] = posti.pop(); c.replaceWith(n); } scena.remove(); scala.removeAttribute('style'); tastierino(null); vai();
+    while (posti.length) { const [n, c] = posti.pop(); c.replaceWith(n); } scena.remove(); try { window.pvDisponi(false); } catch (e) {} scala.removeAttribute('style'); tastierino(null); vai();
   }
-  const vai = () => { setTimeout(() => { try { window.hudMapPadding && window.hudMapPadding(); } catch (e) {} }, 120); const v = root.querySelector('video.sfondoV'); if (v && !document.hidden) v.play().catch(() => {}); setTimeout(() => { try { pvDockMisure(); pvPosa(PVD.XC, false); } catch (e) {} }, 30); };
+  const vai = () => { setTimeout(() => { try { window.hudMapPadding && window.hudMapPadding(); } catch (e) {} }, 120); const v = root.querySelector('video.sfondoV'); if (v && !document.hidden && !dentroOriz) v.play().catch(() => {}); setTimeout(() => { try { pvDockMisure(); pvPosa(PVD.XC, false); } catch (e) {} }, 30); };
   const scrive = () => { const a = document.activeElement; return !!a && /^(INPUT|TEXTAREA)$/.test(a.tagName); };
   let ultW = 0;
   window.ozAdatta = (W, Ht) => {
@@ -9772,6 +9844,7 @@ html.oriz #pv24.mappa .ombra{display:none}
     const s = Math.min(Ht / 720, W / 960), lw = W / s, lh = Ht / s, S = (k, v) => H.style.setProperty(k, v);
     const dw = lw - 36, dh = lh - 190, q = Math.max(dh / 312, (dw - 636) / 388);
     S('--lw', lw.toFixed(1)); S('--lh', lh.toFixed(1)); S('--oz', s.toFixed(4)); S('--q', q.toFixed(4)); S('--qx', (dw - 388 * q).toFixed(1)); S('--qy', (dh - 634 * q).toFixed(1));
+    const nx0 = 470, nq = Math.max(dh / 560, (dw - nx0) / 1240), nx = Math.max(nx0, dw - 1240 * nq); S('--nq', nq.toFixed(4)); S('--nx', nx.toFixed(1)); S('--ny', (dh - 600 * nq).toFixed(1)); S('--nm', Math.max(0, (748 - nx) / nq).toFixed(1));
     altezza(); scala.style.transform = `translate(-50%,-50%) scale(${s})`; return true;
   };
   function altezza() { const v = window.visualViewport, h = Math.min(innerHeight, v ? v.height : innerHeight), s = parseFloat(H.style.getPropertyValue('--oz')) || 1; H.style.setProperty('--oh', ((h - 20) / (s * 1.5)).toFixed(1)); const b = $('hudModalBackdrop'); if (b) b.style.height = H.classList.contains('oriz') && h < innerHeight - 60 ? h + 'px' : ''; }
@@ -9817,7 +9890,7 @@ html.oriz #pv24.mappa .ombra{display:none}
 
   // --- valori vivi
   const copia = () => { if (!dentroOriz) return; const o = new Date(), a = $('km'), b = $('eur'); $('ozOra').textContent = String(o.getHours()).padStart(2, '0') + ':' + String(o.getMinutes()).padStart(2, '0');
-    if (a) $('ozKm').textContent = a.textContent; if (b) $('ozEur').textContent = b.textContent === '—' ? '—' : b.textContent + ' €'; segnaMappa();
+    segnaMappa();
     const g = window.pvGpsStato(), G = $('ozGps'); G.dataset.k = g.k; G.querySelector('b').textContent = g.t; };
   setInterval(copia, 1000); dispatchEvent(new Event('resize')); copia();
 })();
