@@ -14,7 +14,7 @@ if (/[?&]esempio\b/.test(location.search)) (() => {
   const P = Storage.prototype;
   P.getItem = k => M.has(String(k)) ? M.get(String(k)) : null; P.setItem = (k, v) => { M.set(String(k), String(v)); }; P.removeItem = k => { M.delete(String(k)); }; P.clear = () => M.clear(); P.key = i => [...M.keys()][i] ?? null;
   const ap = IDBFactory.prototype.open; IDBFactory.prototype.open = function (n, v) { return v === undefined ? ap.call(this, 'esempio_' + n) : ap.call(this, 'esempio_' + n, v); };
-  addEventListener('DOMContentLoaded', () => { const e = document.createElement('div'); e.textContent = 'ESEMPIO · dati inventati · 2.9.3'; e.style.cssText = "position:fixed;left:50%;bottom:1px;transform:translateX(-50%);z-index:99999;white-space:nowrap;pointer-events:none;background:#fbbf24;color:#111827;font:700 11px/16px 'Chakra Petch',sans-serif;padding:0 10px;border-radius:7px 7px 0 0"; document.body.appendChild(e); });
+  addEventListener('DOMContentLoaded', () => { const e = document.createElement('div'); e.textContent = 'ESEMPIO · dati inventati · 2.9.5'; e.style.cssText = "position:fixed;left:50%;bottom:1px;transform:translateX(-50%);z-index:99999;white-space:nowrap;pointer-events:none;background:#fbbf24;color:#111827;font:700 11px/16px 'Chakra Petch',sans-serif;padding:0 10px;border-radius:7px 7px 0 0"; document.body.appendChild(e); });
 })();
 </script>
 
@@ -2148,8 +2148,7 @@ html.oriz #pv24.mappa #ozStr{opacity:0}html.oriz.chiaro #pv24 .sosta #ozStr{opac
 #ozEu i{font-style:normal;display:block;height:1em;overflow:hidden}#ozEu i b{display:block;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}#ozEu i b span{display:block;height:1em}
 #ozEu.lam{animation:ozlam .9s ease-out}@keyframes ozlam{0%{color:#fff;filter:brightness(1.7)}100%{filter:none}}
 #ozMon{position:absolute;left:50%;top:-4px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c9,#fbbf24 45%,#b45309);color:#7c3a00;font:700 13px/20px 'Chakra Petch';opacity:0}#ozMon.su{animation:ozmon 1.3s ease-out}@keyframes ozmon{0%{opacity:0;transform:translateY(24px) rotateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-34px) rotateY(540deg)}}
-#ozLuo{position:absolute;left:386px;top:428px;width:124px;height:60px;color:#ffeccb;text-shadow:0 1px 3px rgba(0,0,0,.6)}#ozLuo span{position:absolute;left:50%;top:0;white-space:nowrap;font:700 30px/.92 'Chakra Petch';transform-origin:50% 0;transform:translateX(-50%) scale(var(--k),1.75)}
-#ozLuo .en{animation:ozen 1.6s cubic-bezier(.3,0,.4,1)}#ozLuo .us{animation:ozus 1.3s ease-in forwards}@keyframes ozen{from{opacity:0;transform:translate(16px,-150px) scale(.2,.25)}}@keyframes ozus{to{opacity:0;transform:translate(-110%,120px) scale(1.5,2.6)}}
+#ozLuo{position:absolute;inset:0;color:#ffeccb;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}#ozLuo span{position:absolute;left:0;top:0;white-space:nowrap;font:700 30px/.92 'Chakra Petch';will-change:transform,opacity;opacity:0}
 #ozDati{display:none}html.oriz #ozDati{display:block;position:absolute;left:614px;top:26px;width:170px;color:#fff;line-height:1;transition:opacity .5s}html.oriz.chiaro #ozDati{color:#0b2239}
 html.oriz #pv24 .sosta #ozDati,html.oriz #pv24.mappa #ozDati{opacity:0;pointer-events:none}
 #ozDati small{display:block;font:700 18px/1 'Chakra Petch';color:#b9cbdc;margin-bottom:6px}html.oriz.chiaro #ozDati small{color:#33506b}
@@ -2174,7 +2173,24 @@ html.oriz #pv24 .ozLuce{height:56px;flex:none;align-items:center;justify-content
 html.oriz #pv24 .sosta #ozCur,html.oriz #pv24.mappa #ozCur{opacity:0}html.oriz #pv24 .sosta #ozPo,html.oriz #pv24.mappa #ozPo{pointer-events:none}
 #ozCur text{font-family:'Chakra Petch';font-weight:700}#ozPo{pointer-events:auto;cursor:pointer;transition:transform 1s linear}#ozBa{animation:ozba 1.8s ease-out infinite}@keyframes ozba{from{transform:scale(1);opacity:.9}to{transform:scale(1.5);opacity:0}}
 html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bottom:15px;font-size:28px}#ozDati.meta b.g{font-size:58px}#ozDati.meta b.t{font-size:24px;white-space:normal;line-height:1.1}
-@media (prefers-reduced-motion:reduce){#ozBa,#ozEu,#ozMon,#ozLuo span{animation:none!important}#ozEu i b{transition:none}}
+#ozTar{position:absolute;left:calc(100% + 16px);bottom:0;width:336px;height:68px;transform:scale(1.206);transform-origin:0 100%;perspective:700px;pointer-events:none}
+#ozTar .pl{position:absolute;inset:0;animation:oztrul .8s cubic-bezier(.25,1.35,.5,1) both;transform-origin:50% 50% -34px}@keyframes oztrul{from{transform:rotateX(-92deg);opacity:.2}}#ozTar.via .pl{animation:oztusc .55s ease-in both}@keyframes oztusc{to{transform:rotateX(92deg);opacity:0}}
+#ozTar .bo{position:absolute;inset:0;background:linear-gradient(100deg,#f7dcc0,#a8704a 22%,#fff3e2 45%,#8a5a3d 68%,#edc8a6);clip-path:var(--cl)}#ozTar .fo{position:absolute;inset:2.5px;background:radial-gradient(120% 160% at 12% 0,#1d5878 0,#0c2c45 45%,#071a2b 100%);clip-path:var(--cl)}#ozTar{--cl:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+#ozTar .lu{position:absolute;inset:2px;overflow:hidden;clip-path:var(--cl)}#ozTar .lu::after{content:'';position:absolute;top:-20px;bottom:-20px;width:60px;left:-90px;background:linear-gradient(90deg,transparent,rgba(255,244,226,.6),transparent);transform:skewX(-22deg);animation:oztlam2 1.1s .75s ease-in-out 2 both}@keyframes oztlam2{to{left:400px}}
+#ozTar .fi{position:absolute;left:82px;right:16px;bottom:5px;height:3px;background:var(--c);box-shadow:0 0 9px var(--c);transform-origin:0 0;animation:oztfil .9s .6s both}@keyframes oztfil{from{transform:scaleX(0)}}
+#ozTar>.pl>svg{position:absolute;left:7px;top:-5px;width:72px;height:74px;overflow:visible;filter:drop-shadow(0 4px 4px rgba(0,0,0,.6))}
+#ozTar .te{position:absolute;left:82px;top:8px;height:29px;white-space:nowrap;transform-origin:0 50%;filter:drop-shadow(0 1.5px 0 #2b160c) drop-shadow(0 3px 3px rgba(0,0,0,.55))}#ozTar .te b{display:inline-block;font:700 28px/29px "Chakra Petch";letter-spacing:.07em;color:transparent;background:linear-gradient(176deg,#fffaf2 8%,#f4d3b3 34%,#c08a63 50%,#f9e6d2 58%,#d3a37e 78%,#fff0de 96%);-webkit-background-clip:text;background-clip:text;animation:oztgir .55s var(--d) cubic-bezier(.3,1.5,.5,1) both}@keyframes oztgir{from{transform:rotateX(-100deg) translateY(12px);opacity:0}}
+#ozTar span em{font-style:normal;font-weight:700;font-size:21px;color:#ffc45c}#ozTar span{position:absolute;left:83px;top:38px;font:600 17.5px/1 "Chakra Petch";color:#eaf4fb;white-space:nowrap;animation:oztsal2 .5s .8s both}@keyframes oztsal2{from{opacity:0;transform:translateX(18px)}}
+#ozTar .liv{animation:oztliv 2.4s .7s ease-in-out both}@keyframes oztliv{from{transform:translateY(-46px)}}#ozTar .ond{animation:oztond 1.1s linear infinite}@keyframes oztond{to{transform:translateX(-24px)}}
+#ozTar .fum{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:14 40;animation:oztfum 1.7s linear infinite}@keyframes oztfum{from{stroke-dashoffset:20;opacity:.95}to{stroke-dashoffset:-30;opacity:0}}
+#ozTar .ro{transform-box:fill-box;transform-origin:center;animation:oztro 4s linear infinite}#ozTar .ro.i{animation-direction:reverse}#ozTar .ro.ve{animation-duration:1.5s}@keyframes oztro{to{transform:rotate(360deg)}}
+#ozTar .fog{transform-box:fill-box;transform-origin:50% 0;animation:oztfog .62s var(--d) ease-in both}@keyframes oztfog{to{transform:perspective(200px) rotateX(-100deg);opacity:0}}
+#ozTar .chi{animation:oztchi .9s calc(.5s + var(--d)) 4 both}@keyframes oztchi{0%,100%{opacity:.15}35%{opacity:1}}
+#ozTar .ms{animation:oztms .9s .5s cubic-bezier(.3,1.5,.5,1) both}#ozTar .md{animation:oztmd .9s .5s cubic-bezier(.3,1.5,.5,1) both}@keyframes oztms{from{transform:translateX(-26px);opacity:0}}@keyframes oztmd{from{transform:translateX(26px);opacity:0}}#ozTar .spu{stroke-dasharray:60;animation:oztspu .7s 1.4s both}@keyframes oztspu{from{stroke-dashoffset:60}}
+#pvD .h3{display:none}#pvD.tre .hv,#pvD.tre .hs{display:none}#pvD.tre .hubD{justify-content:flex-start;top:222px;height:20px}#pvD.tre .hubV{justify-content:flex-start;top:228px}#pvD.tre .h3{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;position:absolute;left:32px;width:222px;top:243px;color:#fff;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.8)}#pvD .h3 b{display:block;font:700 24px/1 'Chakra Petch'}#pvD .h3 small{display:block;margin-top:2px;font:700 11.5px/1 'Chakra Petch';color:#a7f3d0}
+html:not(.oriz) #ozTar{display:none}
+@media (prefers-reduced-motion:reduce){#ozTar *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#ozBa,#ozEu,#ozMon{animation:none!important}#ozEu i b{transition:none}}
 </style>
 </head>
 <body>
@@ -2979,7 +2995,7 @@ html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bot
       return `${y}-${m}-${day}`;
     }
 
-    const HUD_APP_VERSION = '2.9.3';
+    const HUD_APP_VERSION = '2.9.5';
 
     // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
     let hudGpsKmSince = 0;
@@ -3866,6 +3882,16 @@ html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bot
       return { kmPerLiter: T.l > 0 ? T.km / T.l : null, measuredKm: T.km, ecoOnKmL: on.l > 0 ? on.km / on.l : null, ecoOffKmL: off.l > 0 ? off.km / off.l : null, tratti };
     }
 
+    // Le tre medie, tra il primo e l'ultimo pieno di GPL (fuori i tratti dubbi o con rifornimenti saltati).
+    // GPL: misurata. Mista: tutti i km diviso tutti i litri. Benzina: i km che il GPL non spiega, diviso i litri di benzina segnati; e' una stima,
+    // perche' la benzina ancora nel serbatoio conta come consumata
+    function pvTreMedie(f, s) {
+      let km = 0, g = 0, b = 0, kb = 0; const resa = f.kmPerLiter;
+      f.tratti.forEach(t => { if (t.stato !== 'ok' && t.stato !== 'benzina') return; km += t.km; g += t.litri; b += s.filter(r => r.type !== 'GPL' && r.odo > t.da && r.odo <= t.a).reduce((x, r) => x + (Number(r.liters) || 0), 0); if (t.stato === 'benzina' && resa) kb += Math.max(0, t.km - t.litri * resa); });
+      const n = (x, c) => x == null ? '—' : (c ? '~' : '') + x.toFixed(1).replace('.', ',');
+      return [['GPL', n(resa)], ['BENZINA', n(resa && b > 0 && kb >= 100 ? kb / b : null, true)], ['MISTA', n(km > 0 ? km / (g + b) : null)]];
+    }
+
     // sotto questa distanza tra il primo e l'ultimo rifornimento il costo al km non e' attendibile
     const PV_COSTO_KM_MIN = 300;
     function recalculateHudHubSlides() {
@@ -3883,6 +3909,7 @@ html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bot
       }
 
       hudHubSlides = [
+        { title: 'KM CON UN LITRO', value: '', sub: '', color: 'text-teal-300', tre: pvTreMedie(f2f, sorted) },
         {
           title: 'COSTO REALE',
           value: realCost100 != null ? `${realCost100.toFixed(2).replace('.', ',')} €` : '—',
@@ -3897,8 +3924,6 @@ html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bot
             : (f2f.tratti.some(t => t.stato === 'dubbio') ? 'Un tratto da chiarire: Storico' : 'Servono 2 pieni GPL'),
           color: 'text-teal-300'
         },
-        (() => { const P = sorted.filter(r => Number(r.odo) > 0), dopo = P.slice(1), l = t => dopo.filter(r => (r.type === 'GPL') === t).reduce((a, r) => a + (Number(r.liters) || 0), 0), g = l(true), b = l(false), km = P.length > 1 ? P[P.length - 1].odo - P[0].odo : 0, ok = km >= PV_COSTO_KM_MIN && g + b > 0 && !f2f.tratti.some(t => t.stato === 'dubbio');
-          return { title: 'MEDIA KM/L', value: ok ? `${(km / (g + b)).toFixed(1).replace('.', ',')}` : '—', sub: ok ? `GPL ${Math.round(g)} L · benzina ${Math.round(b)} L` : `Servono ${PV_COSTO_KM_MIN} km tra i rifornimenti`, color: 'text-teal-300' }; })(),
         {
           title: 'AUTONOMIA GPL',
           value: gplAutonomy != null ? `~${gplAutonomy} km` : '—',
@@ -3922,6 +3947,7 @@ html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bot
       const s = document.getElementById('hubSlideSub');
       const dots = document.getElementById('hubSlideDots');
       if (t) t.textContent = slide.title;
+      window.pvSchedaTre = slide.tre || null;
       if (v) {
         v.textContent = slide.value;
         v.className = `font-hud font-black text-[22px] leading-tight mt-0.5 ${slide.color}`;
@@ -5851,6 +5877,39 @@ html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bot
       return saveHudPersistentState() !== false;
     }
     let pvCopiaLetta = null;
+    const pvB64 = { su: o => { let b = ''; new TextEncoder().encode(JSON.stringify(o)).forEach(x => { b += String.fromCharCode(x); }); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }, giu: t => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))) };
+    function pvPacco() {
+      const ut = /bollo|assicur|\brca\b|polizz|revision/i;   // delle scadenze passano solo nome e data
+      return { v: 1, r: HUD_REFUELS.slice(0, 60).map(r => [r.id, r.type === 'GPL' ? 1 : 0, r.date, r.eur, r.ppl, r.liters, r.odo, r.fullTank === false ? 0 : 1, r.ecoMode ? 1 : 0, r.tratto || '']), s: hudServices.filter(x => !x.done).map(x => ({ id: x.id, title: x.title, dueKm: x.dueKm, intervalKm: x.intervalKm, intervalMonths: x.intervalMonths, fromDate: x.fromDate })),
+        c: hudContracts.filter(x => x.expiry && ut.test(x.title || '')).map(x => [x.id, x.title, x.expiry]), m: pvMesi.chiusi, n: gplNetTankLiters };
+    }
+    async function pvPassaDati() {
+      if (!HUD_REFUELS.length) { showHudToast('Qui non c’è ancora nessun rifornimento da passare'); return; }
+      const url = location.origin + location.pathname.replace(/[^/]*$/, '') + 'anteprima29.html#dati=' + pvB64.su(pvPacco());
+      try { if (navigator.share) { await navigator.share({ title: 'PienoVero, dati per il display', url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+      try { await navigator.clipboard.writeText(url); showHudToast('Collegamento copiato: aprilo sull’altro dispositivo'); } catch (e) { showHudToast('Non riesco a condividere da qui'); }
+    }
+    function pvRiceviDati() {
+      const t = (location.hash.match(/^#dati=([\w-]+)$/) || [])[1]; if (!t) return; history.replaceState(null, '', location.pathname + location.search);
+      let p; try { p = pvB64.giu(t); } catch (e) { p = null; } if (!p || p.v !== 1 || !Array.isArray(p.r)) { showHudToast('Il collegamento è incompleto: rimandalo dal Pixel'); return; }
+      const testo = x => String(x == null ? '' : x).replace(/[<>&"'`]/g, ' ').slice(0, 80), cod = x => /^[\w.-]{1,60}$/.test(String(x)) ? x : null, data = x => /^\d{4}-\d\d-\d\d$/.test(x || '') ? x : '', num = x => Number.isFinite(Number(x)) ? Number(x) : 0;
+      const rif = p.r.slice(0, 200).map((a, i) => Array.isArray(a) && cod(a[0]) != null ? pvPulisciRif({ id: a[0], type: a[1] ? 'GPL' : 'Benzina', date: a[2], eur: a[3], ppl: a[4], liters: a[5], odo: a[6], fullTank: !!a[7], ecoMode: !!a[8], tratto: a[9] }, i) : null).filter(Boolean);
+      const ser = (Array.isArray(p.s) ? p.s : []).slice(0, 30).filter(x => x && cod(x.id) != null).map(x => ({ id: x.id, title: testo(x.title), dueKm: num(x.dueKm), intervalKm: num(x.intervalKm), intervalMonths: num(x.intervalMonths), fromDate: data(x.fromDate), done: false }));
+      const con = (Array.isArray(p.c) ? p.c : []).slice(0, 30).filter(a => Array.isArray(a) && cod(a[0]) != null && data(a[2])).map(a => ({ id: a[0], title: testo(a[1]), expiry: a[2], status: 'Attiva' }));
+      const mesi = pvMesiPulisci({ chiusi: (Array.isArray(p.m) ? p.m : []).slice(0, 60).map(m => m && ({ da: m.da, a: m.a, kmIni: num(m.kmIni), kmFin: num(m.kmFin), carta: num(m.carta), contanti: num(m.contanti), eur: num(m.eur), rif: num(m.rif), rifEur: num(m.rifEur), escl: num(m.escl) })) }).chiusi;
+      if (!rif.length) { showHudToast('Nel collegamento non ci sono rifornimenti leggibili'); return; }
+      const nuovi = rif.filter(r => !HUD_REFUELS.some(x => String(x.id) === String(r.id))).length, uno = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+      openHudModal('Dati in arrivo', 'Dall’altro dispositivo', `<div class="space-y-3"><p style="font-size:19px;line-height:1.4;color:#e2e8f0">${uno(nuovi, 'rifornimento nuovo', 'rifornimenti nuovi')}, ${uno(rif.length - nuovi, 'già presente', 'già presenti')}.<br>${uno(ser.length, 'tagliando', 'tagliandi')} e ${uno(con.length, 'scadenza', 'scadenze')}.</p><p style="font-size:16px;line-height:1.35;color:#cbd5e1">Si aggiungono a quelli che hai qui: niente viene cancellato.</p><button type="button" id="pvRi1" class="pv-btn-ciano" style="width:100%;padding:18px;border-radius:14px;font-weight:700;font-size:20px">Aggiungi</button><button type="button" id="pvRi2" class="pv-btn-vetro" style="width:100%;padding:16px;border-radius:14px;font-weight:700;font-size:18px">Annulla</button></div>`);
+      document.getElementById('pvRi2').onclick = () => closeHudSheet();
+      document.getElementById('pvRi1').onclick = () => {
+        const unisci = (A, B) => { B.forEach(b => { const k = A.findIndex(a => String(a.id) === String(b.id)); if (k < 0) A.push(b); else { const t = A[k].tratto; A[k] = Object.assign({}, A[k], b); if (t && !b.tratto && 'odo' in b) delete A[k].tratto; } }); };
+        unisci(HUD_REFUELS, rif); unisci(hudServices, ser); unisci(hudContracts, con); pvOrdinaRif();
+        if (mesi.length) { const chiave = new Set(mesi.map(m => m.da)); pvMesi = Object.assign(pvMesiPulisci({ chiusi: pvMesi.chiusi.filter(m => !chiave.has(m.da)).concat(mesi) }), { copia: pvMesi.copia, rimanda: pvMesi.rimanda }); pvMesiSalva(); }
+        if (num(p.n) > 10 && num(p.n) < 120) gplNetTankLiters = num(p.n);
+        hudHubIdx = 0; syncAllHudBadgesFromState(); const ok = saveHudPersistentState() !== false; closeHudSheet(); showHudToast(ok ? 'Dati aggiunti ✓' : 'Memoria piena: dati non salvati');
+      };
+    }
+    window.addEventListener('load', () => setTimeout(pvRiceviDati, 1500)); window.addEventListener('hashchange', pvRiceviDati);
     function pvChiediRipristino(data, scartati) {
       pvCopiaLetta = data;
       const n = data.refuels.length, ora = HUD_REFUELS.length, mesi = data.mesi ? pvMesiPulisci(data.mesi).chiusi : null, kmC = Math.max(0, ...data.refuels.map(r => r.odo), ...(mesi || []).map(m => m.kmFin)), kmO = getLatestOdometerKm();
@@ -6060,6 +6119,7 @@ html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bot
             <span class="font-hud font-bold text-teal-300">${HUD_APP_VERSION}</span>
           </div>
           <button type="button" onclick="pvToggleSuoni(this)" class="w-full py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-slate-100 font-bold">Suoni: ${pvSuoni ? 'attivi' : 'spenti'}</button>
+          <button type="button" onclick="pvPassaDati()" class="w-full py-2.5 rounded-xl bg-teal-700 border border-teal-300/50 text-white font-bold">Passa i dati all’altro dispositivo</button>
           <button type="button" onclick="apriGuidaRapida()" class="w-full py-2.5 rounded-xl bg-slate-800 border border-teal-400/40 text-teal-200 font-bold">
             Guida rapida e domande frequenti
           </button>
@@ -6593,7 +6653,9 @@ html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bot
           if (!debole || kmLenti > 0 || !lastValidGpsCoords) lastValidGpsCoords = { lat: latitude, lon: longitude, ts: nowTs };
 
           let rawKmh = (speed != null && speed >= 0) ? (speed * 3.6) : (derivedKmh || 0);
-          if (rawKmh < 3 && (debole || speed != null)) rawKmh = pvVelLenta();   // certi ricevitori dicono sempre zero
+          if (speed > .8) pvGps.parla = true;
+          // certi ricevitori dicono sempre zero: solo per loro vale la stima. Se invece la velocita' la sa dare, il suo zero e' una sosta vera
+          if (rawKmh < 3 && (debole || speed != null) && !(pvGps.parla && speed != null)) rawKmh = pvVelLenta();
           if (rawKmh < 3) rawKmh = 0;
 
           gpsKmh = Math.round(rawKmh); gpsKmhTs = Date.now();
@@ -7895,6 +7957,9 @@ html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bot
     const t = $('hubSlideTitle'), v = $('hubSlideValue'), s = $('hubSlideSub'), d = $('hubSlideDots');
     D.querySelector('.ht').textContent = t ? t.textContent.trim() : '';
     D.querySelector('.hs').textContent = s ? s.textContent.trim() : '';
+    const tre = window.pvSchedaTre, hub = D; let q = D.querySelector('.h3');
+    if (!q) { q = document.createElement('div'); q.className = 'h3'; hub.append(q); } hub.classList.toggle('tre', !!tre);
+    const h3 = tre ? tre.map(x => `<span><b>${x[1]}</b><small>${x[0]}</small></span>`).join('') : ''; if (q.dataset.h !== h3) { q.dataset.h = h3; q.innerHTML = h3; }
     const val = v ? v.textContent.trim() : '', hv = D.querySelector('.hv');
     if (val !== ultV) { ultV = val; hv.textContent = val; let k = 34; hv.style.fontSize = k + 'px'; while (k > 15 && hv.scrollWidth > hv.clientWidth) hv.style.fontSize = (--k) + 'px'; }
     if (d) D.querySelector('.hd').innerHTML = [...d.children].map(c => `<i class="${/cyan/.test(c.className) ? 'on' : ''}"></i>`).join('');
@@ -9815,16 +9880,31 @@ html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bot
   const scena = document.createElement('div'); scena.className = 'ozScena'; const posti = [];
   dentro.insertAdjacentHTML('beforeend', '<div id="ozStr"><video src="./media/strada_oriz.mp4" muted loop playsinline preload="none" poster="./media/strada_oriz.jpg"></video><div id="ozLuo"></div><div id="ozCar" role="button" aria-label="Carburante speso nel viaggio"><small>carburante</small><div id="ozEu"></div><div id="ozMon">€</div></div></div><div id="ozDati"><small>Km viaggio</small><b class="g" id="ozDk">0,0</b><small>Tempo</small><b id="ozDt">0 min</b><small>Media</small><b id="ozDm">—</b></div>');
   const vs = $('ozStr').querySelector('video');
-  let forma = '', dieci = -1, luogo = null;
+  let forma = '', dieci = -1;
   function scriviEuro(x) {
     const t = x == null ? 'imposta' : x.toFixed(2).replace('.', ',') + ' €', f = t.replace(/\d/g, '0'), e = $('ozEu');
     if (f !== forma) { forma = f; e.innerHTML = [...t].map(c => /\d/.test(c) ? '<i><b>' + [...'0123456789'].map(n => `<span>${n}</span>`).join('') + '</b></i>' : `<span>${c === ' ' ? '&thinsp;' : c}</span>`).join(''); e.style.setProperty('--k', Math.min(1, 76 / (e.offsetWidth || 76)).toFixed(3)); }
     if (x == null) return; const D = [...t].filter(c => /\d/.test(c)); e.querySelectorAll('i b').forEach((b, i) => { b.style.transform = `translateY(-${D[i]}em)`; });
     const d = Math.floor(x * 10 + 1e-6); if (dieci >= 0 && d > dieci) [['ozEu', 'lam'], ['ozMon', 'su']].forEach(([q, c]) => { const n = $(q); n.classList.remove(c); void n.offsetWidth; n.classList.add(c); }); dieci = d;
   }
-  function scriviLuogo(n) {
-    if (n === luogo) return; luogo = n; const a = $('ozLuo'); a.querySelectorAll('.us').forEach(x => x.remove()); a.querySelectorAll('span').forEach(x => { x.className = 'us'; setTimeout(() => x.remove(), 1300); });
-    if (!n) return; const x = document.createElement('span'); x.className = 'en'; x.textContent = n; a.append(x); x.style.setProperty('--k', Math.min(1, 100 / (x.offsetWidth || 100)).toFixed(3));
+  // la localita' nasce all'orizzonte, scende nella corsia sinistra e sfuma in basso; poi ricomincia. Da fermi si ferma, leggibile
+  const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches; let corsa = [];
+  function lancia(n) {
+    const x = document.createElement('span'); x.textContent = n; $('ozLuo').append(x);
+    const k = Math.min(1, 100 / (x.offsetWidth || 100)), P = (y, o, q) => { const w = (108 + (y - 400) * .4) / 110, cx = 455 - (y - 400) * .13; return { offset: q, opacity: o, transform: `translate(${cx.toFixed(1)}px,${y}px) translate(-50%,-50%) scale(${(k * w).toFixed(3)},${(1.75 * w).toFixed(3)})` }; };
+    const a = x.animate([P(318, 0, 0), P(338, 1, .14), P(385, 1, .4), P(440, 1, .62), P(500, 1, .8), P(566, 0, 1)], { duration: 7000, fill: 'both' });
+    const c = { x, a, n }; corsa.push(c); a.onfinish = () => { x.remove(); corsa = corsa.filter(z => z !== c); }; return c;
+  }
+  function scriviLuogo(n, v, va) {
+    const quanto = c => (Number(c.a.currentTime) || 0) / 7000, ult = corsa[corsa.length - 1];
+    if (!n) { corsa.forEach(c => { c.a.cancel(); c.x.remove(); }); corsa = []; return; }
+    if (!va || calmo) {
+      if (corsa.length > 1) corsa.splice(0, corsa.length - 1).forEach(c => { c.a.cancel(); c.x.remove(); });
+      let c = corsa[0]; if (c && c.n !== n) { c.a.cancel(); c.x.remove(); corsa = []; c = null; }
+      if (!c) c = lancia(n); c.a.pause(); const q = quanto(c); if (q < .3 || q > .8) c.a.currentTime = 7000 * .55; return;
+    }
+    if (!ult || quanto(ult) > .82) lancia(n);
+    const passo = Math.max(.65, Math.min(1.5, v / 60)); corsa.forEach(c => { if (c.a.playState === 'paused') c.a.play(); c.a.playbackRate = passo; });
   }
   // --- viaggio con destinazione: quanto manca, quanto e' fatto, arrivo previsto
   dentro.insertAdjacentHTML('beforeend', `<svg id="ozCur" width="1000" height="600" role="img" aria-label="Avanzamento del viaggio"><defs><clipPath id="ozCf"><rect id="ozRf" x="0" width="1200" height="700"/></clipPath>
@@ -9870,7 +9950,7 @@ html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bot
     if (rim == null) { if (v.rim != null) { v.prova = Date.now(); return; } rim = haversineKm(g.lat, g.lon, v.lat, v.lon) * 1.35; sec = rim / 50 * 3600; }
     v.rim = rim; v.sec = sec; v.al = km; v.ts = Date.now(); v.st = 'ok'; tieni();
   }
-  function viaggio(km) {
+  function viaggio(km, ck) {
     const r = activeRoute, ora = Date.now(), buona = r && r.to && r.ts;
     if (V && V.st !== 'arrivo' && (!buona || V.k !== r.ts)) { V = null; tieni(); }
     if (V && ora - (V.ult || V.k) > 4 * 36e5) { V = null; tieni(); if (buona) { activeRoute = { from: '', to: '', distKm: null, isAirLine: false }; try { saveHudPersistentState(); } catch (e) {} } }
@@ -9893,7 +9973,7 @@ html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bot
       p = V.st === 'arrivo' ? 1 : Math.min(.99, fatti / Math.max(.01, fatti + manca));
       if (V.st !== 'arrivo' && g && fatti > .5 && (aria < .08 || (aria < .35 && getEffectiveSpeedKmh() < 8))) { V.fermo = V.fermo || ora; if (aria < .08 || ora - V.fermo > 15000) { V.st = 'arrivo'; V.ts = ora; V.f = fatti; V.m = tripMotoSec - V.m0; activeRoute = { from: '', to: '', distKm: null, isAirLine: false }; try { syncAllHudBadgesFromState(); saveHudPersistentState(); } catch (e) {} tieni(); } } else V.fermo = 0;
       const t = V.st === 'arrivo' ? V.m : tripMotoSec - V.m0, mm = Math.floor(Math.max(0, t) / 60), T = mm < 60 ? mm + ' min' : Math.floor(mm / 60) + ' h ' + mm % 60 + ' min';
-      if (V.st === 'arrivo') D = `<b class="t">Arrivato!</b><small>Percorsi</small><b>${num(V.f, 1)} km</b><small>In viaggio</small><b>${T}</b>`;
+      if (V.st === 'arrivo') D = `<b class="t">Arrivato!</b><small>Percorsi</small><b>${num(V.f, 1)} km</b><small>In viaggio</small><b>${T}</b><small>Speso, circa</small><b>${num(V.f * ck, 2)} €</b>`;
       else { const o = new Date(ora + V.sec * 1000 * manca / Math.max(.1, V.rim)); D = `<small>Mancano</small><b class="g">${manca < 10 ? num(manca, 1) : Math.round(manca)}<u>km</u></b><small>Fatti</small><b>${num(fatti, 1)} km</b><small>Arrivo, circa</small><b>${o.getHours()}:${String(o.getMinutes()).padStart(2, '0')}</b><small>${V.stima ? 'Senza rete' : 'Tempo'}</small><b>${V.stima ? 'stima' : T}</b>`; }
     } else D = `<small>${esc(V.nome)}</small><b class="t">${{ nontrovo: 'Non trovo l’indirizzo: aggiungi il comune', nopunto: 'Manca la posizione', permesso: 'Posso cercare l’indirizzo?', rete: 'Manca la rete: riprovo' }[V.st] || (V.lat != null && !g ? 'Aspetto il GPS…' : 'Cerco la strada…')}</b><small>Fatti</small><b>${num(fatti, 1)} km</b>`;
     if ($('ozDati').dataset.h !== D) { $('ozDati').dataset.h = D; $('ozDati').innerHTML = D; }
@@ -9901,11 +9981,62 @@ html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bot
   }
   const esc = t => String(t).replace(/[&<>"]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x])), base = $('ozDati').innerHTML;
   function disegnaCur(p) {
-    const dh = (parseFloat(H.style.getPropertyValue('--lh')) || 720) - 190, A = 62, B = dh - 62, k = B - (B - A) * p, X = LX, piega = a => { const d = Math.abs(a - k); return d > 80 ? 0 : 50 * (.5 + .5 * Math.cos(Math.PI * d / 80)); };
-    let d = ''; for (let y = 8; y <= dh - 6; y += 6) d += (d ? 'L' : 'M') + (X - piega(y)).toFixed(1) + ' ' + y;
+    const dh = (parseFloat(H.style.getPropertyValue('--lh')) || 720) - 190, A = 62, B = dh - 98, k = B - (B - A) * p, X = LX, piega = a => { const d = Math.abs(a - k); return d > 80 ? 0 : 50 * (.5 + .5 * Math.cos(Math.PI * d / 80)); };
+    let d = ''; for (let y = 8; y <= dh - 40; y += 6) d += (d ? 'L' : 'M') + (X - piega(y)).toFixed(1) + ' ' + y;
     $('ozL0').setAttribute('d', d); $('ozL1').setAttribute('d', d); $('ozRf').setAttribute('y', k); $('ozPo').style.transform = `translate(${X - 50}px,${k.toFixed(1)}px)`;
     const ky = k > dh / 2 ? k - 60 : k + 66; let h = ''; for (let i = 0; i <= 40; i++) { const q = i / 40, a = B - (B - A) * q, x = X - 11 - piega(a), l = i % 10 ? 9 : 19; if (Math.abs(a - k) > 46) h += `<path d="M${x - l} ${a}H${x}" stroke="var(${q <= p ? '--tq' : '--tr'})" stroke-width="2.500"/>`; if (!(i % 10) && Math.abs(a - k) > 62 && Math.abs(a - 6 - ky) > 34) h += `<text x="${x - 27}" y="${a + 7}" text-anchor="end" font-size="20" fill="var(${q <= p ? '--tq' : '--su'})">${q * 100}%</text>`; }
     $('ozTa').innerHTML = h + `<text x="${X - 50}" y="${k > dh / 2 ? k - 54 : k + 78}" text-anchor="middle" font-size="33" fill="var(--in)">${Math.round(p * 100)}%</text>`; const lg = $('ozLg'); if (!lg.getAttribute('href')) { const l = root.querySelector('.logoD'); if (l && l.src) lg.setAttribute('href', l.src); }
+  }
+  const TA = (() => {
+  const DEF_='<defs><linearGradient id="ozmt" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset=".3" stop-color="#e9c09b"/><stop offset=".5" stop-color="#8d5b3d"/><stop offset=".62" stop-color="#f7e2cd"/><stop offset="1" stop-color="#a06f4e"/></linearGradient></defs>',M='url(#ozmt)';
+  const ruota=(x,y,r,n,k)=>`<g class="ro ${k}"><g fill="${M}">${Array.from({length:n},(_,i)=>`<rect x="${x-r*.17}" y="${y-r*1.24}" width="${r*.34}" height="${r*.5}" rx="1.5" transform="rotate(${360/n*i} ${x} ${y})"/>`).join('')}<circle cx="${x}" cy="${y}" r="${r}"/></g><circle cx="${x}" cy="${y}" r="${r*.42}" fill="#0b2c45"/></g>`;
+  const cale_=`<path d="M14 26l10-10h46l10 10v60H14z" fill="${M}"/><path d="M19 28l7-7h42l7 7v8H19z" fill="#0c2c45"/><path d="M32 9v16M62 9v16" stroke="${M}" stroke-width="6"/>`+[7,8,9,10].map((n,i)=>`<g ${n>7?`class="fog" style="--d:${.9+(3-i)*.45}s"`:''}><rect x="19" y="39" width="56" height="42" fill="${n>7?'#d9c8b8':'#fff8ee'}"/><text x="47" y="74" text-anchor="middle" font-size="37" font-weight="700" fill="${n>7?'#6b4a36':'#a8431a'}" font-family="Chakra Petch">${n}</text></g>`).join('');
+  const TA_={via:['#5eead4','Buon viaggio','Casa, 28 km',[0,1,2].map(i=>`<path class="chi" style="--d:${i*.18}s" d="M${10+i*25} 20h15l17 27-17 27h-15l17-27z" fill="${M}"/>`).join('')],
+  gpl:['#ffa31a','GPL basso','circa 60 km',`<clipPath id="ozbo"><path d="M22 34l12-13h26l12 13v42l-9 11H31l-9-11z"/></clipPath><path d="M36 21V9h22v12" fill="none" stroke="${M}" stroke-width="7"/><g clip-path="url(#ozbo)"><rect width="94" height="94" fill="#06182a"/><g class="liv"><path class="ond" d="M0 72q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0V160H0z" fill="#ffa31a"/></g></g><path d="M22 34l12-13h26l12 13v42l-9 11H31l-9-11z" fill="none" stroke="${M}" stroke-width="6"/>`],
+  bar:['#5eead4','Un caffè?','due ore di guida',`<path class="fum" d="M30 36q-8-9 0-17t0-17"/><path class="fum" style="animation-delay:.5s" d="M45 36q-8-9 0-17t0-17"/><path class="fum" style="animation-delay:.9s" d="M60 36q-8-9 0-17t0-17"/><path d="M70 50h10l4 5v10l-5 6H67" fill="none" stroke="${M}" stroke-width="6"/><path d="M15 42h58v26L60 85H28L15 68z" fill="${M}"/><path d="M20 42h48l-5 6H25z" fill="#4a2410"/><path d="M8 91h72" stroke="${M}" stroke-width="5"/>`],
+  tag:['#ffa31a','Tagliando','tra 500 km',ruota(36,54,23,10,'')+ruota(74,26,14,8,'i')],
+  bol:['#ffa31a','Bollo','scade tra 7 giorni',cale_],
+  ass:['#ffa31a','Assicurazione','scade tra 15 giorni',`<path class="ms" d="M46 8v78C26 76 12 62 12 42V20z" fill="${M}"/><path class="md" d="M48 8v78c20-10 34-24 34-44V20z" fill="${M}"/><path class="spu" d="M47 25v26M47 62v7" fill="none" stroke="#0b2c45" stroke-width="9"/>`],
+  pne:['#ffa31a','Pneumatici','inversione tra <em>4.200 km</em>',`<g class="ro ve"><circle cx="47" cy="47" r="36" fill="#0a1520" stroke="#26323e" stroke-width="11"/><circle cx="47" cy="47" r="40.5" fill="none" stroke="#8b98a5" stroke-width="4" stroke-dasharray="5 5.6"/><circle cx="47" cy="47" r="27" fill="${M}"/><g fill="#0b2c45">${[0,72,144,216,288].map(a=>`<path d="M42 25h10l-3 14h-4z" transform="rotate(${a} 47 47)"/>`).join('')}<circle cx="47" cy="47" r="5"/></g></g>`],
+  eco:['#4ade80','Guida leggera','0,40 € in meno',`<g class="fgl"><path d="M16 76C10 34 38 10 86 10c1 44-22 74-62 70z" fill="${M}"/><path d="M6 92C20 66 40 46 66 30" fill="none" stroke="#0b2c45" stroke-width="5" stroke-linecap="round"/><path d="M31 61l19 1M42 49l18 0M36 55l-2-19M48 43l-1-17" fill="none" stroke="#0b2c45" stroke-width="3" stroke-linecap="round"/></g>`]};
+    return { def: DEF_, t: TA_ }; })();
+  document.querySelector('.ozTasti').insertAdjacentHTML('beforeend', '<div id="ozTar" aria-live="polite"></div>');
+  let coda = [], attiva = 0, G = { s: 0, moto: 0, ult: 0, gpl: 0, giorno: '', via: 0 }, motoPrima = null, scadFatte = false; const nato = Date.now();
+  try { Object.assign(G, JSON.parse(localStorage.getItem('pv_oriz_avvisi')) || {}); } catch (e) {}
+  const tieniG = () => { try { localStorage.setItem('pv_oriz_avvisi', JSON.stringify(G)); } catch (e) {} };
+  function targa(k, sotto, titolo) {
+    const e = $('ozTar'), [c, t, , sv] = TA.t[k], T = (titolo || t).toUpperCase(); attiva = Date.now() + 8000; e.className = '';
+    e.innerHTML = `<div class="pl" style="--c:${c}"><div class="bo"></div><div class="fo"></div><div class="lu"></div><svg viewBox="0 0 94 94">${TA.def + sv}</svg><div class="te">${[...T].map((l, i) => l === ' ' ? '<b>&nbsp;</b>' : `<b style="--d:${(.35 + i * .045).toFixed(3)}s">${esc(l)}</b>`).join('')}</div><span>${esc(sotto)}</span><i class="fi"></i></div>`;
+    const b = e.querySelector('.te'), z = e.querySelector('span'); b.style.transform = `scaleX(${Math.min(1.12, 240 / (b.offsetWidth || 240)).toFixed(3)})`; z.style.fontSize = Math.min(17.5, 17.5 * 240 / (z.offsetWidth || 240)).toFixed(1) + 'px';
+    setTimeout(() => { e.className = 'via'; setTimeout(() => { e.innerHTML = ''; e.className = ''; }, 600); }, 7000);
+  }
+  const PESO = { gpl: 0, bar: 1, scad: 2, via: 3 };
+  const metti = (tipo, k, testo, titolo) => { if (coda.some(x => x.k === k)) return; coda.push({ tipo, k, testo, titolo }); coda.sort((a, b) => PESO[a.tipo] - PESO[b.tipo]); };
+  // autonomia: litri netti del serbatoio per i km/l misurati (o i 7,5 L/100 km dichiarati), dall'ultimo pieno di GPL
+  function restaGpl() {
+    try { const r = HUD_REFUELS.filter(x => x.type === 'GPL' && Number(x.odo) > 0).sort((a, b) => b.odo - a.odo)[0]; if (!r || r.fullTank === false) return null;
+      const m = computeFullToFullGplMetrics([...HUD_REFUELS].sort((a, b) => a.odo - b.odo)).kmPerLiter || 100 / 7.5; return { km: gplNetTankLiters * m - (getEstimatedOdometerKm() - r.odo), odo: r.odo }; } catch (e) { return null; }
+  }
+  function scadenzeOggi() {
+    const L = [], gg = n => n < 0 ? 'scadenza superata' : n === 0 ? 'scade oggi' : n === 1 ? 'scade domani' : `scade tra ${n} giorni`;
+    try { (hudContracts || []).forEach(c => { if (!c || !c.expiry) return; const n = pvGiorniA(new Date(c.expiry + 'T12:00:00')), t = String(c.title || '').toLowerCase(), k = /bollo/.test(t) ? 'bol' : /assicur|\brca\b|polizz/.test(t) ? 'ass' : ''; if (k && n <= 15 && n >= -60) L.push([n, k, gg(n)]); }); } catch (e) {}
+    try { const t = statoProssimoTagliando(); if (t && ((t.remKm != null && t.remKm <= 1000) || (t.remGg != null && t.remGg <= 30))) { const km = t.remKm != null && t.remKm <= 1000; L.push([t.remGg == null ? 20 : t.remGg, 'tag', km ? (t.remKm < 0 ? 'km superati' : `tra ${Math.round(t.remKm)} km`) : (t.remGg < 0 ? 'data superata' : `entro ${t.remGg} giorni`)]); } } catch (e) {}
+    return L.sort((a, b) => a[0] - b[0]);
+  }
+  function avvisi(km, v) {
+    const ora = Date.now(), corre = v > 5, oggi = new Date().toDateString();
+    // guida di fila: si azzera dopo 15 minuti di sosta
+    const nuovo = ora - G.ult > 9e5; if (motoPrima == null || tripMotoSec < motoPrima) motoPrima = tripMotoSec;
+    if (corre) { if (nuovo) { G.moto = 0; G.s = ora; G.via = 0; G.bar = 0; } G.moto += tripMotoSec - motoPrima; G.ult = ora; }
+    motoPrima = tripMotoSec;
+    if (!corre && !scadFatte && ora - nato > 6000 && G.giorno !== oggi && !tel.classList.contains('guida')) { scadFatte = true; scadenzeOggi().forEach(x => metti('scad', x[1], x[2])); }   // scadenze: una volta al giorno, prima di partire
+    if (corre) coda = coda.filter(x => x.tipo !== 'scad');
+    if (corre && !G.via && ora - G.s > 4000 && !(V && V.rim == null && V.st !== 'nopunto' && V.st !== 'nontrovo' && ora - G.s < 25000)) { G.via = V ? V.k : 1; metti('via', 'via', V && V.rim != null ? `${V.nome}, ${num(V.rim, V.rim < 10 ? 1 : 0)} km` : 'strada libera e occhi avanti'); }
+    if (corre && V && V.rim != null && V.st === 'ok' && G.via && G.via !== V.k) { G.via = V.k; metti('via', 'via', `${V.nome}, ${num(V.rim, V.rim < 10 ? 1 : 0)} km`); }
+    if (corre && G.moto > 7200 + (G.bar || 0) * 3600) { G.bar = (G.bar || 0) + 1; const h = Math.floor(G.moto / 3600); metti('bar', 'bar', `${h} ore di guida`); }
+    if (corre) { const r = restaGpl(); if (r && r.km < 80 && r.km > -200 && G.gpl !== r.odo) { G.gpl = r.odo; metti('gpl', 'gpl', r.km > 10 ? `circa ${Math.round(r.km / 10) * 10} km` : 'fai rifornimento'); } }
+    if (corre || coda.length) tieniG();
+    if (coda.length && ora > attiva && !root.classList.contains('mappa') && !document.hidden) { const x = coda.shift(); if (x.tipo === 'scad') { G.giorno = oggi; tieniG(); } targa(x.k, x.testo, x.titolo); }
   }
   function scenaViva() {
     if (!dentroOriz) { if (!vs.paused) vs.pause(); return; }
@@ -9913,9 +10044,9 @@ html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bot
     const v = getEffectiveSpeedKmh(), va = tel.classList.contains('guida') && !root.classList.contains('mappa') && !document.hidden && v > 2;
     if (!va) { if (!vs.paused) vs.pause(); } else { vs.playbackRate = Math.max(.35, Math.min(4, v / 60)); if (vs.paused) vs.play().catch(() => {}); }   // piu' vai forte, piu' la strada corre: nessun tetto a 105
     const km = activeTripDistKm || 0, vero = window.pvCostoKm ? window.pvCostoKm() : null, ck = vero == null ? window.pvCostoStima() : vero;
-    $('ozCar').querySelector('small').textContent = vero == null ? 'circa' : 'carburante'; viaggio(km); if (!V) $('ozDk').textContent = km.toFixed(km < 99.95 ? 1 : 0).replace('.', ',');
+    $('ozCar').querySelector('small').textContent = vero == null ? 'circa' : 'carburante'; viaggio(km, ck); if (!V) $('ozDk').textContent = km.toFixed(km < 99.95 ? 1 : 0).replace('.', ',');
     const m = Math.floor(tripMotoSec / 60); if (!V) { $('ozDt').textContent = m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + m % 60 + ' min'; $('ozDm').textContent = tripMotoSec > 60 ? Math.round(tripKmhSec / tripMotoSec) + ' km/h' : '—'; }
-    scriviEuro(ck == null ? null : km * ck); scriviLuogo(window.PV_ESEMPIO ? 'Ostia' : window.pvLuogo || '');
+    scriviEuro(ck == null ? null : (V ? V.st === 'arrivo' ? V.f : Math.max(0, km - V.da) : km) * ck); scriviLuogo(window.PV_ESEMPIO ? 'Ostia' : window.pvLuogo || '', v, va); avvisi(km, v);
   }
   setInterval(scenaViva, 500);
   $('ozCar').onclick = () => { let c = ''; try { c = localStorage.getItem('pv_costo100') || ''; } catch (e) {}
@@ -9928,7 +10059,7 @@ html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bot
   function entra() {
     if (dentroOriz) return; dentroOriz = true; const primo = dentro.firstElementChild; dentro.insertBefore(scena, primo);
     [...dentro.children].filter(n => n.matches('video.sfondoV,.orizz,#suolo,#asfalto,.bordi,.asfalto3d')).forEach(n => sposta(n, scena));
-    if (dock) sposta(dock, scala); H.classList.add('oriz'); try { window.pvDisponi(true); } catch (e) {} vai(); setTimeout(() => { forma = ''; luogo = null; $('ozLuo').textContent = ''; scenaViva(); }, 60);
+    if (dock) sposta(dock, scala); H.classList.add('oriz'); try { window.pvDisponi(true); } catch (e) {} vai(); setTimeout(() => { forma = ''; scriviLuogo(''); scenaViva(); }, 60);
   }
   function esci() {
     if (!dentroOriz) return; dentroOriz = false; H.classList.remove('oriz'); voce.classList.remove('su');
