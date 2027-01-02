@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<script>
+// Dentro il riquadro: carica l'app vera, in modalita' esempio, con un GPS simulato
+if (/[?&]dentro\b/.test(location.search)) (() => {
+  const gps = `<script>(()=>{const A=new Map();let n=0,u=null;const g={watchPosition(a){A.set(++n,a);if(u)setTimeout(()=>a(u),0);return n},clearWatch(i){A.delete(i)},getCurrentPosition(a,b){u?setTimeout(()=>a(u),0):b&&setTimeout(()=>b({code:2,message:'attendo'}),0)}};Object.defineProperty(navigator,'geolocation',{value:g,configurable:true});window.pvBanco=c=>{u={coords:c,timestamp:Date.now()};A.forEach(f=>f(u));return A.size}})()<\/script>`;
+  fetch('./anteprima29.html', { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => { document.open(); document.write(t.replace('<head>', '<head>' + gps)); document.close(); }).catch(() => { document.body.textContent = 'Non trovo anteprima29.html: questa pagina va messa nel sito di PienoVero.'; });
+})();
+</script>
+<title>Banco di prova PienoVero</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:CP;font-weight:600;src:url(./lib/chakra-600.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#16202b;color:#e6eef6;font:600 17px/1.45 CP,system-ui,sans-serif;color-scheme:dark}
+#b{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:14px 18px;background:#0b1520}
+button{font:600 16px/1 CP,system-ui,sans-serif;color:#e6eef6;background:#1c3a54;border:1px solid #3d6384;border-radius:10px;padding:12px 15px;cursor:pointer}button[aria-pressed=true]{background:#0f766e;border-color:#5eead4}button:focus-visible,input:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+.g{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#v{width:200px;accent-color:#2dd4bf}output{display:inline-block;min-width:84px;font-variant-numeric:tabular-nums}
+#s{margin:18px auto;overflow:hidden;border-radius:14px;box-shadow:0 0 0 8px #05080c,0 12px 40px #000}iframe{border:0;display:block;transform-origin:0 0;background:#000}
+#n{text-align:center;padding:0 18px 20px;color:#a9bdce}
+</style>
+</head>
+<body>
+<div id="b"></div><div id="s"></div><p id="n"></p>
+<script>
+if (!/[?&]dentro\b/.test(location.search)) (() => {
+  const $ = i => document.getElementById(i);
+  $('b').innerHTML = `<div class="g" id="m"><button data-w="1280" data-h="574">Schermo intero</button><button data-w="640" data-h="574">Mezzo schermo</button></div>
+  <div class="g"><button id="p">Parti</button><button id="f">Semaforo rosso</button></div>
+  <label class="g">Velocità <input id="v" type="range" min="10" max="130" step="5" value="50"><output id="o">50 km/h</output></label><button id="k">Riparti da capo</button>`;
+  $('n').textContent = 'Dati inventati, GPS simulato da Pomezia a Torvaianica. I tuoi dati non vengono toccati.';
+  // da Pomezia centro al mare: tracciato semplificato di riserva, poi quello completo se arriva
+  let V = [[12.501017,41.66956],[12.498812,41.673733],[12.497312,41.673287],[12.496665,41.674214],[12.486029,41.65989],[12.481869,41.649726],[12.483411,41.645105],[12.482262,41.638398],[12.481199,41.637594],[12.479194,41.637647],[12.472681,41.63483],[12.466527,41.63026],[12.461901,41.630084],[12.458649,41.631065],[12.455301,41.627596],[12.458925,41.62422],[12.458545,41.623691]];
+  const KY = 111195, KX = KY * Math.cos(41.65 * Math.PI / 180), d = (a, b) => Math.hypot((b[0] - a[0]) * KX, (b[1] - a[1]) * KY);
+  const dove = s => { let i = 1; for (; i < V.length - 1; i++) { const l = d(V[i - 1], V[i]); if (s <= l) break; s -= l; } const a = V[i - 1], b = V[i], t = Math.min(1, s / (d(a, b) || 1)); return { lo: a[0] + (b[0] - a[0]) * t, la: a[1] + (b[1] - a[1]) * t, r: (Math.atan2((b[0] - a[0]) * KX, (b[1] - a[1]) * KY) * 180 / Math.PI + 360) % 360, fine: i === V.length - 1 && t >= 1 }; };
+  let s = 0, v = 0, moto = false, W = 1280, H = 574, fr, ult = performance.now();
+  fetch('https://routing.openstreetmap.de/routed-car/route/v1/driving/12.5015,41.6697;12.4560,41.6225?overview=full&geometries=geojson&steps=false').then(r => r.json()).then(j => { if (s === 0 && j.code === 'Ok') V = j.routes[0].geometry.coordinates; }).catch(() => {});
+  const apri = () => { s = v = 0; moto = false; segna(); $('s').replaceChildren(fr = Object.assign(document.createElement('iframe'), { src: './banco.html?esempio&dentro', title: 'PienoVero Auto', allow: 'microphone; screen-wake-lock; autoplay' })); misura(); };
+  const misura = () => { const k = Math.min(1, (innerWidth - 40) / W); fr.style.width = W + 'px'; fr.style.height = H + 'px'; fr.style.transform = `scale(${k})`; $('s').style.width = W * k + 'px'; $('s').style.height = H * k + 'px'; document.querySelectorAll('#m button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.w === W)); };
+  const segna = () => { $('p').setAttribute('aria-pressed', moto); $('f').setAttribute('aria-pressed', !moto && s > 0); $('o').textContent = $('v').value + ' km/h'; };
+  document.querySelectorAll('#m button').forEach(b => b.onclick = () => { W = +b.dataset.w; H = +b.dataset.h; misura(); });
+  $('p').onclick = () => { moto = true; segna(); }; $('f').onclick = () => { moto = false; segna(); }; $('v').oninput = segna; $('k').onclick = apri; addEventListener('resize', misura);
+  // ogni secondo l'auto avanza e manda la posizione, come un ricevitore vero
+  setInterval(() => { const o = performance.now(), dt = Math.min(3, (o - ult) / 1000); ult = o; const m = moto ? $('v').value / 3.6 : 0; v += Math.max(-4.5 * dt, Math.min(2.6 * dt, m - v)); s += v * dt; const p = dove(s); if (p.fine) { moto = false; v = 0; segna(); }
+    const w = fr.contentWindow; if (w && w.pvBanco) w.pvBanco({ latitude: p.la, longitude: p.lo, accuracy: 5, speed: v, heading: v > .5 ? p.r : null, altitude: null }); }, 1000);
+  apri();
+})();
+</script>
+</body>
+</html>
