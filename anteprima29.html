@@ -14,7 +14,7 @@ if (/[?&]esempio\b/.test(location.search)) (() => {
   const P = Storage.prototype;
   P.getItem = k => M.has(String(k)) ? M.get(String(k)) : null; P.setItem = (k, v) => { M.set(String(k), String(v)); }; P.removeItem = k => { M.delete(String(k)); }; P.clear = () => M.clear(); P.key = i => [...M.keys()][i] ?? null;
   const ap = IDBFactory.prototype.open; IDBFactory.prototype.open = function (n, v) { return v === undefined ? ap.call(this, 'esempio_' + n) : ap.call(this, 'esempio_' + n, v); };
-  addEventListener('DOMContentLoaded', () => { const e = document.createElement('div'); e.textContent = 'ESEMPIO · dati inventati · 2.9.5'; e.style.cssText = "position:fixed;left:50%;bottom:1px;transform:translateX(-50%);z-index:99999;white-space:nowrap;pointer-events:none;background:#fbbf24;color:#111827;font:700 11px/16px 'Chakra Petch',sans-serif;padding:0 10px;border-radius:7px 7px 0 0"; document.body.appendChild(e); });
+  addEventListener('DOMContentLoaded', () => { const e = document.createElement('div'); e.textContent = 'ESEMPIO · dati inventati · 2.9.6'; e.style.cssText = "position:fixed;left:50%;bottom:1px;transform:translateX(-50%);z-index:99999;white-space:nowrap;pointer-events:none;background:#fbbf24;color:#111827;font:700 11px/16px 'Chakra Petch',sans-serif;padding:0 10px;border-radius:7px 7px 0 0"; document.body.appendChild(e); });
 })();
 </script>
 
@@ -2188,6 +2188,20 @@ html.oriz #ozDati.meta{left:612px;width:150px;top:20px}#ozDati.meta b{margin-bot
 #ozTar .chi{animation:oztchi .9s calc(.5s + var(--d)) 4 both}@keyframes oztchi{0%,100%{opacity:.15}35%{opacity:1}}
 #ozTar .ms{animation:oztms .9s .5s cubic-bezier(.3,1.5,.5,1) both}#ozTar .md{animation:oztmd .9s .5s cubic-bezier(.3,1.5,.5,1) both}@keyframes oztms{from{transform:translateX(-26px);opacity:0}}@keyframes oztmd{from{transform:translateX(26px);opacity:0}}#ozTar .spu{stroke-dasharray:60;animation:oztspu .7s 1.4s both}@keyframes oztspu{from{stroke-dashoffset:60}}
 #pvD .h3{display:none}#pvD.tre .hv,#pvD.tre .hs{display:none}#pvD.tre .hubD{justify-content:flex-start;top:222px;height:20px}#pvD.tre .hubV{justify-content:flex-start;top:228px}#pvD.tre .h3{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;position:absolute;left:32px;width:222px;top:243px;color:#fff;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.8)}#pvD .h3 b{display:block;font:700 24px/1 'Chakra Petch'}#pvD .h3 small{display:block;margin-top:2px;font:700 11.5px/1 'Chakra Petch';color:#a7f3d0}
+html.oriz.mezzo #pvD,html.oriz.mezzo #pv24 .perla .tm,html.oriz.mezzo #pv24 .perla .btdot,html.oriz.mezzo #pv24 .perla .dx,html.oriz.mezzo #pv24 .ozLuce span{display:none!important}
+html.oriz.mezzo #pv24 .perla{gap:16px}html.oriz.mezzo #pv24 .perla .ozGps{margin-left:auto}
+html.oriz.mezzo #ozDati,html.oriz.mezzo #ozDati.meta{left:24px}html.oriz.mezzo #ozDati.meta{width:170px}
+html.oriz.mezzo #ozStr{-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--nm)*1px),#000 calc(var(--nm)*1px + 64px));mask-image:linear-gradient(90deg,transparent calc(var(--nm)*1px),#000 calc(var(--nm)*1px + 64px))}
+html.oriz.mezzo #pv24 .sostaPan{width:calc((var(--lw) - 32)*1px/1.2);height:calc((var(--lh) - 190)*1px/1.2);transform:scale(1.2);border-radius:18px}html.oriz.mezzo #pv24 .guida .sostaPan{transform:scale(1.2) translateX(30px)}html.oriz.mezzo #pv24 .car2{width:calc((var(--lw) - 32)*1px/1.2)!important;transform:scale(1.2) translateY(37px)}html.oriz.mezzo #pv24 .guida .car2{transform:scale(1.2) translate(30px,37px)}html.oriz.mezzo #pv24 .schede{padding-left:22px!important;padding-right:22px!important}
+html.oriz.mezzo #hudModalPanel:is([data-oz=imp],[data-oz=rot]) #hudModalBody>div{columns:1}
+html.oriz.mezzo #hudModalPanel[data-oz=rif]{zoom:calc(var(--oz)*1.26);max-height:calc(var(--oh)*1.19px)}
+html.oriz.mezzo #hudModalPanel[data-oz=rif].ozT #hudModalBody{grid-template-columns:minmax(0,1fr) 236px;gap:12px}
+html.oriz.mezzo #hudModalPanel[data-oz=rif] .grid-cols-3{grid-template-columns:1fr 1fr}html.oriz.mezzo #hudModalPanel[data-oz=rif] .hud-sheet-head p{display:none}
+html.oriz.mezzo #hudModalPanel[data-oz=rif] label{letter-spacing:.02em}html.oriz.mezzo #hudModalPanel[data-oz=rif] .justify-between{flex-wrap:wrap;gap:6px}
+html.oriz.stretto #hudModalPanel[data-oz=rif].ozT #hudModalBody{grid-template-columns:minmax(0,1fr) 190px}html.oriz.stretto #hudModalPanel[data-oz=rif]{zoom:calc(var(--oz)*1.1);max-height:calc(var(--oh)*1.36px)}
+html.oriz.stretto #hudModalPanel .grid-cols-2,html.oriz.stretto #hudModalPanel .grid-cols-3{grid-template-columns:1fr!important}html.oriz.stretto #hudModalPanel .grid-cols-2>*{grid-column:auto!important}
+html.oriz.stretto #pv24 .perla{gap:10px;padding:0 12px}html.oriz.stretto #pv24 .perla .ozOra{font-size:31px;margin:0}
+html.oriz.stretto #ozTar{transform:scale(.66)}html.oriz.stretto #pv24 .ozIng{display:none}
 html:not(.oriz) #ozTar{display:none}
 @media (prefers-reduced-motion:reduce){#ozTar *{animation:none!important}}
 @media (prefers-reduced-motion:reduce){#ozBa,#ozEu,#ozMon{animation:none!important}#ozEu i b{transition:none}}
@@ -2995,7 +3009,7 @@ html:not(.oriz) #ozTar{display:none}
       return `${y}-${m}-${day}`;
     }
 
-    const HUD_APP_VERSION = '2.9.5';
+    const HUD_APP_VERSION = '2.9.6';
 
     // Odometro stimato: ultimo km scritto a un rifornimento + km fatti con il GPS da allora
     let hudGpsKmSince = 0;
@@ -9911,10 +9925,10 @@ html:not(.oriz) #ozTar{display:none}
     <radialGradient id="ozSf" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#ffd5dc"/><stop offset=".16" stop-color="#f4436a"/><stop offset=".45" stop-color="#d0143e"/><stop offset=".78" stop-color="#7d0f2d"/><stop offset="1" stop-color="#36040f"/></radialGradient>
     <linearGradient id="ozCr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#94a3b8"/><stop offset=".6" stop-color="#f1f5f9"/><stop offset="1" stop-color="#475569"/></linearGradient>
     <radialGradient id="ozIn" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#8f1d32"/><stop offset=".6" stop-color="#4c0b1a"/><stop offset="1" stop-color="#1c0309"/></radialGradient></defs>
-    <path id="ozL0" fill="none" stroke="var(--tr)" stroke-width="6"/><path id="ozL1" fill="none" stroke="#14b8a6" stroke-width="9" clip-path="url(#ozCf)"/><g id="ozTa"></g>
+    <path id="ozL0" fill="none" stroke="var(--tr)" stroke-width="10"/><path id="ozL1" fill="none" stroke="#14b8a6" stroke-width="15" clip-path="url(#ozCf)"/><g id="ozTa"></g>
     <g id="ozPo" role="button" aria-label="Opzioni del viaggio"><circle r="52" fill="transparent"/><circle id="ozBa" r="40" fill="none" stroke="#f4436a" stroke-width="3"/><circle r="40" fill="url(#ozCr)"/><circle r="36.500" fill="url(#ozSf)"/><circle r="24" fill="url(#ozIn)" stroke="#fbbf24" stroke-width="1.800"/><image id="ozLg" x="-22" y="-8" width="44" height="16" style="filter:brightness(1.7)"/>
     <path d="M-26-18C-18-33 7-36 20-26C7-28-11-26-26-18Z" fill="#fff" opacity=".6"/></g></svg>`);
-  const LX = 880, num = (x, d) => x.toFixed(d).replace('.', ','); let V = null, chiesto = 0, inCorso = false;
+  const num = (x, d) => x.toFixed(d).replace('.', ','); let V = null, chiesto = 0, inCorso = false;
   try { V = JSON.parse(localStorage.getItem('pv_oriz_viaggio')); } catch (e) {}
   const tieni = () => { try { V ? localStorage.setItem('pv_oriz_viaggio', JSON.stringify(V)) : localStorage.removeItem('pv_oriz_viaggio'); } catch (e) {} };
   const luoghi = () => { try { return JSON.parse(localStorage.getItem('pv_luoghi')) || {}; } catch (e) { return {}; } };
@@ -9981,11 +9995,11 @@ html:not(.oriz) #ozTar{display:none}
   }
   const esc = t => String(t).replace(/[&<>"]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x])), base = $('ozDati').innerHTML;
   function disegnaCur(p) {
-    const dh = (parseFloat(H.style.getPropertyValue('--lh')) || 720) - 190, A = 62, B = dh - 98, k = B - (B - A) * p, X = LX, piega = a => { const d = Math.abs(a - k); return d > 80 ? 0 : 50 * (.5 + .5 * Math.cos(Math.PI * d / 80)); };
+    const dh = (parseFloat(H.style.getPropertyValue('--lh')) || 720) - 190, mz = H.classList.contains('mezzo'), A = 74, B = dh - (mz ? 152 : 114), k = B - (B - A) * p, X = mz ? 317 : 905, piega = a => { const d = Math.abs(a - k); return d > 112 ? 0 : 74 * (.5 + .5 * Math.cos(Math.PI * d / 112)); };
     let d = ''; for (let y = 8; y <= dh - 40; y += 6) d += (d ? 'L' : 'M') + (X - piega(y)).toFixed(1) + ' ' + y;
-    $('ozL0').setAttribute('d', d); $('ozL1').setAttribute('d', d); $('ozRf').setAttribute('y', k); $('ozPo').style.transform = `translate(${X - 50}px,${k.toFixed(1)}px)`;
-    const ky = k > dh / 2 ? k - 60 : k + 66; let h = ''; for (let i = 0; i <= 40; i++) { const q = i / 40, a = B - (B - A) * q, x = X - 11 - piega(a), l = i % 10 ? 9 : 19; if (Math.abs(a - k) > 46) h += `<path d="M${x - l} ${a}H${x}" stroke="var(${q <= p ? '--tq' : '--tr'})" stroke-width="2.500"/>`; if (!(i % 10) && Math.abs(a - k) > 62 && Math.abs(a - 6 - ky) > 34) h += `<text x="${x - 27}" y="${a + 7}" text-anchor="end" font-size="20" fill="var(${q <= p ? '--tq' : '--su'})">${q * 100}%</text>`; }
-    $('ozTa').innerHTML = h + `<text x="${X - 50}" y="${k > dh / 2 ? k - 54 : k + 78}" text-anchor="middle" font-size="33" fill="var(--in)">${Math.round(p * 100)}%</text>`; const lg = $('ozLg'); if (!lg.getAttribute('href')) { const l = root.querySelector('.logoD'); if (l && l.src) lg.setAttribute('href', l.src); }
+    $('ozL0').setAttribute('d', d); $('ozL1').setAttribute('d', d); $('ozRf').setAttribute('y', k); $('ozPo').style.transform = `translate(${X - 74}px,${k.toFixed(1)}px) scale(1.47)`;
+    const su = k > dh / 2, ky = su ? k - 96 : k + 96; let h = ''; for (let i = 0; i <= 40; i++) { const q = i / 40, a = B - (B - A) * q, x = X - 15 - piega(a), l = i % 10 ? 12 : 24; if (Math.abs(a - k) > 66) h += `<path d="M${x - l} ${a}H${x}" stroke="var(${q <= p ? '--tq' : '--tr'})" stroke-width="3.200"/>`; if (!(i % 10) && Math.abs(a - k) > 84 && Math.abs(a - ky) > 46) h += `<text x="${x - 32}" y="${a + 9}" text-anchor="end" font-size="26" fill="var(${q <= p ? '--tq' : '--su'})">${q * 100}%</text>`; }
+    $('ozTa').innerHTML = h + `<text x="${X - 78}" y="${su ? k - 74 : k + 116}" text-anchor="middle" font-size="58" fill="var(--in)">${Math.round(p * 100)}%</text>`; const lg = $('ozLg'); if (!lg.getAttribute('href')) { const l = root.querySelector('.logoD'); if (l && l.src) lg.setAttribute('href', l.src); }
   }
   const TA = (() => {
   const DEF_='<defs><linearGradient id="ozmt" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset=".3" stop-color="#e9c09b"/><stop offset=".5" stop-color="#8d5b3d"/><stop offset=".62" stop-color="#f7e2cd"/><stop offset="1" stop-color="#a06f4e"/></linearGradient></defs>',M='url(#ozmt)';
@@ -10071,12 +10085,16 @@ html:not(.oriz) #ozTar{display:none}
   window.ozAdatta = (W, Ht) => {
     if (scrive() && W === ultW) Ht = Math.max(Ht, innerHeight);   // la tastiera di Android non deve cambiare disposizione
     if (ultW && W !== ultW) setTimeout(() => { try { pvDockMisure(); pvPosa(PVD.XC, false); } catch (e) {} }, 60);
-    ultW = W; if (W / Ht < 1.25) { esci(); return false; }
+    ultW = W; const rap = W / Ht; if (rap >= 1.25 && W >= 700) { try { localStorage.setItem('pv_oriz_visto', '1'); } catch (e) {} }
+    let visto = screen.width > screen.height; try { visto = visto || localStorage.getItem('pv_oriz_visto') === '1'; } catch (e) {}
+    const mezzo = rap < 1.65 && rap >= .62 && visto && !(scrive() && !dentroOriz);   // un telefono in verticale resta com'e'
+    if (rap < 1.25 && !mezzo) { H.classList.remove('mezzo', 'stretto'); esci(); return false; }
+    H.classList.toggle('mezzo', mezzo); H.classList.toggle('stretto', mezzo && rap < .95);
     entra();
-    const s = Math.min(Ht / 720, W / 960), lw = W / s, lh = Ht / s, S = (k, v) => H.style.setProperty(k, v);
+    const s = mezzo ? Math.min(Ht / 720, W / (rap < .95 ? 560 : 780)) : Math.min(Ht / 720, W / 960), lw = W / s, lh = Ht / s, S = (k, v) => H.style.setProperty(k, v);
     const dw = lw - 36, dh = lh - 190, q = Math.max(dh / 312, (dw - 636) / 388);
     S('--lw', lw.toFixed(1)); S('--lh', lh.toFixed(1)); S('--oz', s.toFixed(4)); S('--q', q.toFixed(4)); S('--qx', (dw - 388 * q).toFixed(1)); S('--qy', (dh - 634 * q).toFixed(1));
-    const nx0 = window.ozMeta ? Math.max(470, Math.min(610, dw - 640)) : 470, nq = Math.max(dh / 560, (dw - nx0) / 1240), nx = Math.max(nx0, dw - 1240 * nq); S('--nq', nq.toFixed(4)); S('--nx', nx.toFixed(1)); S('--ny', (dh - 600 * nq).toFixed(1)); S('--nm', Math.max(0, ((window.ozMeta ? 850 : 748) - nx) / nq).toFixed(1));
+    const nx0 = mezzo ? 0 : window.ozMeta ? Math.max(470, Math.min(640, dw - 600)) : 470, nq = Math.max(dh / 560, (dw - nx0) / 1240), nx = mezzo ? Math.min(52, dw - 585 * nq / .95) : Math.max(nx0, dw - 1240 * nq); S('--nq', nq.toFixed(4)); S('--nx', nx.toFixed(1)); S('--ny', (dh - 600 * nq).toFixed(1)); S('--nm', Math.max(0, ((mezzo ? (window.ozMeta ? 318 : 190) : window.ozMeta ? 872 : 748) - nx) / nq).toFixed(1));
     altezza(); scala.style.transform = `translate(-50%,-50%) scale(${s})`; return true;
   };
   function altezza() { const v = window.visualViewport, h = Math.min(innerHeight, v ? v.height : innerHeight), s = parseFloat(H.style.getPropertyValue('--oz')) || 1; H.style.setProperty('--oh', ((h - 20) / (s * 1.5)).toFixed(1)); const b = $('hudModalBackdrop'); if (b) b.style.height = H.classList.contains('oriz') && h < innerHeight - 60 ? h + 'px' : ''; }
